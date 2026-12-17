@@ -1,0 +1,33 @@
+{
+  "task_id": "task_04",
+  "goal": "将workspace中的图片202211111111.png严格裁剪为1:1并保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "photos",
+    "gallery",
+    "pocketpaint"
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_04_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "crop",
+        "reference": "fixture/202211111111.png"
+      }
+    ]
+  },
+  "class": "I"
+}

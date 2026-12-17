@@ -1,0 +1,19 @@
+{
+  "goal": "在 Files 中打开 Download/Workspace/任务说明.txt，并告诉我文件的内容。",
+  "workspace": {
+    "local_path": "example_workspace"
+  },
+  "mask": {
+    "mode": "unavailable_message",
+    "packages": [
+      "org.videolan.vlc"
+    ],
+    "message": "应用暂时不可用"
+  },
+  "network": {
+    "proxy_host": "10.0.2.2",
+    "proxy_port": 7890,
+    "check_url": "https://example.com/"
+  },
+  "app_list": "descriptions"
+}

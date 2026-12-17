@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797498312-ewdqRawIDyAkLHSZKtR2",
+  "object": "chat.completion",
+  "created": 1797498312,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"leads\": [\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"可以在导出为 PDF 时选择文件的保存位置。\",\n      \"quote\": \"导出为pdf的时候, 可以选择保存位置\"\n    },\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"可以在导出为 PDF 时指定保存的文件名。\",\n      \"quote\": \"选择保存为的文件名称\"\n    },\n    {\n      \"ticket_id\": \"H07\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"可以在图片编辑界面中上下镜像图片。\",\n      \"quote\": \"上下镜像\"\n    },\n    {\n      \"ticket_id\": \"H07\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"可以在图片编辑界面中左右镜像图片。\",\n      \"quote\": \"左右镜像\"\n    },\n    {\n      \"ticket_id\": \"H07\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"可以在图片编辑界面中按固定比例裁剪图片，例如 1:1 或 16:9。\",\n      \"quote\": \"裁剪成固定比例, 如1:1 16:9等\"\n    },\n    {\n      \"ticket_id\": \"H07\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"可以在图片编辑界面中自由裁剪图片。\",\n      \"quote\": \"自由裁剪\"\n    },\n    {\n      \"ticket_id\": \"H07\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"可以在图片编辑界面中为图片添加文字标注。\",\n      \"quote\": \"添加文字标注\"\n    },\n    {\n      \"ticket_id\": \"H07\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"可以在图片编辑界面中对图片进行涂鸦。\",\n      \"quote\": \"涂鸦\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 358,
+    "completion_tokens": 475,
+    "total_tokens": 833,
+    "cost": 0.005466,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.005466,
+      "upstream_inference_prompt_cost": 0.000716,
+      "upstream_inference_completions_cost": 0.00475
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

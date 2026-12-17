@@ -1,0 +1,29 @@
+{
+  "task_id": "task_09",
+  "goal": "请将workspace目录下的文件note.txt中的内容以.pdf的格式导出在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "markor(print)",
+    "collaboraOffice",
+    "file-chrome(print)"
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_09_1",
+        "type": "pdf_text",
+        "extensions": [
+          ".pdf"
+        ],
+        "reference": "fixture/note.txt",
+        "changed": true
+      }
+    ]
+  },
+  "class": "I"
+}

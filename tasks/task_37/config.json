@@ -1,0 +1,21 @@
+{
+  "task_id": "task_37",
+  "goal": "查询 workspace 中 photo.jpg 的拍摄时间（YYYY-MM-DD HH:MM:SS，精确到秒）及像素宽高，并将文件名、拍摄时间、宽度、高度作为一条记录添加到 archive.csv 中.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_37_1",
+        "type": "csv",
+        "path": "archive.csv",
+        "reference": "standard/STD.csv"
+      }
+    ]
+  }
+}

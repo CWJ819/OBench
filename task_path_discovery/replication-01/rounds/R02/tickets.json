@@ -1,0 +1,104 @@
+[
+  {
+    "id": "H01",
+    "key": "3fe76e1bbe54fbe646ef",
+    "app": "net.gsantner.markor",
+    "capability": "能新建和编辑纯文本文件，并以 .txt 格式保存到系统文件管理器可访问的位置。",
+    "question": "Markor 能否将输入的文本保存为系统文件管理器可访问的 .txt 文件？",
+    "check": "在 Markor 新建纯文本文件，输入指定句子并保存，再用系统文件管理器找到并打开该文件，核对扩展名、大小写和句末标点，确认除可选的末尾换行外没有额外内容。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "d704cc6893be9ba4cec9",
+    "app": "com.google.android.documentsui",
+    "capability": "能把可访问的共享目录中的文件复制到 workspace。",
+    "question": "系统文件管理器能否从 Markor 实际使用的保存目录复制 .txt 文件到 workspace？",
+    "check": "在系统文件管理器中选中 Markor 保存的 .txt 文件，执行复制并粘贴到 workspace，确认源文件仍在且副本可打开。",
+    "candidate_ids": [
+      "C01",
+      "C04",
+      "C05"
+    ]
+  },
+  {
+    "id": "H03",
+    "key": "2f6f5e875de076b6f52b",
+    "app": "com.collabora.libreoffice.snapshot",
+    "capability": "能新建空白文档并输入一整句英文。",
+    "question": "Collabora Office 能否在新建的空白文档中完整录入指定英文句子？",
+    "check": "新建空白文档并输入指定句子，在编辑视图中核对文字、大小写和句末标点。",
+    "candidate_ids": [
+      "C03",
+      "C04"
+    ]
+  },
+  {
+    "id": "H04",
+    "key": "a89e9c1475f3bb6cb00f",
+    "app": "com.collabora.libreoffice.snapshot",
+    "capability": "能通过系统文件选择器将当前文档导出为 PDF。",
+    "question": "当前构建能否在导出 PDF 时调用系统文件选择器，并把 PDF 写到选定位置？",
+    "check": "以含一行英文的文档为样本，调用 PDF 导出并通过系统文件选择器保存到一个可写的测试目录；打开生成的文件，确认它是可读的单页 PDF，且正文完整。",
+    "candidate_ids": [
+      "C03"
+    ]
+  },
+  {
+    "id": "H05",
+    "key": "def40da3e7dfbfc023d9",
+    "app": "com.google.android.documentsui",
+    "capability": "能在系统保存文件选择器中选择 workspace 并在其中创建 PDF 文件。",
+    "question": "从 Collabora Office 的 PDF 导出流程调起的系统保存文件选择器能否写入 workspace？",
+    "check": "从 Collabora Office 发起测试 PDF 导出，在系统保存文件选择器中选定 workspace 并确认保存；随后检查 workspace 中确实新增了该 PDF，而不是仅确认能看到或选中目录。",
+    "candidate_ids": [
+      "C03"
+    ]
+  },
+  {
+    "id": "H06",
+    "key": "d998baf8b05a39baac06",
+    "app": "com.collabora.libreoffice.snapshot",
+    "capability": "能调整文档文字的字号和页面缩放，使整句文字及裁剪所需的留白在同一屏内清晰可见。",
+    "question": "调整字号和页面缩放后，整句文字和四周留白能否同时出现在 Collabora Office 的屏幕视图中？",
+    "check": "用指定句子实测字号和页面缩放，确认无需滚动即可看全句，文字清晰，且四周有可供裁剪的留白。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H07",
+    "key": "69f547f484dbb5a1ca45",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能打开系统截图，将其裁剪为只保留文字和留白的图片，并以 PNG、JPEG 或 WebP 格式保存到系统文件管理器可访问的位置。",
+    "question": "Simple Gallery 能否打开设备实际生成的截图，裁掉界面元素并保存可供系统文件管理器访问的图片？",
+    "check": "先单独验证设备的系统截图功能能捕捉 Collabora Office 当前画面并生成图片；再在 Simple Gallery 打开该截图，裁掉工具栏及其他界面元素并保存。通过系统文件管理器找到并打开保存的图片，确认格式受支持、文字和留白完整。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H08",
+    "key": "66baa8421c5a01553627",
+    "app": "com.android.chrome",
+    "capability": "能在离线状态下从地址栏打开 data:text/html 页面，并执行页内脚本在 Canvas 上绘制文字。",
+    "question": "当前 Chrome 构建和设备策略是否允许从地址栏打开离线数据页面并执行其中的 Canvas 绘图脚本？",
+    "check": "断网后从地址栏打开测试数据页面，确认指定句子由页内脚本绘制到 Canvas 上，黑字白底、完整可见且四周有留白。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H09",
+    "key": "cce1cc9609f446ce049f",
+    "app": "com.android.chrome",
+    "capability": "能在离线 data:text/html 页面中下载 Canvas 生成的 PNG，并以指定文件名保存到系统文件管理器可访问的下载目录。",
+    "question": "Chrome 能否在离线数据页面中实际下载生成的 PNG，并保留指定文件名？",
+    "check": "在离线数据页面中点击 PNG 下载链接，等待下载完成，再用系统文件管理器在下载目录中找到指定名称的 .png 文件并打开，确认图片包含 Canvas 绘制的完整文字。",
+    "candidate_ids": [
+      "C05"
+    ]
+  }
+]

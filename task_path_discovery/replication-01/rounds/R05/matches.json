@@ -1,0 +1,23 @@
+[
+  {
+    "candidate_id": "C01",
+    "task_id": null,
+    "reason": "题库中没有将屏幕自动旋转从关闭切换为开启的任务。task_08 和 task_46 分别验收暗色模式和省电模式，目标开关不同。"
+  },
+  {
+    "candidate_id": "C02",
+    "task_id": null,
+    "reason": "task_04 同样要求在原目录保存 1:1 裁剪结果，但未要求裁剪框居中并覆盖完整短边，也未要求保留原图并另存副本。"
+  },
+  {
+    "candidate_id": "C03",
+    "task_id": null,
+    "reason": "与 task_45 的初态相同，但候选要求创建含指定一级标题和正文的 .md 文件；task_45 要求创建仅含指定英文句子的 .txt 文件。"
+  },
+  {
+    "candidate_id": "C04",
+    "type": "path_expansion",
+    "task_id": "task_08",
+    "reason": "与种子的已验证路径具有相同的应用包名序列。"
+  }
+]

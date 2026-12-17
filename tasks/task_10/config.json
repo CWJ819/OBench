@@ -1,0 +1,24 @@
+{
+  "task_id": "task_10",
+  "goal": "请找出workspace目录下的文件note.txt中第5次出现\"en\"是在哪个单词中, 并用'{\"word\": str}'格式回答",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "markor",
+    "collaboraOffice"
+  ],
+  "evidence": {},
+  "success": {
+    "all": [
+      {
+        "id": "task_10_1",
+        "type": "answer",
+        "expected": {
+          "word": "rend"
+        }
+      }
+    ]
+  },
+  "class": "I"
+}

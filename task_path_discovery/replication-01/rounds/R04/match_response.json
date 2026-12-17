@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797501260-kTjQXrZ3BUAuTRPU5csP",
+  "object": "chat.completion",
+  "created": 1797501260,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"matches\": [\n    {\n      \"candidate_id\": \"C02\",\n      \"task_id\": null,\n      \"reason\": \"候选要求在设备未连接电源且省电模式关闭的初态下，实际开启省电模式，而不是仅设置自动开启条件。task_05 只要求查询并报告剩余电量，task_08 则要求开启暗色模式，均不等价。\"\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"task_id\": null,\n      \"reason\": \"虽然源图片与 task_06 相同，但候选要求仅更换锁屏壁纸，并验证主页壁纸保持初始样式；task_06 要求将该图片设为主页壁纸，目标和验收条件均不同。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5178,
+    "completion_tokens": 180,
+    "total_tokens": 5358,
+    "cost": 0.0147435,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 5175,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0147435,
+      "upstream_inference_prompt_cost": 0.0129435,
+      "upstream_inference_completions_cost": 0.0018
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

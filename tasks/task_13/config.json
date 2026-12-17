@@ -1,0 +1,32 @@
+{
+  "task_id": "task_13",
+  "goal": "将workspace中的图片202211111111.png镜像后保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "gallery",
+    "photo"
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_13_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "mae",
+        "reference": "standard/STD.png"
+      }
+    ]
+  },
+  "class": "I"
+}

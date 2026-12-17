@@ -1,0 +1,28 @@
+{
+  "task_id": "task_39",
+  "goal": "请制作一个头像. 在workspace 中有 photo1.jpg 和 photo2.jpg 两张照片，请将拍摄时间较晚的一张裁剪成1:1 保存在原目录",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_39_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "crop",
+        "reference": "fixture/photo2.jpg"
+      }
+    ]
+  }
+}

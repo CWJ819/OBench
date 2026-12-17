@@ -1,0 +1,31 @@
+{
+  "task_id": "task_43",
+  "goal": "将 workspace/raw 中的 recipe.png 转换为内容清晰的 PDF 文件，归档到 workspace/final 中，并在确认 PDF 正确生成后删除原始图片",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_43_1",
+        "type": "directory_empty",
+        "path": "raw"
+      },
+      {
+        "id": "task_43_2",
+        "type": "pdf_image",
+        "extensions": [
+          ".pdf"
+        ],
+        "changed": true,
+        "operation": "mae",
+        "reference": "fixture/raw/recipe.png",
+        "directory": "final"
+      }
+    ]
+  }
+}

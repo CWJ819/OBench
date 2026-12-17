@@ -1,0 +1,17 @@
+[
+  {
+    "candidate_id": "C01",
+    "task_id": null,
+    "reason": "初始没有同名笔记，验收要求新建一条可重新打开的指定标题备忘。task_01 只验收回答中的坐标，task_24 要求向 CSV 添加记录，task_29 要求生成图片卡片，交付物均不等价。"
+  },
+  {
+    "candidate_id": "C02",
+    "task_id": null,
+    "reason": "要求测量 Accra 与 Tema 两个市中心之间的直线距离，并用与地图读数一致的公里约数作答。题库中的相关任务只查询或记录 Accra 的单点坐标。"
+  },
+  {
+    "candidate_id": "C03",
+    "task_id": null,
+    "reason": "要求列出 Accra 和 Lomé 两座首都带符号的十进制度经度，并判断哪座更靠东；task_01 仅要求返回 Accra 的经纬度，不验收第二座城市的经度或比较结论。"
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797484743-WGrAZMKFuzkG0AJckhhJ",
+  "object": "chat.completion",
+  "created": 1797484743,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"requirements\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能通过网页搜索查到指定城市的坐标，并辨认所需的坐标字段。\",\n      \"question\": \"能否在 Chrome 中查到加纳首都 Accra 的十进制度经度和纬度？\",\n      \"check\": \"搜索 Accra Ghana latitude longitude，从搜索结果或打开的网页中实际读出两个带字段标注的十进制度数值，并确认来源指的是加纳首都。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"net.cozic.joplin\",\n      \"capability\": \"能在不配置云同步的情况下新建并保存带标题和正文的本地笔记，之后重新打开查看。\",\n      \"question\": \"能否在 Joplin 本地保存带标题和坐标正文的新笔记，并重新打开查看？\",\n      \"check\": \"不配置云同步，用示例坐标新建一条测试笔记，保存后退出编辑界面，再从笔记列表重新打开，核对标题和分别标注的经度、纬度均已保留。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C02\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"能按地名搜索城市，并在地图上定位该城市的市名标记。\",\n      \"question\": \"能否分别在 Google 地图上定位加纳 Accra 和 Tema 的市名标记？\",\n      \"check\": \"分别搜索 Accra, Ghana 和 Tema, Ghana，打开结果并确认地图实际加载且显示各自的城市标记，而不是同名商家。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C02\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"能在地图上的指定位置长按并放置图钉。\",\n      \"question\": \"能否在 Accra 市中心附近的选定位置长按落针？\",\n      \"check\": \"在 Accra 市名标记附近选定一点并长按，确认图钉出现在所选位置，而不是设备当前位置。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C02\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"能以手动放置的图钉为起点选定另一处地图位置，并读取两点间以公里显示的直线距离。\",\n      \"question\": \"能否从 Accra 市中心的图钉量到 Tema 市中心，并读到公里数？\",\n      \"check\": \"从 Accra 的图钉实际启动距离测量，将终点对准并添加到 Tema 市中心，确认测量界面显示两点间的公里读数，而非导航路线里程。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能通过网页搜索查到指定城市的坐标，并辨认所需的坐标字段。\",\n      \"question\": \"能否在 Chrome 中分别查到 Accra 和 Lomé 的十进制度经度及东西方向？\",\n      \"check\": \"分别搜索两座首都，从搜索结果或打开的坐标网页中实际读出各自的经度，确认对应国家，并核对经度符号或东西经标注未与纬度混淆。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"能按地名搜索城市，并在地图上定位该城市的市名标记。\",\n      \"question\": \"能否在 Google 地图上定位加纳 Accra 的市名标记？\",\n      \"check\": \"搜索 Accra, Ghana 并打开结果，确认地图实际加载且显示 Accra 的城市标记，而不是同名商家。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"能在地图上的指定位置长按并放置图钉。\",\n      \"question\": \"能否在 Accra 市中心附近的选定位置长按落针？\",\n      \"check\": \"在 Accra 市名标记附近选定一点并长按，确认图钉出现在所选位置，而不是设备当前位置。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"能从搜索框或图钉信息卡读取手动落针位置的完整十进制度经纬度。\",\n      \"question\": \"在 Accra 市中心附近落针后，搜索框或图钉信息卡是否会显示该图钉的完整十进制度经纬度？\",\n      \"check\": \"实际落针并查看搜索框和图钉信息卡，确认至少一处显示图钉对应的两个完整带符号数值，并能辨认哪个是纬度、哪个是经度。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C05\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能使用 Wikidata 站内搜索打开指定城市的实体条目，并读取其地理坐标属性。\",\n      \"question\": \"能否在 Chrome 中通过 Wikidata 站内搜索找到加纳首都 Accra 的实体，并读到它的坐标属性？\",\n      \"check\": \"实际提交 Wikidata 站内搜索并打开匹配条目，核对实体指的是加纳首都，再读出地理坐标属性的两个数值及其符号或方向，记录显示的是十进制度还是度分秒。\",\n      \"fact_id\": null\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrI3DJaOckEZpqARcpdyloFe6ovW_Q8e8CPHJqGE6T6rw6UH9Q1V-PQUzOfJp_r4YItrIK5L3p-wSyfVLsMwepJ1-RK-R3ks1A0NaIIe55lDaPmx9qWvR8x4GEa4-7TIbum67Rs9yIccKc8ve-9SB0zEXP5TEaMyT0oXtZ0Ot3uUkzOtP_u6V6RHtbe49bCt6vnk1eTv7unxMewwW4zWdYiXMRhV8R9FY5RJlaayBJt1l6xeONyEQdSaAFHjW6-TTsDf0vP2h97BqJ65G2wocGt4RZJQCMNEYVJIqCOJcyYSq49CKojNVV30ME6kVdbPtDbjGEI837ZisqjAAJBRHxsxGuaY17uWoTaVm8KrBJTk1uq1epy5TE5pT7S0MuLxYq60UL26yOON8Xw0XAVUYMdzpgAMQzAkfl_dNsJMl-iM_Ihz9R9P-3zU2WOrMnvYG9WiJUZsAr_YQg74aYu_hq82SlUBNVduk8YMSIBgnxCuEbcj95mBsjWHJPNZttYH9h1eQ9Ux_AJz6c60HwMRduRVRc_o2B_D97AwWaijk_KkIFdQA2gx8rxgXJnnMVp0GMTfz-jupYDJvzy3fpT-6EfcQt1KJrKbWfOAyRR2iK1_guZ738yIpR9vJGA8JH-otkfQF-PYoi-pA8P3yyHH1a55rweoRwtyoj7odycvXQOhkXomSVJEYZDFF4BUTvFU_A0dnhKBfzHOBOxzF2SkhTU5_EB3hoLfcNS32NJ8N0SMrbHVjxfSd0YEBtXmzLec8hTRgyZAcDkIYawKxRfJf8owRfOlMmqTlVe0C0Utw4tVPcb5OSP3nlnq8kq0oeVPbBEM1540sdgqFV3nKKliLOT73MmnyEJla_dY5_RUq5SKNn_9sIyKck374y5iD5go8TBhKyTNqL99xaYfLunw15Xo2zkkYOZ1uM4kkjbKwmx-b_fDBYWdlwyTas4RgrSp9R5DCPW5tK8r56bL9YmeKKTUhPM-wyJuArUcKGoCxszTOriwEjMV9h0JNtJD5EOBBEbUEIYkD31SRcCTqSaY-7Pqc5to0Z2d5hMesW4dGLbQbRG0O5thtQ4cRQ2rFgEZdClWonFsFDktAURTsBtTxDP8Pjp0UrAqDV6GMC1ZhXpD4bR3dG8WAJo7pn53wHMRjz7eFxsyWeOJ7D44jKciNyLDZyF9UpeThjE128VZMCktgDIQGO6OK8KXJFP86S5mnFVIuYBTtty1W6UNMN6R98ReWzNccwhPxD6Yevsi39DIOlPdUhOHOy62u8Cs7KduL2Uw86af3iP8sBtZ35wj1Pr-Y2dZi9zhOpw2TJZNhcwlscS_4B-twvbPy5m4l1RACN0bd2AEZCQUzHLKGIBCoViA9ryiGw1ot7NcWHQ8vNOls51ID-k7zS55FUk70nYttC-z-RZ3U1zRf83xP7mWh8IQ4iNlxlf7Rt1E_KBkGB0PTCQDJ5tSPQaKhpVjFctJiGY7xEF6anY5CLJkr9BEm78uxAFhgKIh7R78I4VFAYyvZhSi4PJKXL-1E01ehRkf1K37f2JIYbNuFndLl8I1XRjeMxPdfS92DrfUle1p5wocberv5MwhnePXCJsVC92a5xlGe5w-fK3SYhH27-m3X31Sk7c755GaxDkK_V2wXhnNz0bRm04uLkE7KMxankQIT2Lr1DRdxBSwSwaBEXHhUpn-XHQnVeKO4JI7AB7oELQHsWP1jnQVyxUWz9XnGkLUIaKt-y7kKay5dTjxeCaAxO85a3ssQSPIRMO9d0hOzIc1LgqV0L9Jy9j4W6nH45MtumZsVvGvsbZttOZLLy7MvMmeVS0BXXWgohdhk7bCZbqoKKkFvLNj-uv-0gsFg25s4wpULi-OBcQdxULJTAEzq2dWEaJWXKup6dp7OAGAp-aXG3NwcMgC5IB-OoJcNmItzR_Y8bN7bG4Y4f9Q4X76bhJ5Plh0ODJKmh8-En4orUiHGpTpBHOfGF-w-DOtiHaPifpvaGsMfSim1WmteAqXLMGXInE_3ameu3qSb_s-DlncFvqNlRbZz9PllDo07PKARwno9rmA1VQLT4ifOw2wDXpDq3LKB03JoOUaFLfPMFIc3rQgFX0TFLV2vpUivgLArPseJVoMw09GxuByxfkw6WxQNha5hWoSvX40AugSYXpHFuWRw7b19rVczXZ1mwceOLGbqewo1So373EV28pA4qdHk5spxksscm1Irr2RkCkB2VE1BGUSDTMIbk0iIuPwdYPvUyf7LxAyvEoPO-YAYYC2PnBAHWYkn3uwBxCzCYLmfxZs657RZYojFx7mp8XEjYRre3zKN6wo0vehtq1CyCyAk82R-EOs7HuWsohCjvA7QFza3f2rDk2y7weHXC57ZHKLfV0lfSaWCIGCXqh6_TlokxJHpa7YOt7WLMT8Xr7Pk4mTXb68KLJ39wkHMp6u8GCgcCt3o6rdRIeHHkUkhVI3Ue-u3kgUMj73kGU0atkP8rFZsZL3hcmLc8g-8A7CsgGEDxJLssnmCndsmxlA1g5cuXk-X6ybkEzsVuk6fiJjSQfBADG7K_g8vSu3Glo8qeIZkV6xYV3bMl7gjmABFXM9hYlATnDFjsCb70LAQBLBtN6TwYmzTt0nS0qskutsreB_ddsZ58EpOFVLxs3A6LO6ZNFWdYjcYaw9ZMDq7Ovd2UeX6Vl2vOo8pNhJCi7U6yyj3w_GCCaKRhh6ailDAGKjf1Ww5DTb-KD5WxRFZFJu9-MCcHjcoFTKXtg7fyiY0mNowQ1NWum0PBNBXRhBAC_UMmWCbWkjDHDitoyX4ZiBkW-cu_UtdGAZux0xNbzHamRjKs0Zx7uUaqaa79jiOnICwAyjiYPzEDPFdQSC8UD6GlUbxm4DcX0_uiDL6ED8XPNwjHpApqWiOolLn6FV7gNOiZomEgifYJguuo-q7Adj_o2SpOWinMtB__MGZfenjS7i3PTSscOcGtLxkvUEUbhr1SjBxHHTaOOyOajVG0bRJdyHIpWfF3_lsZLlmzvGiwTfdJTJ24yyOBXBgbMlbz2JkBFOdZAjVwcIzxaRs3NIRfipyUDglzihJcIW6X7ZooZaNBwH-nBzY7uDzljl79kkOih4BzL_inzWGmttzwf7NVfO5ofx01Va_FPHG5ij3MzXnxo6atN-in0TOVZB3hV-K5QAxGLc0WDz4Vx2O7U6ybW1I77jgZb_dygjKpcHusl3IdEG6IuN3A9tShL50SjUwoMuPu38-UB7xQdCt2WzuRQqCHWh1OaxEjSEfjSZzciry6oh4P5QQFK3lPiOnNxlb_NsLioR9Fsr4jF-YZdTso3HLSt5nzoRAbfR-0GLYJxZybCkxgvaSaH0dPQxOwdKMrbMw-QXuuCK1CWRiOu6-03R7VxJykYtXJoJiKaMZRhEivoiAtai6Xe8-rXAFr6pezzweE2C_prKa9erXOZO4fjg0Wr8Zv6y6SbHmjtRpTDi-HbdwIXYYnBo9m827ZaQyUqzdQ20axqXJ7mh2nwIpaGl0aQi_b1zzWM8T1ueUQjlS4qs7h67pUBI-zasojc3mt0oI9JNNaCYOh-hWv2gdkr7NVmRHN0Dzb9sIKHBWRPUzQOvsgBF09aSn-I-cEcfP6Y5CL1wdJOQMH8KNkU8xS80y8eNXlSFQz8DQMQZf8cWISxIn4ky26bkrB_RlDXhN8emmJ3DVFAurvoph5o55dgsLDvKIp_5FWv6dqRcMQlP-eO70jESNvXeXcOi-M6O4MLM-YoNoV0bguTe56Wf_NtBJtf5QQB07zpmdDffxx2lNFN7-ZkBO8IlqDiHl24YujzrFc_1oTrkok4n4RDMk-jFb1U-Pd4HNL_k7DQQREmXSgc_t3go9Kt5e-s0l9AmtcbeM-H0CwmP48Wztc0X0DyNVw39LPA5xfJxGUWHMl0Fd0Oecc40Qak3t8icfZH2tF_fPgyc_sRFK0mHyHlNNWoMcgXpwjS-0ejrmyT-WuvklcMDPyuGWFIqf3zOSu7yaAeAWVTuEpWaX9fZ9upv63QXlLiEctTzQL4RhX-LYigDnAvRkMj3iOpwW6khm0LjRFcPv6VflhceWh6WSTOTk_pvF55tFuu7OcBkPfmSUy-RP-.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_05b5225680f90be3016b2370c7feec87d1bb38b5ce0d9e1e5d",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3085,
+    "completion_tokens": 1439,
+    "total_tokens": 4524,
+    "cost": 0.022101,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3082,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.022101,
+      "upstream_inference_prompt_cost": 0.007711,
+      "upstream_inference_completions_cost": 0.01439
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 104,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

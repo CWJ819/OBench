@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797486949-TR0o69STHPcmNc9xw0QZ",
+  "object": "chat.completion",
+  "created": 1797486949,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"leads\": [\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在地图上落针后，可以在搜索框中查看落针位置的十进制经纬度。\",\n      \"quote\": \"落针后搜索框会显示十进制经纬度\"\n    },\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在地图上落针后，可以在下方的地点卡片中查看当地时间。\",\n      \"quote\": \"当地时间\"\n    },\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在地图上落针后，可以在下方的地点卡片中查看当地天气。\",\n      \"quote\": \"天气\"\n    },\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在地图上落针后，可以在地点卡片中查看该地点的简介。\",\n      \"quote\": \"显示改地点的简介\"\n    },\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在地图上落针后，可以在地点卡片中看到该地点的维基百科链接。\",\n      \"quote\": \"附有维基百科的连接\"\n    },\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"可以右滑地点的 Photos 标签查看该地点的图片。\",\n      \"quote\": \"右滑photos标签, 可以看到改地点的图片\"\n    },\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在地图上落针后，可以看到该地点的分享按钮。\",\n      \"quote\": \"分享\"\n    },\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在地图上落针后，可以看到该地点的保存按钮。\",\n      \"quote\": \"保存\"\n    },\n    {\n      \"ticket_id\": \"H04\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在地图上落针后，可以看到该地点的添加标签按钮。\",\n      \"quote\": \"添加标签\"\n    },\n    {\n      \"ticket_id\": \"H05\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"可以在地图应用中进入导航模式。\",\n      \"quote\": \"能进入导航模式\"\n    },\n    {\n      \"ticket_id\": \"H05\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在导航模式下选择两个地点后，可以查看乘坐交通工具的路线长度和所需时间。\",\n      \"quote\": \"交通工具路线长度和时间\"\n    },\n    {\n      \"ticket_id\": \"H05\",\n      \"app\": \"com.google.android.apps.maps\",\n      \"capability\": \"在导航模式下选择两个地点后，可以查看步行路线的长度和所需时间。\",\n      \"quote\": \"步行路线长度和时间\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrI3loCKOD7Lx0F3HxaSprW1FUOrxCPJX31-RrRSOXJ3EReFBzS8P0P5K-tFztw4YqsF1Cgs1ze15nW0kmFJ_sS7EmkZBBXnY37lV-0h-_dmeSvN0oPpobmRr-6BnhD5SEkRAxY0fffKh-HcBg1XeSni_kKgeo7BdAWK6ki9fWNJ_MYvWMBlJz4K2Z-mKNgiw937PTQ4CvQMqLCUOygBVlCvmVrbJ39Z2bH0JLPBnhc73MdC7-7S3C-nhtI4xX1-0G5LaEBut8I7GwXRY0wx8xvGxrvf9pPCi3XUdcW63gUqwsbvwGGh-QLXPhJz2Ocwm421d3-vJGa3BnuwwXoWNA0dtr1BrLrIJFC5DB3D-gsqyRf2yI3K6UEupW1EuUXMoF8tGJIPzbAgqOPKHyjp7AOrEYaWyko6-imxV9ixLQcdSSWPxqNq83tUPC9mxWpQs1FL70ZNhG1YUxOGYrF1tWM_6To2DjcZD8BNzVHk_kZlWADSxzkAt0j1SQ6pb8BWnSW8ikANhRNCrse1rhpCgJmAmeRQyHsEOWdAPuPCCbQOutxEbBLUCp4KDAVxvPvObQtTGb0ucL6uRtMh_-TyuS-LyFscsGmI9AFq2TMP-M2nMqjXxyPI-q7WFxXue1gntyL9QA9jjFBy-SXOIZQ1tmnMj2W7rBRpNXDiiKupEK_FQbtdxniTpz5eXbJscHguWYUmY9bl0fyK3aNvpFz5JaUZYCDcIeSWzYSElLWKW1lORmr_YjDL6_d1SrGPcr1m603ZHwOTAJzoxm5bJ8UuFov7YUElqaPKX-BkQ5Q7KKiEor5srD81lCvbMv02BpWR4ODt3G1rrEMgoSCdyYULVK-DN9GeELh1KiOhyIM2uoY1NvWWJpjMqmSa_5ZYMW-xu89LrLMQcyDeb7PwX7PzGR4Mlg-471owUscfjIvUpmVPcouIWMVeFRJtGlcX-ci1FfrZpQ-7Ob-0WK66B62v4pE8znATbya3DkUCfGZg-OefRVUDbWJaABdETaC_UJKsNlxXxBE8LAa7GdoPOn1VQVIegQjd0wwPFbdIVWysaW2AQDSlCQHLeUU26IX5iKLIHiWmbADvuxW-LFMMQumgh8RN-bg87hiX8A1r9HNGq4arfYb2yFZdVWmmpPBROG75G9O9EsvWgaGdroZ_QwcfWuYVAhzVDq0RWj9ELMh0QISXN2JFvEm4A-lMoPIlRXBsW5pmjicA0oYK_MMmEpkPdDgI4yDBhOEcAIOzW86hDsswrF3tOMjRaTE1CGN97fglqMc8HhY3aPbx1O7cUjJ456jN4ZbSojUJKkyMKaJiCO18Rll4OMdM6AbJYDlZkbW89n_J0NFo9tOxq75CHl2VbwsBnWnge0WfoU2eEPuF7fz_RjcEYRXmfOgsFf6sJo4B2PWDUcKsOhq7QwJAKbVddeGgeKv14_8b8Ba_Dgtb1yezWDp1AxIUlq0njYMTuHyDfKn8KRVuhtShM0PpKi1Nf39HaxtE6auZoaqQ_1zgULRoOGKXb5r6wtytCmb_5hz1WQXAWTVwbHyxs2r4c3z5D5cUTp5wooHxcV_L-oucZPwRrsZy68LVu_jQL7kfQ4r8ZH5eTmzK1VivqErSpT46OqUFKlNbR3464mAL-0pNU8_XeWkqsyRuW-Ov4M1vV9gRRsQlFz3-O8d7JXAVVY1GBEn5hRdpIxLz4JSpIA9K_LAOM2dPVfOfvcptXEoknib_0IfR3e_h_MGIFs7ZNikvZXqnB9avhI_Q3umjmD5pW_IlcR0dE7vnOelFQ_1w0GPBBpi2bivk_pW8DKN_Eb44oVnzE3QOF0-b9u__cTfbawwdzsd_cpFSZgVcPMnED3u5D4MqzPrDeK5tyXETldTWRMA75kqzhA07Gp-I674GF8B2yJDiZNQSeCatqM6PxNio7yPg-abH9DG1_flOuxrZhI5TyNagDAn3Ln7UiMZdeBmN1lYLHIt30vpT1ULaJw-M1xe7YlrjfCrB_pKGOKLqz8c-cCZdLJJ7LUbot-2G6ZdNlrLooPRz5WvNW8LmxbgxsS5ae9I_G9vlQEqWYY91A7GXSif2zGueYMrfybsV3ynDlmxuVCtj-unvM2mhhxx-AM47IsOopwydQi2LjWAl5JdnPgLhQAiKM7uStIc0eGRJk18ocQaBc4xtcdKP_z6V66s1d0oYMn9YLeKaCkGVKo9jHVFRNrRqL7mCyFfPUU2xjEa5uoSdNiRl_Q0hkpuxbdWIseUwUCyTZLjMW-eOXvsFtNVNM5uRCXbsY4eQVj99z4ZIfO5g-sEF81D7y1sIC_b7-2L_jc4P6mATwAKncK5gY47Bqcfvv8p88dToGiFqzwER2H0QXAcO-It2t-_YZft00_UIsesOP0Q5Jm6LcPA8AWH6VaoREoexVC0iLZoyhPWsM_TjFGNqyozz9iZDUyS9wPiiMtx9KkFetfCtUxk9GSw7N9A5EET-wh8bgyUzrJUh65sksJ8sQQiuyaNGR2eWYU7A2OGfFMkH6f7dgkwihZ9ARg0Oj4ySxP30ECRVbDmxlAbIMICyFNimkTcmBy-np4X0Y5qjGid0x5rCtxT7qQGX2L54sgUBhXGUPTjXVR8BrUBUVNXhF-5ZUDnpQycwCH3sLVx6UQKG3uChI4v1B9sT1iL5DeFymT92W0dycZOhF_fdQq0ctIrBCbGSsd3XLhfXXhIaxYbdRVzy9dHTWupWI4ZkgaSQ3jVN4m6_83MYJb3NDmcY4OEH7uIgyRfgBMttyLFk855lLmWleb-1GG4Rv05jwQcngCylmS_ftltIeVeMhdpEYRCV5ns6e6IutMWNd24QOAQu76YnXpLnLa83dwgMy0WaIYQlAiFwgenMvNF1IRxgs43OLkMn4WiPW73txKrIrXpnE2pt_4kTtQ9zGJolqPkKELWN4G3A9qLbEfEcu1BrjlB8R983fDKhQY-f0MsHIUCDvhQ_qkYyxZHd71AarJdqaE5aI5C9LXNn4g5IpZ5ys7p4AuqwKT-2BPvvUnpn0eyLcOaNv2HzOTNPXNO5j7NxEJL9uBjC9ioEsgo7cwfL7ovlHzSd_-hceMwTXBgbsA1KqMjEPzMbaO-dd8-HBzBWjRBSycviCL_c-UacZcECFiOIP5OlRXl-W5QghvWVBo2gm_M1pJ91sLBYR8_9PvGtj1IYOnwBKIUeXyEo4GpMNjcwmh3yYTlBqsxjpE94eoNi0E2-QBDHclwHSEMgKVGn49Bf7YF6CIDh2dW0CKHxhAOi_2ywY475h9DiNXriHu9fOJmifIgJoshvQWbNndNKayczlTXjuBZkPFo0i8vnRmCR_a6SWlEopIDjkxElY90ctdEO7fyxDI66FHjfmOLpcoHW1csXT3lIWyr1yz9hb3ovTS7ax_dKQ0jhZpj_cZYzxHyiNeArd5csa6Pp53CxlFvBZHs6GANdCPRFnPuqJcn8fn7WCGO9c_enkArxqoODlTDHL9hkYRqUN355fI62-eBiopVkSggVk1lqsUL3cClXuH8d-VpceXfwkKfmSMiBlXr8YOS9r5wjknf5Y-I_padOrYCmTKFWgDq30nhCCuJWB_iZq4-nB8F0nJpreqC0halVzW65c7ym-Tcu49ixHoOLq_T3O1ML33tb-vKaA00_yk_w0CAnnWBwG-tnJTdQgK6JsLVqu6gcXdMxHoICsixpIm3_ltKQOv-zJL7vCmM3dYJN5pE2025fIWU89YijZzCfhjU0a9xoOYsslbeRti5zTD4tOr41jfgYYlGzx5FCghTZTorI-h8-pNSGWlpguKSiHZaEhr8XFht0ofYfDWngRoS6_HqcMEd7rYM8uyGQZdbwAIMlf8SQPhSKnUWNi2aeH9ijmkcJzKIugiB40jl-sWanLl3SvoQw7BqSPdZb5WGILFxCvNzt33URLW4g59Sj_vDfh7ycA7XcScISTz_qMhXHoE6A0gxkpZphv6gTGZIYZJDgcrDsRRPtm7IQdff5E9YkN_PoRx7CdwTOBEi6PVYzFMB0x5B0AYDUgk5aWdAJm3-VJ7Xa3lVouzS-EEb6dLNoglL1DTGCWZzfJncpFkj43fLH3EdkDs19aVqOaxOtSgdw4W9nl59vcUL7nBmu3hmq-7VwiHjZ2sZ26ETuHB-zeW3jU=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_00f6e742470a22fe016b23796689cc87d1b0bf8ef306f94805",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 373,
+    "completion_tokens": 820,
+    "total_tokens": 1193,
+    "cost": 0.008946,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.008946,
+      "upstream_inference_prompt_cost": 0.000746,
+      "upstream_inference_completions_cost": 0.0082
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 106,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

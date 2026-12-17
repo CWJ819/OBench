@@ -1,0 +1,34 @@
+{
+  "task_id": "task_03",
+  "goal": "将workspace中的图片202211111111.png顺时针旋转90度并保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "图库",
+    "pocketPaint",
+    "相机-pocketPaint",
+    "文件-pocketPaint"
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_03_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "mae",
+        "reference": "standard/STD.png"
+      }
+    ]
+  },
+  "class": "I"
+}

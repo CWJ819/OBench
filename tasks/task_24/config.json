@@ -1,0 +1,21 @@
+{
+  "task_id": "task_24",
+  "goal": "查询加纳的首都Accra的经纬度，将城市名称及经纬度添加到 workspace 中的 cities.csv 文件中并保存.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_24_1",
+        "type": "csv",
+        "path": "cities.csv",
+        "accra": true
+      }
+    ]
+  }
+}

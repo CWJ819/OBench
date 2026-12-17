@@ -1,0 +1,6 @@
+{
+  "tasks": ["task_43"],
+  "mask": {"mode": "unavailable_message"},
+  "network": {"proxy_host": "10.0.2.2", "proxy_port": 7890, "check_url": null},
+  "app_list": "descriptions"
+}

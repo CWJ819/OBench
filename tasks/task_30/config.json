@@ -1,0 +1,30 @@
+{
+  "task_id": "task_30",
+  "goal": "查询 workspace 中 photo.jpg 的拍摄日期和时间，精确到分钟，并将该时间以\"yyyy/mm/dd/hh/mm\"格式用红色文字标注在画面上，保存到原目录",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_30_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "red_text",
+        "reference": "fixture/photo.jpg",
+        "text": "2022/01/23/12/34",
+        "error": 0
+      }
+    ]
+  }
+}

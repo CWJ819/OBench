@@ -1,0 +1,17 @@
+[
+  {
+    "candidate_id": "C01",
+    "task_id": null,
+    "reason": "候选要求在空 workspace 中新建仅含指定句子的 .txt 文件；task_02 要求交付图片，题库中没有等价的纯文本创建任务。"
+  },
+  {
+    "candidate_id": "C02",
+    "task_id": null,
+    "reason": "虽然与 task_02 同样交付图片，但候选验收要求中文“大西洋”和英文“Atlantic Ocean”均完整清晰，task_02 验收的是指定的太平洋英文句子。"
+  },
+  {
+    "candidate_id": "C03",
+    "task_id": null,
+    "reason": "候选要求在空 workspace 中直接创建包含指定句子的单页 PDF。task_02 要求交付图片；task_09 则以已有的 note.txt 为源文件，且未要求 PDF 只有一页。"
+  }
+]

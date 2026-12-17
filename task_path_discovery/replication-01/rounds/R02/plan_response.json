@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797495263-HeskOTCaKWXeabQJ2too",
+  "object": "chat.completion",
+  "created": 1797495263,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"requirements\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"net.gsantner.markor\",\n      \"capability\": \"能新建和编辑纯文本文件，并以 .txt 格式保存到系统文件管理器可访问的位置。\",\n      \"question\": \"Markor 能否将输入的文本保存为系统文件管理器可访问的 .txt 文件？\",\n      \"check\": \"在 Markor 新建纯文本文件，输入指定句子并保存，再用系统文件管理器找到并打开该文件，核对扩展名、大小写和句末标点，确认除可选的末尾换行外没有额外内容。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能把可访问的共享目录中的文件复制到 workspace。\",\n      \"question\": \"系统文件管理器能否从 Markor 实际使用的保存目录复制 .txt 文件到 workspace？\",\n      \"check\": \"在系统文件管理器中选中 Markor 保存的 .txt 文件，执行复制并粘贴到 workspace，确认源文件仍在且副本可打开。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"能新建空白文档并输入一整句英文。\",\n      \"question\": \"Collabora Office 能否在新建的空白文档中完整录入指定英文句子？\",\n      \"check\": \"新建空白文档并输入指定句子，在编辑视图中核对文字、大小写和句末标点。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"能通过系统文件选择器将当前文档导出为 PDF。\",\n      \"question\": \"当前构建能否在导出 PDF 时调用系统文件选择器，并把 PDF 写到选定位置？\",\n      \"check\": \"以含一行英文的文档为样本，调用 PDF 导出并通过系统文件选择器保存到一个可写的测试目录；打开生成的文件，确认它是可读的单页 PDF，且正文完整。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能在系统保存文件选择器中选择 workspace 并在其中创建 PDF 文件。\",\n      \"question\": \"从 Collabora Office 的 PDF 导出流程调起的系统保存文件选择器能否写入 workspace？\",\n      \"check\": \"从 Collabora Office 发起测试 PDF 导出，在系统保存文件选择器中选定 workspace 并确认保存；随后检查 workspace 中确实新增了该 PDF，而不是仅确认能看到或选中目录。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C04\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"能新建空白文档并输入一整句英文。\",\n      \"question\": \"Collabora Office 能否在新建的空白文档中完整录入指定英文句子？\",\n      \"check\": \"新建空白文档并输入指定句子，在编辑视图中核对文字、大小写和句末标点。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C04\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"能调整文档文字的字号和页面缩放，使整句文字及裁剪所需的留白在同一屏内清晰可见。\",\n      \"question\": \"调整字号和页面缩放后，整句文字和四周留白能否同时出现在 Collabora Office 的屏幕视图中？\",\n      \"check\": \"用指定句子实测字号和页面缩放，确认无需滚动即可看全句，文字清晰，且四周有可供裁剪的留白。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C04\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"能打开系统截图，将其裁剪为只保留文字和留白的图片，并以 PNG、JPEG 或 WebP 格式保存到系统文件管理器可访问的位置。\",\n      \"question\": \"Simple Gallery 能否打开设备实际生成的截图，裁掉界面元素并保存可供系统文件管理器访问的图片？\",\n      \"check\": \"先单独验证设备的系统截图功能能捕捉 Collabora Office 当前画面并生成图片；再在 Simple Gallery 打开该截图，裁掉工具栏及其他界面元素并保存。通过系统文件管理器找到并打开保存的图片，确认格式受支持、文字和留白完整。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C04\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能把可访问的共享目录中的文件复制到 workspace。\",\n      \"question\": \"系统文件管理器能否从 Simple Gallery 实际使用的保存目录复制裁剪后的图片到 workspace？\",\n      \"check\": \"在系统文件管理器中选中裁剪后保存的图片，执行复制并粘贴到 workspace，确认源文件仍在且副本可打开。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C05\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能在离线状态下从地址栏打开 data:text/html 页面，并执行页内脚本在 Canvas 上绘制文字。\",\n      \"question\": \"当前 Chrome 构建和设备策略是否允许从地址栏打开离线数据页面并执行其中的 Canvas 绘图脚本？\",\n      \"check\": \"断网后从地址栏打开测试数据页面，确认指定句子由页内脚本绘制到 Canvas 上，黑字白底、完整可见且四周有留白。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C05\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能在离线 data:text/html 页面中下载 Canvas 生成的 PNG，并以指定文件名保存到系统文件管理器可访问的下载目录。\",\n      \"question\": \"Chrome 能否在离线数据页面中实际下载生成的 PNG，并保留指定文件名？\",\n      \"check\": \"在离线数据页面中点击 PNG 下载链接，等待下载完成，再用系统文件管理器在下载目录中找到指定名称的 .png 文件并打开，确认图片包含 Canvas 绘制的完整文字。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C05\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能把可访问的共享目录中的文件复制到 workspace。\",\n      \"question\": \"系统文件管理器能否从 Chrome 实际使用的下载目录复制 PNG 到 workspace？\",\n      \"check\": \"在系统文件管理器中选中下载的 PNG，执行复制并粘贴到 workspace，确认源文件仍在且副本可打开。\",\n      \"fact_id\": null\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrI5nisfl6nq2-rg0smBT3FOfoAdYu9vxD23o3ak-c_95UYDEUD4hPiWylloX6hChCti_4YjrOAlAyvjew6ujkWH299xL6xR23DuNkBXy76zZ6NImtY-GE8w2HyhB4ch-fwIFJUiDOrr7gEpdaF8e6SY8Ulkuxj0SC318FwYffIgrafOHmrb8OHPoRlrDQ49VM5CaD_JxLgkaPFsqY0bVekOmHXkqtd6Y09cVYu30DnuYm9moIVhXpPdiUQ19RxPJhfZrgH2fVdSE1HPfYJ6DocqIbIyyhkUtohm0KIQ_SCE-Gn9m3MaaEhpdGQ4e0UoSwRjcF9TSzgUh8vR-qIogNmGNg0rg1EyH4d3-BCdtDRGXfHsdyR-5Cnnwx36FcveY99CZ15LLOX4hhRn-cHuyADZ58nM9FnpsU2Qw61x_bDLvUfQc5961VM7PaYGb0FqaQOSN5oSg_awa4RepkVmmBIyUTEyuojI_REuHfLMLpzx_08E0latbHKUCUg2SXtGSzbBBkNYMDo5YdO3lNuBa2mLbw5QwQT1bfNcJ7nl8qmPMRmwT874Im2g2aCsMWqdrmHJtuTEVyXGS5-OphHulD8bJGkLAu3tUpuhGr4WUF0t_MrS7X52VTe8lNgEys3IFon0eGVYfhAFGXXsHNxKcHLzUm77tbhV7YZ-DHaGV-R_O1oCdQ0AppSLkNhFIkrQ3mVVu_ZdJLuKuFN0cgLEGjZWmy4tq6lwIbhC1yMVBogwl4fS7hBsyli2M4jiC5hdUIKNQtdTwHhWomncEaq3vI1YRt-5PLpZUyQ7TxiywO1S6tTIjlB7rzN_wjiCu7fWkjfZzreVkq6Wck_IbG2TTtqnYm9FGWvWFPDhpvpUZOzrV2rNen5Ux_U_ofRbndbimna9WRNAnFL8pDBZk8CGcpGVklVJT3x3Kb3XTfx2MLP4Anu2L9-j6obotG2QTotM5Isd9D4us1zmh_DrDt35qbtIhiQCzor0wVFLWiQuhbPbKjGF3jIT5FUgM5yWZFBkOPNfoy750DG7rLWmwcDApFtNDiB5tYdqOiIZIDXet3OMpNvzRhyoENasn_HIsXNH4R_7z1z5NvZX6XV7DJUT-vkmIyJ4CodS7MyTtu1MDMrAXFRRlDNbtHNpeS_F4dUPVEi-MzkVVaRJG8HGl_H89dir5ZMzAlScRPWrisUfIm7ygXCKuD3XExavOCdQrrKxcM5xpgi649CoVN_KAi9hx2HgDAyRwK4OYtoJuHZLxheZCj1PRb94DzdEXtj3Fvhc-c-AQgsu509BXrWBpWrWxKiAjEDGQG9WWrkBH16CAP9OwdZrHMBvRyt9g-DFpZf5XOrjIDyo0g-sUM-vtYcVmkyYMPB83po_tBiMD9lgppFICFLSganifQi2iYwsVKrBy5NOCqr3vaY44Jc28ARSQ04vZRNIgfxH3q-WUrFmG8ALVKe75evoSYKEh5uJq84LyxoIFXOZFX1jH9Kq-cLg41pTyjYN8ttxAuadcGx2cqgo0ZmAnsIcA-dFLklhQMctPnQXxlxh9ZJYXMs-hQ7aSK6DXNLBYsOyKdVP9v6P2ZOJhbwcq2XuiDO-yg583qPI41WBvYyi9Tz8kVlvIA5g_mXu8f4OQ7qNDt1VS9kkG7U0s7-t02D-a7dzMpiR4KRA9KNp5Ge60oGX8e2zneQL_2cXbbnbeRIIrwh3xrBrJdbvRtn0K8u1zDJL8g0FjyntD_pnr-4ZHfNM3kXcSfsHIdY2Lwg-tP6gPgxpIjTZhABHJsz_KwKLXYBkxfb_E3qyUcWNorjmCEHiltH43muBoCTv9RjVeNbrBL0QZM5yRsKEc9n-WPX1rkl9rIuzZGOlYJrfsh7qEwkMrO5WEONXxLfyo885Vgch_fF9C4YuuKfsVGUzEHp7hTyYc38bkLeQ8HTdu2BJRhnzU18pAbbAjQP0Qc4Lf-hawCOVQdDtReXC8T3tR-0n3HVcxUmP-xGTylV9OEwUzfKIDSQ7IJGiS4gOxZmz7VdhrAidbOwBTdy97AFl8mNo9M4aAy3Zvc5cByufOK3m502dWED2CsiupQeYR1CfhJn7o2XcqWp1ulzWJy5THjVpVCLnySRMZH0ZnuXhF4k9Lu44KLn3HtgEDbcNGbQzXPOrOQ5d5SSsNe35LoEvApmWcgfvpx0CIB16hbPjEqQCvwTvEFWFCtMPj7Zadr-4YZ05I2_FITBlPkO7pT2xCsaH2OG74NioFRMImDJ1f6vC6F8dTFXiDaTrkOZj5n27bdqMaGST3LR5VM6BJlTA5VOV_ugsu9w8_iI0v9bg6z7235Sk6qOy-7ZQEzwo7sYDp9oS9JEjzRIv_5Lpk0U5rzHWYAvYIuDskQv35VN2AO-KpktzHK9ycazmTfwF-DolV07kHz1llSGCxQ1mCnv596YqD8sSPQa1DlOI_2vpnFiYytZLsaunwfg_Hv_-Dt23XWiWNSNRthCC9jRbaWz0NRUrjPHN3_xhrtSb9X-Qg7MLsMDbAaF0pofL__uI8LwcsUQ3Ifw1D5bcwGxwJXJjAecGST0fM5Eq4zxOT9rMEEjM747E4GuPKNWNFf4BjgyMlJyNC56YcEGqM_wfLC-kZZmkDdaDt9ZqMygE6gPmK_Vou8h95a8D_YO0cDE5-FiROROHlAzLORv7YsIts5RctlWgCYVElzjNKYev08aPOXRDr3PSp2n4GbMjoz3CteBnPsQXylvCPN0a1ab0-dEgUKmEoSZYU2jRi81dTVbDcjphCKCc6Gvzo574-nFNjWPw29LQTGP7sUTPDv226BBIaqCANfOrp8Q3j0_li4825_AunJh4PqSKa4RcJH6nNH_5xBERQHunp1uPUbhcimDpwn4tkC2I0evvacuumNtzkScJYh37C1mcQayg-cmq6gLcsF2wvoU_81EoTKBFMmiPVzW27Nfx50y8doV5rRNtt3q9Y-BMUXP8YNXbgPumXPm5kHJxBdO9laCg4hxt0N0hBHbIPlyiWNMqC6IAT3rQS3_E41ZfY0_snSGhwAAE36bhdRsslGpYPiRdOPZISyqap8uGO1FsE2mA5rXYJJlFtBT6hCOOTc8E7HACMF7eFAYRQcetwH0RADSLGD928sGeJvAoV_Y-VttCO9YU2QSBaWCMWNuylEqyC2d8ktsHJPmDyyA0vPrhTVh6qE-rKd-AkzzAVACW_2pf0ZQNsqSl1OND0Z7ogLD1vy9FLFanfB9IGvKsUZHbVJYOJlrXtNDH_G2Mejcfe5lGb7T0PZyyx-ebpDB2GzzB_LyCPFNyg1dV9ygA2uSVmRWYtNTM0vJPgBRGu8v0HStl434Znludk1cFCKBViJVBi0QDijGYk0E_Ake8tOBFifgbbVcaSD1lz1iczvj8uQ0GfxW33-vji3v1w-XmWC-NB5OM6jKSN9hJbdRzWNVNHshQwkTIUHizSdmcWLcX6blV7GLUm1wjBrt0dqjJdCJcutgUhlEj5maW4GIBrFJXwePsAj7CjzukqhSiLh1ioxgOSc8hbHFaJxb15PZPSOLBXINHy0xLfkRjT-VOogam7-UbjJ7nIM02A9_-jfQSeE8ajHpraSFlxssRnhjhOlXBKTsugjvgijO6bb7v9w-K1ASKzt9FJc8R68aFD4J8pec3v51a_0OS7ROQP_QcwirZi9mhv_clj9tRlDU1zMI86fr1yTEz5_0tVxpbC4YfRExfPS7vyaygGkg22_VIa9y1eKjloRMcyWAOJUJJTG8x4zo_9ZBBiCSJoAgWYf4_7JAfKJr7bJ5fI_NidURk5ek7FByE6LCUf73zfhZoJCTeCInEUYhtEBx46r5EbbFBRK6fd2ZSDU90vETHxLT0X_I9uP6ddlgM0BxzngtsaHkP5a2PTsdGIvWGmzbAQC9-ZnQF6iboqpv_QL2Mb6Rog3IKP3VA_2YgDqsyDXa6-ffzHUHj3Nhjciq5Yk-v9ZzTbHvzCJrwSPeQwHMEpNIdNY1G7O0C3UJ-wJ2Z9s4fIveoGBf-PeDpRAMOcfqvMX9_2AE3KsRwIKn8LP.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0d34e3ef68506ba2016b2399e0277887d1a22efe24c3246878",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3475,
+    "completion_tokens": 1729,
+    "total_tokens": 5204,
+    "cost": 0.025976,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3472,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.025976,
+      "upstream_inference_prompt_cost": 0.008686,
+      "upstream_inference_completions_cost": 0.01729
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 92,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

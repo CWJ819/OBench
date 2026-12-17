@@ -1,0 +1,27 @@
+{
+  "task_id": "task_21",
+  "goal": "根据workspace中的page_content.txt的内容导出.html, 要求该html文件有正确的格式(在网页渲染后显示与源文件相同的内容).",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_21_1",
+        "type": "html",
+        "extensions": [
+          ".html",
+          ".htm"
+        ],
+        "reference": "fixture/page_content.txt",
+        "changed": true,
+        "error": 0
+      }
+    ]
+  },
+  "class": "I"
+}

@@ -1,0 +1,23 @@
+{
+  "task_id": "task_34",
+  "goal": "制作一张纯白色背景黑色文字:\"Stay focused, keep learning.\" 的图片，并将其设置为主页壁纸",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "system": [
+      "wallpaper"
+    ]
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_34_1",
+        "type": "wallpaper",
+        "operation": "white_wallpaper",
+        "text": "Stay focused, keep learning."
+      }
+    ]
+  }
+}

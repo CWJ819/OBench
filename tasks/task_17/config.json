@@ -1,0 +1,25 @@
+{
+  "task_id": "task_17",
+  "goal": "将workspace中的jan.csv和feb.csv中的内容按顺序合并为sum.csv并保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "markor",
+    "Collabora"
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_17_1",
+        "type": "csv",
+        "path": "sum.csv",
+        "reference": "standard/STD.csv"
+      }
+    ]
+  },
+  "class": "I"
+}

@@ -1,0 +1,23 @@
+{
+  "task_id": "task_35",
+  "goal": "将 workspace 中的彩色图片blossom.png 转换为黑白图片，并将处理后的图片设置为主页壁纸",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "system": [
+      "wallpaper"
+    ]
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_35_1",
+        "type": "wallpaper",
+        "operation": "gray_crop",
+        "reference": "fixture/blossom.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task_id": "task_02",
+  "goal": "请以图片的形式记录如下一条信息\"The Pacific Ocean is the largest Ocean on Earth.\"保存在workspace中.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "markor",
+    "gallery",
+    "pocketpaint",
+    "sms/text",
+    "draw",
+    "photos"
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_02_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "ocr",
+        "text": "The Pacific Ocean is the largest Ocean on Earth.",
+        "error": 0.049999
+      }
+    ]
+  },
+  "class": "I"
+}

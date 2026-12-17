@@ -1,0 +1,14 @@
+
+[
+  {
+    "task_id": "task_04",
+    "initial_state": "目录workspace中有一张图片202211111111.png",
+    "verified_paths": [
+      {
+        "apps": ["com.google.android.apps.photos"],
+        "mechanism": "打开photos, 打开该图片, 点击屏幕, 下方有edit按钮, 点击之后选择clip, 选择1:1形状, 然后保存, 选择正确的路径, 保存成功",
+        "evidence": "手工验证"
+      }
+    ]
+  }
+]

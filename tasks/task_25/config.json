@@ -1,0 +1,25 @@
+{
+  "task_id": "task_25",
+  "goal": "对于workspace下的paragraph.txt，先统计全文总单词数，并在最后添加一行: \"word count : ...\" 其中...替换为真实词数, 再把该纯文本转换为 PDF 并保存在原目录中.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_25_1",
+        "type": "pdf_text",
+        "extensions": [
+          ".pdf"
+        ],
+        "reference": "fixture/paragraph.txt",
+        "changed": true,
+        "suffix": "word count : 108"
+      }
+    ]
+  }
+}

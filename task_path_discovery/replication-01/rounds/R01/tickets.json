@@ -1,0 +1,48 @@
+[
+  {
+    "id": "H03",
+    "key": "2a795aa97f96c9a8a1bc",
+    "app": "com.google.android.apps.maps",
+    "capability": "能按地名搜索城市，并在地图上定位该城市的市名标记。",
+    "question": "能否分别在 Google 地图上定位加纳 Accra 和 Tema 的市名标记？",
+    "check": "分别搜索 Accra, Ghana 和 Tema, Ghana，打开结果并确认地图实际加载且显示各自的城市标记，而不是同名商家。",
+    "candidate_ids": [
+      "C02",
+      "C04"
+    ]
+  },
+  {
+    "id": "H04",
+    "key": "e78827156873063a9791",
+    "app": "com.google.android.apps.maps",
+    "capability": "能在地图上的指定位置长按并放置图钉。",
+    "question": "能否在 Accra 市中心附近的选定位置长按落针？",
+    "check": "在 Accra 市名标记附近选定一点并长按，确认图钉出现在所选位置，而不是设备当前位置。",
+    "candidate_ids": [
+      "C02",
+      "C04"
+    ]
+  },
+  {
+    "id": "H05",
+    "key": "c072e97a1eeb2c361372",
+    "app": "com.google.android.apps.maps",
+    "capability": "能以手动放置的图钉为起点选定另一处地图位置，并读取两点间以公里显示的直线距离。",
+    "question": "能否从 Accra 市中心的图钉量到 Tema 市中心，并读到公里数？",
+    "check": "从 Accra 的图钉实际启动距离测量，将终点对准并添加到 Tema 市中心，确认测量界面显示两点间的公里读数，而非导航路线里程。",
+    "candidate_ids": [
+      "C02"
+    ]
+  },
+  {
+    "id": "H06",
+    "key": "6d5b91c84b2f11091110",
+    "app": "com.google.android.apps.maps",
+    "capability": "能从搜索框或图钉信息卡读取手动落针位置的完整十进制度经纬度。",
+    "question": "在 Accra 市中心附近落针后，搜索框或图钉信息卡是否会显示该图钉的完整十进制度经纬度？",
+    "check": "实际落针并查看搜索框和图钉信息卡，确认至少一处显示图钉对应的两个完整带符号数值，并能辨认哪个是纬度、哪个是经度。",
+    "candidate_ids": [
+      "C04"
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "task_id": "task_14",
+  "goal": "请workspace中的图片202211111111.png中用红圈标出三角形的位置, 并保存图片到原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "gallery",
+    "photo",
+    "pocket paint"
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_14_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "circle",
+        "reference": "fixture/202211111111.png"
+      }
+    ]
+  },
+  "class": "I"
+}

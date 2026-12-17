@@ -1,0 +1,25 @@
+{
+  "task_id": "task_28",
+  "goal": "workspace 中的 document.png 是一张方向错误的文档照片，请将其顺时针旋转90度，并转换为 PDF 保存",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_28_1",
+        "type": "pdf_image",
+        "extensions": [
+          ".pdf"
+        ],
+        "changed": true,
+        "operation": "rotate",
+        "reference": "fixture/document.png"
+      }
+    ]
+  }
+}

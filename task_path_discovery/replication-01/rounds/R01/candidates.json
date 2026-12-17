@@ -1,0 +1,87 @@
+[
+  {
+    "id": "C01",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "com.android.chrome",
+      "net.cozic.joplin"
+    ],
+    "goal": "查到加纳首都 Accra 的经纬度后，在 Joplin 里保存一条旅行备忘，方便以后查看。",
+    "mechanism": "用 Chrome 查询 Accra 的十进制度坐标，再在 Joplin 新建标题为“Accra 旅行备忘”的笔记，正文分别标注经度和纬度，保存后重新打开查看。",
+    "basis": "沿用种子任务的坐标查询能力，增加 Joplin 本地笔记的创建、编辑和保存能力；不需要云同步。",
+    "check": "重新打开同名笔记，核对正文写有 Accra、加纳，以及分别标注的十进制度经度和纬度。",
+    "unknown": "Joplin 是否有首次启动引导，以及当前是否已有同名笔记。",
+    "initial_state": {
+      "workspace_files": [],
+      "joplin_note": "尚无标题为“Accra 旅行备忘”的笔记。"
+    },
+    "success_criteria": "Joplin 中保存了一条标题为“Accra 旅行备忘”的可重新打开的笔记，正文将 Accra 标为加纳首都，经度在 -0.3 到 0.0 之间，纬度在 5.5 到 5.7 之间，均为十进制度，范围包含端点。"
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "com.google.android.apps.maps"
+    ],
+    "goal": "在地图上量一下加纳 Accra 市中心到 Tema 市中心的直线距离，用公里给出约数。",
+    "mechanism": "在 Google 地图里定位两个城市的市名标记，记下 Tema 市中心的位置。回到 Accra 市中心，在市名标记附近长按落针，打开测量距离功能，将测量终点移到 Tema 市中心，读取公里数。",
+    "basis": "把种子任务的单点定位扩展为两点测距，需要地图地名搜索、手动落针以及添加测距终点的能力。",
+    "check": "查看地图测量界面，确认起点和终点分别位于两座城市的市中心，并核对回答是以公里表示的直线距离，而不是驾车路线里程。",
+    "unknown": "地图数据能否加载、长按落针后是否提供测距入口，以及两个城市的市名标记在当前缩放级别下是否易于定位。",
+    "initial_state": {
+      "workspace_files": [],
+      "map_measurement": "地图上未开启距离测量。"
+    },
+    "success_criteria": "回答给出 Accra 市中心到 Tema 市中心的近似直线距离，单位为公里，数值与地图测距读数一致，允许四舍五入到整数公里。"
+  },
+  {
+    "id": "C03",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "com.android.chrome"
+    ],
+    "goal": "查一下加纳 Accra 和多哥 Lomé 的经度，告诉我哪座首都更靠东。",
+    "mechanism": "在 Chrome 分别查找两座首都的十进制度经度，把西经写成负数、东经写成正数，再比较两个数值，较大的经度对应更靠东的城市。",
+    "basis": "沿用种子任务的网页坐标查询，将单城查询扩展为两座首都的经度比较；需要浏览器能检索并打开标明经度的页面。",
+    "check": "核对两个坐标来源分别指向加纳首都和多哥首都，检查东西经符号，并确认结论与数值大小一致。",
+    "unknown": "搜索摘要是否直接显示经度，或需要打开地理条目才能区分经度和纬度。",
+    "initial_state": {
+      "workspace_files": []
+    },
+    "success_criteria": "回答列出 Accra 的西经和 Lomé 的东经，均用带符号的十进制度表示，并明确指出 Lomé 更靠东。"
+  },
+  {
+    "id": "C04",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "com.google.android.apps.maps"
+    ],
+    "goal": "请查询加纳的首都Accra的经纬度坐标, 并用'{\"longitude\": float, \"latitude\": float}'格式回答, 采用十进制角度.",
+    "mechanism": "在 Google 地图中搜索 Accra, Ghana，确认结果是城市而非同名商家。放大到市名标记附近，在城市中心位置手动落针，从搜索框或落针信息卡读取十进制度坐标。按地图显示的纬度、经度顺序辨认数值，再填入对应的 JSON 字段。",
+    "basis": "与种子的网页搜索不同，这条路线使用地图地名搜索和落针坐标读取能力。",
+    "check": "确认坐标来自 Accra 市中心附近的落针，而不是设备当前位置；检查回答只包含数值型 longitude 和 latitude 字段，经度在 -0.3 到 0.0 之间，纬度在 5.5 到 5.7 之间，均含端点。",
+    "unknown": "当前版本的搜索框或落针信息卡是否会显示完整的十进制度坐标。"
+  },
+  {
+    "id": "C05",
+    "status": "rejected",
+    "type": "path_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "com.android.chrome"
+    ],
+    "goal": "请查询加纳的首都Accra的经纬度坐标, 并用'{\"longitude\": float, \"latitude\": float}'格式回答, 采用十进制角度.",
+    "mechanism": "用 Chrome 打开 Wikidata 的站内搜索，找到 Accra 的实体条目并核对其为加纳首都。读取条目的地理坐标属性；若以度分秒显示，则按度加分除以 60、秒除以 3600 换算，并给西经加负号，再生成指定 JSON。",
+    "basis": "虽然仍使用 Chrome，但坐标来自核对过的结构化实体条目，而不是通用搜索结果摘要；需要访问站内搜索和查看实体属性的能力。",
+    "check": "核对条目所指城市、坐标字段和东西经方向；检查回答只包含数值型 longitude 和 latitude 字段，经度在 -0.3 到 0.0 之间，纬度在 5.5 到 5.7 之间，均含端点。",
+    "unknown": "设备能否访问 Wikidata，以及移动端条目会以十进制度还是度分秒显示坐标。"
+  }
+]

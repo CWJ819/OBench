@@ -1,0 +1,25 @@
+{
+  "task_id": "task_27",
+  "goal": "将 workspace 中的 recipe.png 裁剪掉单据之外的多余背景，转换为黑白图片，并以清晰的 PDF 格式保存到原目录",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_27_1",
+        "type": "pdf_image",
+        "extensions": [
+          ".pdf"
+        ],
+        "changed": true,
+        "operation": "receipt_crop",
+        "reference": "fixture/recipe.png"
+      }
+    ]
+  }
+}

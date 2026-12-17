@@ -1,0 +1,27 @@
+{
+  "task_id": "task_08",
+  "goal": "开启暗色模式",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "下滑",
+    "settings"
+  ],
+  "evidence": {
+    "system": [
+      "dark_mode"
+    ]
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_08_1",
+        "type": "state",
+        "name": "dark_mode",
+        "expected": true
+      }
+    ]
+  },
+  "class": "II"
+}

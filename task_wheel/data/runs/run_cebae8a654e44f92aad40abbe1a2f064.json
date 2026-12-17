@@ -1,0 +1,413 @@
+{
+  "mode": "enrich-docs",
+  "created_at": "2026-12-03T08:56:57.810600+00:00",
+  "batches": [
+    {
+      "input": {
+        "doc_markor_preview_markdown": {
+          "operation": "preview_markdown",
+          "description": "从 Markdown 文档进入预览",
+          "sources": {
+            "docs_markor": "本地纯文本、Markdown 和 todo.txt 的编辑；Markdown 支持预览。可探索从应用内笔记/文件列表进入编辑和预览。当前 APK 的菜单和入口需核对。"
+          },
+          "previous": {
+            "input": {
+              "type": "text"
+            },
+            "output": {
+              "type": "text",
+              "access": "in_app"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_pocket_paint_fill_color": {
+          "operation": "fill_color",
+          "description": "填色",
+          "sources": {
+            "docs_pocket_paint": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。候选工作流可比较从画布开始和先打开现有图像；具体导入及保存入口待验证。"
+          },
+          "previous": {
+            "input": {
+              "type": "image"
+            },
+            "output": {
+              "type": "image"
+            }
+          },
+          "previous_run": "run_86460a1baf73465ba4baf7541d6aa547"
+        },
+        "doc_pocket_paint_pick_color": {
+          "operation": "pick_color",
+          "description": "取色",
+          "sources": {
+            "docs_pocket_paint": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。候选工作流可比较从画布开始和先打开现有图像；具体导入及保存入口待验证。"
+          },
+          "previous": {
+            "input": {
+              "type": "image"
+            },
+            "output": {
+              "type": "image"
+            }
+          },
+          "previous_run": "run_86460a1baf73465ba4baf7541d6aa547"
+        },
+        "doc_pocket_paint_rotate_image": {
+          "operation": "rotate_image",
+          "description": "旋转图像",
+          "sources": {
+            "docs_pocket_paint": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。候选工作流可比较从画布开始和先打开现有图像；具体导入及保存入口待验证。"
+          },
+          "previous": {
+            "input": {
+              "type": "image"
+            },
+            "output": {
+              "type": "image"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_pocket_paint_resize_image": {
+          "operation": "resize_image",
+          "description": "调整图像大小",
+          "sources": {
+            "docs_pocket_paint": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。候选工作流可比较从画布开始和先打开现有图像；具体导入及保存入口待验证。"
+          },
+          "previous": {
+            "input": {
+              "type": "image"
+            },
+            "output": {
+              "type": "image"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_osmand_search_address": {
+          "operation": "search_address",
+          "description": "搜索地址",
+          "sources": {
+            "docs_osmand": "搜索支持地址、坐标、兴趣点与历史；离线搜索依赖下载的矢量地图。项目默认初始化只配置列支敦士登地图，请按地图覆盖范围构造候选。"
+          },
+          "previous": {
+            "input": {
+              "type": "text"
+            },
+            "output": {
+              "type": "text"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_osmand_search_coordinates": {
+          "operation": "search_coordinates",
+          "description": "按坐标搜索",
+          "sources": {
+            "docs_osmand": "搜索支持地址、坐标、兴趣点与历史；离线搜索依赖下载的矢量地图。项目默认初始化只配置列支敦士登地图，请按地图覆盖范围构造候选。"
+          },
+          "previous": {
+            "input": {
+              "type": "text"
+            },
+            "output": {
+              "type": "text"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_open_tracks_record_track": {
+          "operation": "record_track",
+          "description": "记录运动轨迹",
+          "sources": {
+            "docs_open_tracks": "上游存档 README 记录运动轨迹采集与 GPX、KML、KMZ 导出；采集依赖定位数据。"
+          },
+          "previous": {
+            "input": {
+              "type": "location data"
+            },
+            "output": {
+              "type": "track",
+              "formats": [
+                "gpx",
+                "kml",
+                "kmz"
+              ]
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_audio_recorder_record_audio": {
+          "operation": "record_audio",
+          "description": "选择格式并录音",
+          "sources": {
+            "docs_audio_recorder": "上游说明列出 M4A、WAV 和 3GP 录音，以及录音改名、分享和导入。"
+          },
+          "previous": {
+            "input": {},
+            "output": {
+              "type": "audio"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_retro_music_create_playlist": {
+          "operation": "create_playlist",
+          "description": "创建本地播放列表",
+          "sources": {
+            "docs_retro_music": "支持本地歌曲的列表导入、编辑、队列排序和睡眠定时。"
+          },
+          "previous": {
+            "input": {
+              "type": "playlist"
+            },
+            "output": {
+              "type": "playlist"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_retro_music_reorder_queue": {
+          "operation": "reorder_queue",
+          "description": "拖动调整播放队列顺序",
+          "sources": {
+            "docs_retro_music": "支持本地歌曲的列表导入、编辑、队列排序和睡眠定时。"
+          },
+          "previous": {
+            "input": {
+              "type": "playlist"
+            },
+            "output": {
+              "type": "playlist"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_retro_music_play_folder": {
+          "operation": "play_folder",
+          "description": "按文件夹播放本地音乐",
+          "sources": {
+            "docs_retro_music": "支持本地歌曲的列表导入、编辑、队列排序和睡眠定时。"
+          },
+          "previous": {
+            "input": {
+              "type": "playlist"
+            },
+            "output": {}
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_retro_music_edit_music_tags": {
+          "operation": "edit_music_tags",
+          "description": "编辑音乐标签",
+          "sources": {
+            "docs_retro_music": "支持本地歌曲的列表导入、编辑、队列排序和睡眠定时。"
+          },
+          "previous": {
+            "input": {
+              "type": "audio"
+            },
+            "output": {
+              "type": "audio"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        },
+        "doc_retro_music_filter_music_duration": {
+          "operation": "filter_music_duration",
+          "description": "按时长筛选音乐",
+          "sources": {
+            "docs_retro_music": "支持本地歌曲的列表导入、编辑、队列排序和睡眠定时。"
+          },
+          "previous": {
+            "input": {
+              "type": "audio"
+            },
+            "output": {
+              "type": "audio"
+            }
+          },
+          "previous_run": "run_c7c32a36d5b84648b81326ef8769d699"
+        }
+      },
+      "review": {
+        "doc_pocket_paint_fill_color": {
+          "source_id": "docs_pocket_paint",
+          "input": {
+            "type": "image",
+            "access": "in_app"
+          },
+          "output": {
+            "type": "image",
+            "access": "in_app"
+          },
+          "input_quote": "填色",
+          "output_quote": "填色"
+        },
+        "doc_pocket_paint_rotate_image": {
+          "source_id": "docs_pocket_paint",
+          "input": {
+            "type": "image",
+            "access": "in_app"
+          },
+          "output": {
+            "type": "image",
+            "access": "in_app"
+          },
+          "input_quote": "旋转",
+          "output_quote": "旋转"
+        },
+        "doc_pocket_paint_resize_image": {
+          "source_id": "docs_pocket_paint",
+          "input": {
+            "type": "image",
+            "access": "in_app"
+          },
+          "output": {
+            "type": "image",
+            "access": "in_app"
+          },
+          "input_quote": "调整大小",
+          "output_quote": "调整大小"
+        },
+        "doc_pocket_paint_pick_color": {
+          "source_id": "docs_pocket_paint",
+          "input": {
+            "type": "image",
+            "access": "in_app"
+          },
+          "output": {
+            "type": "color",
+            "access": "in_app"
+          },
+          "input_quote": "取色",
+          "output_quote": "取色"
+        },
+        "doc_open_tracks_record_track": {
+          "source_id": "docs_open_tracks",
+          "input": {
+            "type": "location_data"
+          },
+          "output": {
+            "type": "track",
+            "access": "in_app"
+          },
+          "input_quote": "采集依赖定位数据",
+          "output_quote": "运动轨迹采集"
+        },
+        "doc_audio_recorder_record_audio": {
+          "source_id": "docs_audio_recorder",
+          "input": {},
+          "output": {
+            "type": "audio",
+            "formats": [
+              "m4a",
+              "wav",
+              "3gp"
+            ]
+          },
+          "input_quote": "",
+          "output_quote": "M4A、WAV 和 3GP 录音"
+        },
+        "doc_markor_preview_markdown": {
+          "source_id": "docs_markor",
+          "input": {
+            "type": "text"
+          },
+          "output": {
+            "type": "preview",
+            "access": "in_app"
+          },
+          "input_quote": "Markdown 支持预览",
+          "output_quote": "Markdown 支持预览"
+        },
+        "doc_osmand_search_address": {
+          "source_id": "docs_osmand",
+          "input": {
+            "type": "text"
+          },
+          "output": {
+            "type": "map_result",
+            "access": "in_app"
+          },
+          "input_quote": "搜索支持地址",
+          "output_quote": "搜索支持地址"
+        },
+        "doc_osmand_search_coordinates": {
+          "source_id": "docs_osmand",
+          "input": {
+            "type": "coordinates"
+          },
+          "output": {
+            "type": "map_result",
+            "access": "in_app"
+          },
+          "input_quote": "搜索支持地址、坐标",
+          "output_quote": "搜索支持地址、坐标"
+        },
+        "doc_retro_music_reorder_queue": {
+          "source_id": "docs_retro_music",
+          "input": {
+            "type": "play_queue",
+            "access": "in_app"
+          },
+          "output": {
+            "type": "play_queue",
+            "access": "in_app"
+          },
+          "input_quote": "队列排序",
+          "output_quote": "队列排序"
+        },
+        "doc_retro_music_create_playlist": {
+          "source_id": "docs_retro_music",
+          "input": {},
+          "output": {},
+          "input_quote": "",
+          "output_quote": ""
+        },
+        "doc_retro_music_play_folder": {
+          "source_id": "docs_retro_music",
+          "input": {},
+          "output": {},
+          "input_quote": "",
+          "output_quote": ""
+        },
+        "doc_retro_music_edit_music_tags": {
+          "source_id": "docs_retro_music",
+          "input": {},
+          "output": {},
+          "input_quote": "",
+          "output_quote": ""
+        },
+        "doc_retro_music_filter_music_duration": {
+          "source_id": "docs_retro_music",
+          "input": {},
+          "output": {},
+          "input_quote": "",
+          "output_quote": ""
+        }
+      },
+      "updated": [
+        "doc_markor_preview_markdown",
+        "doc_pocket_paint_fill_color",
+        "doc_pocket_paint_pick_color",
+        "doc_pocket_paint_rotate_image",
+        "doc_pocket_paint_resize_image",
+        "doc_osmand_search_address",
+        "doc_osmand_search_coordinates",
+        "doc_open_tracks_record_track",
+        "doc_audio_recorder_record_audio",
+        "doc_retro_music_reorder_queue"
+      ],
+      "unknown": [
+        "doc_retro_music_create_playlist",
+        "doc_retro_music_play_folder",
+        "doc_retro_music_edit_music_tags",
+        "doc_retro_music_filter_music_duration"
+      ],
+      "skipped": [],
+      "errors": {}
+    }
+  ]
+}

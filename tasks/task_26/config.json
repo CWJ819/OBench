@@ -1,0 +1,25 @@
+{
+  "task_id": "task_26",
+  "goal": "workspace下的图片202211111111.png中有一个三角形, 请用红圈圈出该三角形, 然后将编辑后的图像导出为pdf并保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_26_1",
+        "type": "pdf_image",
+        "extensions": [
+          ".pdf"
+        ],
+        "changed": true,
+        "operation": "circle",
+        "reference": "fixture/202211111111.png"
+      }
+    ]
+  }
+}

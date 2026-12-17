@@ -1,0 +1,24 @@
+{
+  "task_id": "task_11",
+  "goal": "请告诉我workspace目录下的文件note.txt中的总单词数是多少, 用'{\"word_count\": int}'格式回答.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "markor",
+    "collaboraOffice"
+  ],
+  "evidence": {},
+  "success": {
+    "all": [
+      {
+        "id": "task_11_1",
+        "type": "answer",
+        "expected": {
+          "word_count": 108
+        }
+      }
+    ]
+  },
+  "class": "I"
+}

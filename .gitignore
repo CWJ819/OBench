@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.lock
+/downloads/
+/tmp/
+trajectories/
+/OSWorld/docker_vm_data/
+/OSWorld/custom_runs/
+/OSWorld/test_output/
+/OSWorld/evaluation_examples/settings/proxy/dataimpulse.json
+/task35-wallpaper.??????

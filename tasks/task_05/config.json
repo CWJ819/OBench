@@ -1,0 +1,26 @@
+{
+  "task_id": "task_05",
+  "goal": "查看设备剩余电量, 并用'{\"battery\": int}'格式回答.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "上滑直接显示",
+    "设置"
+  ],
+  "evidence": {
+    "initial": [
+      "battery"
+    ]
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_05_1",
+        "type": "answer",
+        "initial": "battery"
+      }
+    ]
+  },
+  "class": "II"
+}

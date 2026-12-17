@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797494930-iAOsN3pZjZqCE20uQndj",
+  "object": "chat.completion",
+  "created": 1797494930,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"matches\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"task_id\": null,\n      \"reason\": \"候选要求在空 workspace 中新建仅含指定句子的 .txt 文件；task_02 要求交付图片，题库中没有等价的纯文本创建任务。\"\n    },\n    {\n      \"candidate_id\": \"C02\",\n      \"task_id\": null,\n      \"reason\": \"虽然与 task_02 同样交付图片，但候选验收要求中文“大西洋”和英文“Atlantic Ocean”均完整清晰，task_02 验收的是指定的太平洋英文句子。\"\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"task_id\": null,\n      \"reason\": \"候选要求在空 workspace 中直接创建包含指定句子的单页 PDF。task_02 要求交付图片；task_09 则以已有的 note.txt 为源文件，且未要求 PDF 只有一页。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5462,
+    "completion_tokens": 226,
+    "total_tokens": 5688,
+    "cost": 0.0159135,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 5459,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0159135,
+      "upstream_inference_prompt_cost": 0.0136535,
+      "upstream_inference_completions_cost": 0.00226
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

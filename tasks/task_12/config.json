@@ -1,0 +1,36 @@
+{
+  "task_id": "task_12",
+  "goal": "将workspace/raw中的note.txt归档到workspace/final中.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "file",
+    "markor"
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_12_1",
+        "type": "file",
+        "path": "final/note.txt",
+        "reference": "fixture/raw/note.txt"
+      },
+      {
+        "id": "task_12_2",
+        "type": "absent",
+        "path": "raw/note.txt"
+      },
+      {
+        "id": "task_12_3",
+        "type": "file",
+        "path": "final/report.md",
+        "reference": "fixture/final/report.md"
+      }
+    ]
+  },
+  "class": "I"
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "H01",
+    "key": "4436e3cbcb2f6a614dec",
+    "app": "com.google.android.apps.photos",
+    "capability": "能打开 workspace 中的 PNG 原图并将其载入图片编辑器。",
+    "question": "Google Photos 能否打开 workspace 中的 202211111111.png 并对它开始编辑？",
+    "check": "用候选路线可用的入口打开该文件，进入编辑器并核对显示内容确为原图；仅看到缩略图或打开入口不算通过。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "4adb16893ad59ecfe878",
+    "app": "com.google.android.apps.photos",
+    "capability": "能在裁剪工具中将图片净顺时针旋转 90 度，不裁掉原图内容。",
+    "question": "Google Photos 的直角旋转控件能否得到净顺时针 90 度的结果？",
+    "check": "对方向可辨的图片实际执行旋转；如果每次逆时针旋转 90 度，则操作三次。对照原图核对旋转方向和四角内容，确认没有裁切。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H03",
+    "key": "fe6345237e18f182f345",
+    "app": "com.google.android.apps.photos",
+    "capability": "能将旋转后的图片以 PNG、JPG、JPEG 或 WebP 格式保存为系统文件管理器可访问的本地副本。",
+    "question": "Google Photos 保存旋转结果后，是否会生成系统文件管理器可读取且格式符合验收要求的本地副本？",
+    "check": "实际保存副本，再从系统文件管理器定位并打开生成的文件，核对文件格式和旋转方向；仅在 Google Photos 中看到编辑结果不算通过。",
+    "candidate_ids": [
+      "C04"
+    ]
+  }
+]

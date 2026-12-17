@@ -1,0 +1,21 @@
+{
+  "task_id": "task_42",
+  "goal": "workspace 中存在 photo.png，以及分别记录历史照片信息的 archive1.csv 和 archive2.csv。请将两份档案合并为 archive.csv，再将 photo.png 的文件名、拍摄时间（YYYY-MM-DD HH:MM:SS，精确到秒）及分辨率添加到合并后的档案中, 保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_42_1",
+        "type": "csv",
+        "path": "archive.csv",
+        "reference": "standard/STD.csv"
+      }
+    ]
+  }
+}

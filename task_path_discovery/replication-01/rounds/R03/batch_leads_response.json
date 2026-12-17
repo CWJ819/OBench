@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797500397-csr2XakulnQs30XKUUGf",
+  "object": "chat.completion",
+  "created": 1797500397,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"leads\": [\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以调整图片的色温。\",\n      \"quote\": \"改变色温\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以自由裁剪图片。\",\n      \"quote\": \"自由裁剪\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以旋转图片。\",\n      \"quote\": \"旋转\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以调整图片的亮度。\",\n      \"quote\": \"亮度\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以调整图片的对比度。\",\n      \"quote\": \"对比度\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以为图片添加滤镜。\",\n      \"quote\": \"添加滤镜\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以在图片上添加文字标注。\",\n      \"quote\": \"添加文字标注\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以在图片上添加涂鸦。\",\n      \"quote\": \"添加涂鸦\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以调整图片上涂鸦的颜色。\",\n      \"quote\": \"颜色\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"可以调整图片上涂鸦的线条粗细。\",\n      \"quote\": \"线条粗细\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 309,
+    "completion_tokens": 488,
+    "total_tokens": 797,
+    "cost": 0.005498,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.005498,
+      "upstream_inference_prompt_cost": 0.000618,
+      "upstream_inference_completions_cost": 0.00488
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

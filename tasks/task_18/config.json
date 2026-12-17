@@ -1,0 +1,22 @@
+{
+  "task_id": "task_18",
+  "goal": "将如下数据\"05, 10:00, Beijing, Jack\"追加入workspace中的1.csv文件, 并保存修改.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_18_1",
+        "type": "csv",
+        "path": "1.csv",
+        "reference": "standard/STD.csv"
+      }
+    ]
+  },
+  "class": "I"
+}

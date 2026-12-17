@@ -1,0 +1,66 @@
+[
+  {
+    "id": "C01",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "将 workspace 中的 202211111111.png 逆时针旋转 90 度，并把结果保存在原目录。",
+    "mechanism": "在 Simple Gallery 打开原图并进入编辑器。若编辑器支持逆时针旋转，旋转一次；若只支持顺时针旋转，则连续旋转三次，再将结果保存到原目录。",
+    "basis": "种子路径已实测可在该应用中顺时针旋转 90 度并保存到原目录，三次顺时针直角旋转与一次逆时针直角旋转等价。",
+    "check": "从 workspace 重新打开保存的图片，对照原图确认原图上边移到左侧、整幅画面均被保留，并确认结果文件位于原目录。",
+    "unknown": "当前版本是否提供独立的逆时针按钮，以及旋转后的保存操作默认覆盖原图还是生成副本。",
+    "initial_state": "workspace 中有一张尚未旋转的图片 202211111111.png。",
+    "success_criteria": "workspace 原目录中有一张新建或更新的图片，其完整画面与原图逆时针旋转 90 度后的画面一致，没有额外裁剪或镜像。"
+  },
+  {
+    "id": "C02",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "将 workspace 中的 202211111111.png 左右镜像，并把结果保存在原目录。",
+    "mechanism": "在 Simple Gallery 的图片编辑器中打开原图，使用水平翻转控件，并将结果保存到原目录。",
+    "basis": "这项任务沿用种子中的本地图片编辑和保存流程，但把旋转替换成水平翻转；种子证据只覆盖旋转和保存，不覆盖翻转。",
+    "check": "从 workspace 重新打开结果，核对原图左右两侧的可辨内容是否互换、顶部和底部是否保持原位，以及图片尺寸是否不变。",
+    "unknown": "已安装版本的编辑器是否提供独立的水平翻转控件。",
+    "initial_state": "workspace 中有一张左右可辨、尚未镜像的图片 202211111111.png。",
+    "success_criteria": "workspace 原目录中有一张新建或更新的图片。结果保留原图的尺寸和完整画面，左右互换，上下方向不变。"
+  },
+  {
+    "id": "C03",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.google.android.apps.photos",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace 中的 202211111111.png 裁成正方形，保留画面中央的主体，并把结果保存在原目录。",
+    "mechanism": "在 Google Photos 中打开本地图，使用裁剪工具的 1:1 比例框住主体，保存本地副本，再通过系统文件管理器将副本放入 workspace 原目录。",
+    "basis": "正方形裁剪是对同一张本地图片的单项编辑；路线依赖 Google Photos 的固定比例裁剪和本地副本导出，以及系统文件管理器的文件移动或复制能力。",
+    "check": "在系统文件管理器中定位 workspace 内的结果文件，核对图片宽高相等，并与原图对照确认主体完整且未被拉伸。",
+    "unknown": "Google Photos 当前版本能否直接看到 workspace 原图，以及本地编辑副本的保存位置是否能通过系统文件管理器访问。",
+    "initial_state": "workspace 中有一张名为 202211111111.png 的非正方形图片，主体居中，能够完整容纳在正方形取景范围内。",
+    "success_criteria": "workspace 原目录中有一张新建或更新的正方形图片。图片由原图裁剪而来，中央主体完整保留，画面没有因拉伸而变形。"
+  },
+  {
+    "id": "C04",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.google.android.apps.photos",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将workspace中的图片202211111111.png顺时针旋转90度并保存在原目录.",
+    "mechanism": "在 Google Photos 中打开 workspace 原图，在裁剪工具中使用直角旋转控件。若控件每次向左旋转 90 度，则连按三次。保存本地副本后，通过系统文件管理器找到副本，并将其复制或移动到 workspace 原目录。",
+    "basis": "这条路线用 Google Photos 代替已验证的 Simple Gallery 编辑器，并通过系统文件管理器落实原目录约束；它需要直角旋转、本地副本导出和共享目录写入能力。",
+    "check": "确认 workspace 原目录中出现新建或更新的结果图片，格式为 PNG、JPG、JPEG 或 WebP，再沿用种子的原验收条件，将结果与 standard/STD.png 做同样的平均绝对误差比对。",
+    "unknown": "Google Photos 是否能访问该原图、是否会产生可由文件管理器访问的本地副本，以及导出时的重编码是否会影响原有误差验收。"
+  }
+]

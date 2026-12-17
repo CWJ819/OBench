@@ -1,0 +1,27 @@
+{
+  "task_id": "task_29",
+  "goal": "查询加纳的首都Accra的经纬度坐标，并制作一张包含城市名称及经纬度信息的图片卡片, 要求有三行内容, 第一行是城市名称, 第二行是经度(十进制), 第三行是纬度(十进制)，保存到 workspace 中.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_29_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "accra_card"
+      }
+    ]
+  }
+}

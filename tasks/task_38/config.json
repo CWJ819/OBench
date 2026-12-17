@@ -1,0 +1,21 @@
+{
+  "task_id": "task_38",
+  "goal": "统计 workspace 中 note.txt 的总单词数，并将文件名和单词数添加到 statistics.csv中",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_38_1",
+        "type": "csv",
+        "path": "statistics.csv",
+        "reference": "standard/STD.csv"
+      }
+    ]
+  }
+}

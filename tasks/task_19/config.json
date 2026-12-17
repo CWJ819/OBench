@@ -1,0 +1,25 @@
+{
+  "task_id": "task_19",
+  "goal": "请帮我查看workspace中的图片202211111111.png的具体像素宽度和高度. 用'{\"width\": int, \"height\": int}'格式回答.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "photo",
+    "pocket paint"
+  ],
+  "evidence": {},
+  "success": {
+    "all": [
+      {
+        "id": "task_19_1",
+        "type": "answer",
+        "expected": {
+          "width": 1017,
+          "height": 1440
+        }
+      }
+    ]
+  },
+  "class": "I"
+}

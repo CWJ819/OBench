@@ -1,0 +1,2105 @@
+{
+  "serial": "emulator-5554",
+  "collected_at": "2026-11-26T05:37:49.142057+00:00",
+  "source": "adb_read_only",
+  "apps": [
+    {
+      "package_name": "android",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "android.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "android.auto_generated_rro_vendor__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "ca.zgrs.clipper",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".Main"
+      ],
+      "display_name": null,
+      "version": "1.1",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "code.name.monkey.retromusic",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".activities.MainActivity"
+      ],
+      "display_name": null,
+      "version": "6.1.0",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.backupconfirm",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.bips",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.bips.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.bluetooth",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.bluetoothmidiservice",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.bookmarkprovider",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.calllogbackup",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.camera2",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        "com.android.camera.CameraLauncher"
+      ],
+      "display_name": null,
+      "version": "2.0.002",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.cameraextensions",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.carrierconfig",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.carrierconfig.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.carrierconfig.auto_generated_rro_vendor__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.carrierdefaultapp",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.cellbroadcastreceiver",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.certinstaller",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.chrome",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        "com.google.android.apps.chrome.Main"
+      ],
+      "display_name": null,
+      "version": "109.0.5414.123",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.companiondevicemanager",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.cts.ctsshim",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.cts.priv.ctsshim",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.dreams.basic",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.dynsystem",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.egg",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.emergency",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.emergency.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.emulator.multidisplay",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.emulator.radio.config",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.externalstorage",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.htmlviewer",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.imsserviceentitlement",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.inputdevices",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.intentresolver",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.display.cutout.emulation.corner",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.display.cutout.emulation.double",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.display.cutout.emulation.emu01",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.display.cutout.emulation.hole",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.display.cutout.emulation.tall",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.display.cutout.emulation.waterfall",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_2_xl",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_3",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_3_xl",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_3a",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_3a_xl",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_4",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_4_xl",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_4a",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_5",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_6",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_6_pro",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_6a",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_7",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.emulation.pixel_7_pro",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.systemui.navbar.gestural",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.systemui.navbar.gestural_extra_wide_back",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.systemui.navbar.gestural_narrow_back",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.systemui.navbar.gestural_wide_back",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.systemui.navbar.threebutton",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.internal.systemui.navbar.twobutton",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.keychain",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.localtransport",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.location.fused",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.managedprovisioning",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.managedprovisioning.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.mms.service",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.mtp",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.musicfx",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.nfc",
+      "system_app": true,
+      "enabled": false,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.nfc.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.ons",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.pacprocessor",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.phone",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.phone.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.phone.auto_generated_rro_vendor__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.printspooler",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.blockednumber",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.calendar",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.contacts",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.contacts.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.downloads",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.downloads.ui",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.media",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.partnerbookmarks",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.settings",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.settings.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.settings.auto_generated_rro_vendor__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.telephony",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.telephony.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.providers.userdictionary",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.proxyhandler",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.remoteprovisioner",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.se",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.server.telecom",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.server.telecom.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.settings",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".Settings"
+      ],
+      "display_name": null,
+      "version": "13",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.settings.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.sharedstoragebackup",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.shell",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.simappdialog",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.simappdialog.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.soundpicker",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.stk",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".StkMain"
+      ],
+      "display_name": null,
+      "version": "13",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.storagemanager",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.storagemanager.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.auto_generated_rro_vendor__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_3",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_3_xl",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_3a",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_3a_xl",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_4",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_4_xl",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_4a",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_5",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_6",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_6_pro",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_6a",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_7",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.emulation.pixel_7_pro",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.systemui.plugin.globalactions.wallet",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.theme.font.notoserifsource",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.traceur",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.traceur.auto_generated_rro_product__",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.vending",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.vpndialogs",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.wallpaper.livepicker",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.wallpaperbackup",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.android.wallpapercropper",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.arduia.expense",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".ui.MainActivity"
+      ],
+      "display_name": null,
+      "version": "1.0.0-beta05",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.breel.wallpapers18",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.collabora.libreoffice.snapshot",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        "org.libreoffice.androidapp.ui.LibreOfficeUIActivity"
+      ],
+      "display_name": null,
+      "version": "26.04.6.2-989",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.dimowner.audiorecorder",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".app.main.MainActivity"
+      ],
+      "display_name": null,
+      "version": "0.9.26",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.example.androidworld",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".MainActivity"
+      ],
+      "display_name": null,
+      "version": "1.0",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.flauschcode.broccoli",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".MainActivity"
+      ],
+      "display_name": null,
+      "version": "1.2.6",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.adservices.api",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.customization.pixel",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.docs",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".app.NewMainProxyActivity"
+      ],
+      "display_name": null,
+      "version": "2.22.297.0.x86_64.alldpi",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.maps",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        "com.google.android.maps.MapsActivity"
+      ],
+      "display_name": null,
+      "version": "11.129.0103",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.messaging",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".ui.ConversationListActivity"
+      ],
+      "display_name": null,
+      "version": "messages.android_20221208_01_RC02_alldpi.x86_64.phone",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.nexuslauncher",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.photos",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".home.HomeActivity"
+      ],
+      "display_name": null,
+      "version": "6.29.0.519265844",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.restore",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.wallpaper",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.wallpaper.nexus",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.wellbeing",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.apps.youtube.music",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".activities.MusicActivity"
+      ],
+      "display_name": null,
+      "version": "5.04.51",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.as",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.as.oss",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.bluetooth",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.calendar",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        "com.android.calendar.AllInOneActivity"
+      ],
+      "display_name": null,
+      "version": "2022.30.2-463576837-release",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.captiveportallogin",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.cellbroadcastreceiver",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.cellbroadcastservice",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.configupdater",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.connectivity.resources",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.connectivity.resources.goldfish.overlay",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.contacts",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        "com.android.contacts.activities.PeopleActivity"
+      ],
+      "display_name": null,
+      "version": "4.1.17.505591926",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.deskclock",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        "com.android.deskclock.DeskClock"
+      ],
+      "display_name": null,
+      "version": "7.4",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.dialer",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".extensions.GoogleDialtactsActivity"
+      ],
+      "display_name": null,
+      "version": "100.0.512999549",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.documentsui",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        "com.android.documentsui.LauncherActivity"
+      ],
+      "display_name": null,
+      "version": "t_frc_doc_330543000",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.ext.services",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.ext.shared",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.feedback",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.gm",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".ConversationListActivityGmail"
+      ],
+      "display_name": null,
+      "version": "2023.01.08.501398065.Release",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.gms",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.gms.supervision",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.googlequicksearchbox",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".VoiceSearchActivity",
+        ".SearchActivity"
+      ],
+      "display_name": null,
+      "version": "13.17.16.23.x86_64",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.gsf",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.hotspot2.osulogin",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.ims",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.inputmethod.latin",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.markup",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.marvin.talkback",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.marvin.talkbackoverlay",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.modulemetadata",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.nearby.halfsheet",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.networkstack",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.networkstack.tethering",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.networkstack.tethering.emulator",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.odad",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.ondevicepersonalization.services",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.onetimeinitializer",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.overlay.googleconfig",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.overlay.googlewebview",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.overlay.permissioncontroller",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.overlay.pixelconfigcommon",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.packageinstaller",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.partnersetup",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.permissioncontroller",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.printservice.recommendation",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.projection.gearhead",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.providers.media.module",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.safetycenter.resources",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.sdksandbox",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.sdksetup",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.settings.intelligence",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.setupwizard",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.soundpicker",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.systemui.gxoverlay",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.tag",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.tts",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.uwb.resources",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.webview",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.wifi.dialog",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.wifi.resources",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.android.youtube",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [
+        ".app.honeycomb.Shell$HomeActivity"
+      ],
+      "display_name": null,
+      "version": "19.17.42",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.androidenv.accessibilityforwarder",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.androidenv.miniwob",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".app.MainActivity"
+      ],
+      "display_name": null,
+      "version": "null",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.mainline.adservices",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.google.mainline.telemetry",
+      "system_app": true,
+      "enabled": true,
+      "launcher_activities": [],
+      "display_name": null,
+      "version": null,
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.simplemobiletools.calendar.pro",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".activities.SplashActivity.Orange"
+      ],
+      "display_name": null,
+      "version": "6.22.2",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.simplemobiletools.draw.pro",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".activities.SplashActivity.Orange"
+      ],
+      "display_name": null,
+      "version": "6.9.3",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.simplemobiletools.gallery.pro",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".activities.SplashActivity.Orange"
+      ],
+      "display_name": null,
+      "version": "6.28.1",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "com.simplemobiletools.smsmessenger",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".activities.SplashActivity.Orange"
+      ],
+      "display_name": null,
+      "version": "5.19.3",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "de.dennisguse.opentracks",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".introduction.IntroductionActivity"
+      ],
+      "display_name": null,
+      "version": "v4.11.3",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "net.cozic.joplin",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".MainActivity"
+      ],
+      "display_name": null,
+      "version": "3.0.1",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "net.gsantner.markor",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".activity.MainActivity"
+      ],
+      "display_name": null,
+      "version": "2.10.9",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "net.osmand",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".plus.activities.MapActivity"
+      ],
+      "display_name": null,
+      "version": "4.6.13",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "org.catrobat.paintroid",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".MainActivity"
+      ],
+      "display_name": null,
+      "version": "2.14.0",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "org.tasks",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        "com.todoroo.astrid.activity.TaskListActivity"
+      ],
+      "display_name": null,
+      "version": "13.6.3",
+      "offline_status": "unknown"
+    },
+    {
+      "package_name": "org.videolan.vlc",
+      "system_app": false,
+      "enabled": true,
+      "launcher_activities": [
+        ".StartActivity"
+      ],
+      "display_name": null,
+      "version": "3.5.4",
+      "offline_status": "unknown"
+    }
+  ]
+}

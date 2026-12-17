@@ -1,0 +1,31 @@
+{
+  "task_id": "task_31",
+  "goal": "将 workspace/raw 中的 note.txt 转换为 PDF，并将生成的 PDF 归档到 workspace/final 中，保留原始 TXT 文件",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_31_1",
+        "type": "file",
+        "path": "raw/note.txt",
+        "reference": "fixture/raw/note.txt"
+      },
+      {
+        "id": "task_31_2",
+        "type": "pdf_text",
+        "extensions": [
+          ".pdf"
+        ],
+        "reference": "fixture/raw/note.txt",
+        "changed": true,
+        "directory": "final"
+      }
+    ]
+  }
+}

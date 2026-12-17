@@ -1,0 +1,24 @@
+{
+  "task_id": "task_36",
+  "goal": "将 workspace 中的 morning.csv 和 afternoon.csv 按顺序合并并生成一份 PDF 形式的表格保存在原目录",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_36_1",
+        "type": "pdf_table",
+        "extensions": [
+          ".pdf"
+        ],
+        "reference": "standard/STD.csv",
+        "changed": true
+      }
+    ]
+  }
+}

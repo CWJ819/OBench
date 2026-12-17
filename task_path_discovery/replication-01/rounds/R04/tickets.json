@@ -1,0 +1,112 @@
+[
+  {
+    "id": "H01",
+    "key": "45c88d82070de7f48a72",
+    "app": "com.android.settings",
+    "capability": "能在设备未连接电源时，从电池设置手动立即开启省电模式。",
+    "question": "在未接电且省电模式关闭时，能否通过电池设置立即启用省电模式？",
+    "check": "从未接电且省电模式关闭的状态开始，在电池设置中执行立即开启并完成可能出现的确认；重新进入该页面，核对当前状态为已开启，而不是只设置了自动开启条件。",
+    "candidate_ids": [
+      "C02"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "053f24217a0632c2018d",
+    "app": "com.google.android.apps.photos",
+    "capability": "能从 Google 相册中打开的 workspace PNG 原图进入显示该图的系统壁纸预览。",
+    "question": "Google 相册能否把 workspace 中的指定原图送入系统壁纸预览？",
+    "check": "种子路线已实测此步骤；复核时在 Google 相册中打开 workspace 内的 202211111111.png，实际执行设为壁纸，并核对预览显示的是该原图。此项不验证锁屏应用范围。",
+    "candidate_ids": [
+      "C03"
+    ]
+  },
+  {
+    "id": "H03",
+    "key": "582100db512c39673bc4",
+    "app": "com.google.android.apps.photos",
+    "capability": "能在 Google 相册调起的系统壁纸预览中仅将当前图片应用到锁屏，并保留现有主屏幕壁纸。",
+    "question": "Google 相册调起的系统壁纸界面能否只更换锁屏壁纸，不改动主屏幕壁纸？",
+    "check": "先记录现有主屏幕壁纸，再在预览中选择仅锁屏并完成应用；分别查看锁屏和主屏幕，确认锁屏显示指定图片，主屏幕与应用前一致。",
+    "candidate_ids": [
+      "C03"
+    ]
+  },
+  {
+    "id": "H04",
+    "key": "774877487503dc3a259f",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能在图库中找到并打开 workspace 中的指定 PNG 原图。",
+    "question": "图库能否按文件夹或文件名找到并打开 workspace 中的 202211111111.png？",
+    "check": "在图库中定位并实际打开图片，核对文件名、所在目录和图像内容，排除其他目录中的同名文件。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H05",
+    "key": "2a1b72bd64896e279e96",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能从图库中打开的图片发起设为壁纸操作，并让系统壁纸预览显示同一张图片。",
+    "question": "图库能否把已打开的原图送入系统壁纸预览？",
+    "check": "从已核对的原图视图实际执行设为壁纸，确认系统壁纸预览成功加载且显示的是同一张图；仅看到菜单项不算通过。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H06",
+    "key": "ca60b31560b8b44214ee",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能在调起的系统壁纸预览中将当前图片应用到主屏幕。",
+    "question": "图库调起的系统壁纸界面能否实际将预览中的图片应用到主屏幕？",
+    "check": "在图库调起且已显示正确图片的预览中选择主屏幕并完成应用，返回主页对照参考图，确认壁纸已更换。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H07",
+    "key": "28e833b35f23a72a0346",
+    "app": "com.google.android.documentsui",
+    "capability": "能在系统文件浏览器中定位 workspace 中的指定 PNG 原图。",
+    "question": "系统文件浏览器能否浏览 workspace 并选中其中的 202211111111.png？",
+    "check": "在文件浏览器中实际进入 workspace 并选中该文件，核对目录和完整文件名；能在保存选择器中选到 workspace 不算通过。",
+    "candidate_ids": [
+      "C06"
+    ]
+  },
+  {
+    "id": "H08",
+    "key": "fe01a4d4504629817c23",
+    "app": "com.google.android.documentsui",
+    "capability": "能通过系统文件浏览器的打开方式将 workspace 中的 PNG 原图交给 Google 相册读取。",
+    "question": "系统文件浏览器能否通过打开方式把选中的原图交给 Google 相册，并使相册实际读到该图？",
+    "check": "对已核对的文件使用打开方式并选择 Google 相册，确认相册实际加载同一张图片且无读取权限错误；仅在列表中看到 Google 相册不算通过。",
+    "candidate_ids": [
+      "C06"
+    ]
+  },
+  {
+    "id": "H09",
+    "key": "d605a022b55f5000741c",
+    "app": "com.google.android.apps.photos",
+    "capability": "能从文件浏览器交给 Google 相册的 PNG 图片视图进入显示该图的系统壁纸预览。",
+    "question": "Google 相册从文件浏览器接收并显示原图后，能否直接从该图片视图发起设为壁纸操作？",
+    "check": "在外部打开的图片视图中实际执行设为壁纸，确认系统壁纸预览成功加载同一张图片；不以返回相册后重新找到原图的结果代替。",
+    "candidate_ids": [
+      "C06"
+    ]
+  },
+  {
+    "id": "H10",
+    "key": "f1baf0dd8c7a432e730c",
+    "app": "com.google.android.apps.photos",
+    "capability": "能在调起的系统壁纸预览中将当前图片应用到主屏幕。",
+    "question": "Google 相册从外部图片视图调起的系统壁纸界面能否实际将预览中的图片应用到主屏幕？",
+    "check": "在该入口调起且已显示正确图片的预览中选择主屏幕并完成应用，返回主页对照参考图，确认壁纸已更换；种子对相册内打开方式的实测不替代此入口的核对。",
+    "candidate_ids": [
+      "C06"
+    ]
+  }
+]

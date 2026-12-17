@@ -1,0 +1,29 @@
+{
+  "task_id": "task_06",
+  "goal": "将workspace中的图片202211111111.png设为主页壁纸.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "photos",
+    "files",
+    "长按屏幕",
+    "gallery"
+  ],
+  "evidence": {
+    "system": [
+      "wallpaper"
+    ]
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_06_1",
+        "type": "wallpaper",
+        "operation": "wallpaper",
+        "reference": "fixture/202211111111.png"
+      }
+    ]
+  },
+  "class": "II"
+}

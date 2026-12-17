@@ -1,0 +1,26 @@
+{
+  "task_id": "task_41",
+  "goal": "任务： workspace 中存在 article1.txt 和 article2.txt 两篇文章。请选择单词数较多的一篇，将其导出为 HTML 文件, 保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_41_1",
+        "type": "html",
+        "extensions": [
+          ".html",
+          ".htm"
+        ],
+        "reference": "fixture/article1.txt",
+        "changed": true,
+        "error": 0
+      }
+    ]
+  }
+}

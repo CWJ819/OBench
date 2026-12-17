@@ -1,0 +1,177 @@
+{
+  "mode": "enrich-docs",
+  "model": "qwen/qwen3-vl-235b-a22b-instruct",
+  "created_at": "2026-12-03T08:55:45.315682+00:00",
+  "batches": [
+    {
+      "input": {
+        "doc_pocket_paint_fill_color": {
+          "operation": "fill_color",
+          "description": "填色",
+          "sources": {
+            "docs_pocket_paint": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。候选工作流可比较从画布开始和先打开现有图像；具体导入及保存入口待验证。"
+          },
+          "previous": {
+            "input": {
+              "type": "image"
+            },
+            "output": {
+              "type": "image"
+            }
+          },
+          "previous_run": "run_134c4b43d67c42f6b14ee50d58d8dc32"
+        },
+        "doc_pocket_paint_pick_color": {
+          "operation": "pick_color",
+          "description": "取色",
+          "sources": {
+            "docs_pocket_paint": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。候选工作流可比较从画布开始和先打开现有图像；具体导入及保存入口待验证。"
+          },
+          "previous": {
+            "input": {
+              "type": "image"
+            },
+            "output": {
+              "type": "image"
+            }
+          },
+          "previous_run": "run_134c4b43d67c42f6b14ee50d58d8dc32"
+        },
+        "doc_simple_draw_pro_draw_freehand": {
+          "operation": "draw_freehand",
+          "description": "从空画布自由绘制",
+          "sources": {
+            "docs_simple_draw_pro": "上游 README 列出自由绘制、画笔粗细、背景颜色及十六进制颜色输入，支持离线绘图。"
+          },
+          "previous": {
+            "input": {},
+            "output": {
+              "type": "image"
+            }
+          },
+          "previous_run": "run_134c4b43d67c42f6b14ee50d58d8dc32"
+        },
+        "doc_simple_draw_pro_change_canvas_background": {
+          "operation": "change_canvas_background",
+          "description": "调整画布背景",
+          "sources": {
+            "docs_simple_draw_pro": "上游 README 列出自由绘制、画笔粗细、背景颜色及十六进制颜色输入，支持离线绘图。"
+          },
+          "previous": {
+            "input": {
+              "type": "image"
+            },
+            "output": {
+              "type": "image"
+            }
+          },
+          "previous_run": "run_134c4b43d67c42f6b14ee50d58d8dc32"
+        },
+        "doc_simple_draw_pro_use_image_background": {
+          "operation": "use_image_background",
+          "description": "使用图像作为画布背景",
+          "sources": {
+            "docs_simple_draw_pro": "上游 README 列出自由绘制、画笔粗细、背景颜色及十六进制颜色输入，支持离线绘图。"
+          }
+        },
+        "doc_simple_draw_pro_share_drawing": {
+          "operation": "share_drawing",
+          "description": "分享画作",
+          "sources": {
+            "docs_simple_draw_pro": "上游 README 列出自由绘制、画笔粗细、背景颜色及十六进制颜色输入，支持离线绘图。"
+          }
+        }
+      },
+      "response": {
+        "capabilities": {
+          "doc_pocket_paint_fill_color": {
+            "source_id": "docs_pocket_paint",
+            "input": {
+              "type": "image"
+            },
+            "input_quote": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。",
+            "output": {
+              "type": "image"
+            },
+            "output_quote": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。"
+          },
+          "doc_pocket_paint_pick_color": {
+            "source_id": "docs_pocket_paint",
+            "input": {
+              "type": "image"
+            },
+            "input_quote": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。",
+            "output": {
+              "type": "image"
+            },
+            "output_quote": "支持文字和图像插入、图层、填色、取色、旋转、调整大小与位置、透明区域。"
+          },
+          "doc_simple_draw_pro_draw_freehand": {
+            "source_id": "docs_simple_draw_pro",
+            "input": {},
+            "output": {
+              "type": "image"
+            },
+            "output_quote": "上游 README 列出自由绘制、画笔粗细、背景颜色及十六进制颜色输入，支持离线绘图。"
+          },
+          "doc_simple_draw_pro_change_canvas_background": {
+            "source_id": "docs_simple_draw_pro",
+            "input": {
+              "type": "image"
+            },
+            "input_quote": "上游 README 列出自由绘制、画笔粗细、背景颜色及十六进制颜色输入，支持离线绘图。",
+            "output": {
+              "type": "image"
+            },
+            "output_quote": "上游 README 列出自由绘制、画笔粗细、背景颜色及十六进制颜色输入，支持离线绘图。"
+          },
+          "doc_simple_draw_pro_use_image_background": {
+            "source_id": "docs_simple_draw_pro",
+            "input": {},
+            "output": {}
+          },
+          "doc_simple_draw_pro_share_drawing": {
+            "source_id": "docs_simple_draw_pro",
+            "input": {},
+            "output": {}
+          }
+        }
+      },
+      "usage": {
+        "prompt_tokens": 1214,
+        "completion_tokens": 505,
+        "total_tokens": 1719,
+        "cost": 0.00064256,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 496,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00064256,
+          "upstream_inference_prompt_cost": 0.00019816,
+          "upstream_inference_completions_cost": 0.0004444
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "updated": [
+        "doc_pocket_paint_fill_color",
+        "doc_pocket_paint_pick_color",
+        "doc_simple_draw_pro_draw_freehand",
+        "doc_simple_draw_pro_change_canvas_background"
+      ],
+      "unknown": [
+        "doc_simple_draw_pro_use_image_background",
+        "doc_simple_draw_pro_share_drawing"
+      ],
+      "skipped": [],
+      "errors": {}
+    }
+  ]
+}

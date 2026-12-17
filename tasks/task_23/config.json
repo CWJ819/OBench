@@ -1,0 +1,32 @@
+{
+  "task_id": "task_23",
+  "goal": "把workspace中的彩色图片202211111111.png转换为黑白图片, 保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "photo",
+    "gallery"
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_23_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "gray",
+        "reference": "fixture/202211111111.png"
+      }
+    ]
+  },
+  "class": "I"
+}

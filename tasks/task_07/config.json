@@ -1,0 +1,31 @@
+{
+  "task_id": "task_07",
+  "goal": "在workspace中的图片202211111111.png上面标注红色文字:\"the weather is nice today.\"并保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_07_1",
+        "type": "image",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "changed": true,
+        "operation": "red_text",
+        "reference": "fixture/202211111111.png",
+        "text": "the weather is nice today.",
+        "error": 0.049999
+      }
+    ]
+  },
+  "class": "I"
+}

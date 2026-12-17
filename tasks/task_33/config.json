@@ -1,0 +1,30 @@
+{
+  "task_id": "task_33",
+  "goal": "将 workspace 中的 note.txt 转换为 PDF，确保生成的 PDF 完整保留原始文档内容，完成后删除原 TXT 文件，仅保留 PDF 版本",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_33_1",
+        "type": "absent",
+        "path": "note.txt"
+      },
+      {
+        "id": "task_33_2",
+        "type": "pdf_text",
+        "extensions": [
+          ".pdf"
+        ],
+        "reference": "fixture/note.txt",
+        "changed": true,
+        "only_file": true
+      }
+    ]
+  }
+}

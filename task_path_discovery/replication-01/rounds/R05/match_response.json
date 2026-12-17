@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797506712-yrrYDyhBwskZc14E5YLH",
+  "object": "chat.completion",
+  "created": 1797506712,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"matches\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"task_id\": null,\n      \"reason\": \"题库中没有将屏幕自动旋转从关闭切换为开启的任务。task_08 和 task_46 分别验收暗色模式和省电模式，目标开关不同。\"\n    },\n    {\n      \"candidate_id\": \"C02\",\n      \"task_id\": null,\n      \"reason\": \"task_04 同样要求在原目录保存 1:1 裁剪结果，但未要求裁剪框居中并覆盖完整短边，也未要求保留原图并另存副本。\"\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"task_id\": null,\n      \"reason\": \"与 task_45 的初态相同，但候选要求创建含指定一级标题和正文的 .md 文件；task_45 要求创建仅含指定英文句子的 .txt 文件。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5686,
+    "completion_tokens": 219,
+    "total_tokens": 5905,
+    "cost": 0.0164035,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 5683,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0164035,
+      "upstream_inference_prompt_cost": 0.0142135,
+      "upstream_inference_completions_cost": 0.00219
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

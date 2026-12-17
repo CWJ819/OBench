@@ -1,0 +1,29 @@
+{
+  "task_id": "task_20",
+  "goal": "把workspace中的图片assignment.png转成pdf格式, 要求内容清晰, 保存在原目录.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "打开图片-print-转pdf",
+    "markor新建文档, collabora插入图片."
+  ],
+  "evidence": {
+    "workspace": true
+  },
+  "success": {
+    "all": [
+      {
+        "id": "task_20_1",
+        "type": "pdf_image",
+        "extensions": [
+          ".pdf"
+        ],
+        "changed": true,
+        "operation": "mae",
+        "reference": "fixture/assignment.png"
+      }
+    ]
+  },
+  "class": "I"
+}

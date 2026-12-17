@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797501369-URoI4cPKurlPRks8gy5y",
+  "object": "chat.completion",
+  "created": 1797501369,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"requirements\": [\n    {\n      \"candidate_id\": \"C02\",\n      \"app\": \"com.android.settings\",\n      \"capability\": \"能在设备未连接电源时，从电池设置手动立即开启省电模式。\",\n      \"question\": \"在未接电且省电模式关闭时，能否通过电池设置立即启用省电模式？\",\n      \"check\": \"从未接电且省电模式关闭的状态开始，在电池设置中执行立即开启并完成可能出现的确认；重新进入该页面，核对当前状态为已开启，而不是只设置了自动开启条件。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"能从 Google 相册中打开的 workspace PNG 原图进入显示该图的系统壁纸预览。\",\n      \"question\": \"Google 相册能否把 workspace 中的指定原图送入系统壁纸预览？\",\n      \"check\": \"种子路线已实测此步骤；复核时在 Google 相册中打开 workspace 内的 202211111111.png，实际执行设为壁纸，并核对预览显示的是该原图。此项不验证锁屏应用范围。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"能在 Google 相册调起的系统壁纸预览中仅将当前图片应用到锁屏，并保留现有主屏幕壁纸。\",\n      \"question\": \"Google 相册调起的系统壁纸界面能否只更换锁屏壁纸，不改动主屏幕壁纸？\",\n      \"check\": \"先记录现有主屏幕壁纸，再在预览中选择仅锁屏并完成应用；分别查看锁屏和主屏幕，确认锁屏显示指定图片，主屏幕与应用前一致。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C05\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"能在图库中找到并打开 workspace 中的指定 PNG 原图。\",\n      \"question\": \"图库能否按文件夹或文件名找到并打开 workspace 中的 202211111111.png？\",\n      \"check\": \"在图库中定位并实际打开图片，核对文件名、所在目录和图像内容，排除其他目录中的同名文件。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C05\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"能从图库中打开的图片发起设为壁纸操作，并让系统壁纸预览显示同一张图片。\",\n      \"question\": \"图库能否把已打开的原图送入系统壁纸预览？\",\n      \"check\": \"从已核对的原图视图实际执行设为壁纸，确认系统壁纸预览成功加载且显示的是同一张图；仅看到菜单项不算通过。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C05\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"能在调起的系统壁纸预览中将当前图片应用到主屏幕。\",\n      \"question\": \"图库调起的系统壁纸界面能否实际将预览中的图片应用到主屏幕？\",\n      \"check\": \"在图库调起且已显示正确图片的预览中选择主屏幕并完成应用，返回主页对照参考图，确认壁纸已更换。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C06\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能在系统文件浏览器中定位 workspace 中的指定 PNG 原图。\",\n      \"question\": \"系统文件浏览器能否浏览 workspace 并选中其中的 202211111111.png？\",\n      \"check\": \"在文件浏览器中实际进入 workspace 并选中该文件，核对目录和完整文件名；能在保存选择器中选到 workspace 不算通过。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C06\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能通过系统文件浏览器的打开方式将 workspace 中的 PNG 原图交给 Google 相册读取。\",\n      \"question\": \"系统文件浏览器能否通过打开方式把选中的原图交给 Google 相册，并使相册实际读到该图？\",\n      \"check\": \"对已核对的文件使用打开方式并选择 Google 相册，确认相册实际加载同一张图片且无读取权限错误；仅在列表中看到 Google 相册不算通过。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C06\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"能从文件浏览器交给 Google 相册的 PNG 图片视图进入显示该图的系统壁纸预览。\",\n      \"question\": \"Google 相册从文件浏览器接收并显示原图后，能否直接从该图片视图发起设为壁纸操作？\",\n      \"check\": \"在外部打开的图片视图中实际执行设为壁纸，确认系统壁纸预览成功加载同一张图片；不以返回相册后重新找到原图的结果代替。\",\n      \"fact_id\": null\n    },\n    {\n      \"candidate_id\": \"C06\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"能在调起的系统壁纸预览中将当前图片应用到主屏幕。\",\n      \"question\": \"Google 相册从外部图片视图调起的系统壁纸界面能否实际将预览中的图片应用到主屏幕？\",\n      \"check\": \"在该入口调起且已显示正确图片的预览中选择主屏幕并完成应用，返回主页对照参考图，确认壁纸已更换；种子对相册内打开方式的实测不替代此入口的核对。\",\n      \"fact_id\": null\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrI7HABUI0bW1vUjeTrGd93Xv1r50vfSwEu2wzT7eJtomnbQXriO-Exe_yb8rTbYRzVTCocTNoIcRJXuTp02BbnYiEpKBiMavy37A7NtEGxKDdazzWa1Helc9fOlRCqEzQoNGAQ1ZqaOsLd0je2-4NH-KWUz8I9-RkAUGV-4_14cGPE72XNISQ1xJovzrfmq4dYec3Ax9yByY9fJdLO-bOYiAKQ7pijX58omBH-0hNgKk1AQJ9mfVqEss5S2BmjftNx_5U1DbloKFw8lWIh4iC6Y6LJ6nA-XM0SkXjDhvB6QQPsNaQ1xYkXO5UqOGFDyr24SPkW4n1FAWHl1JXDB1_LSY_ZWDpVHDi9Zi2A0fXhsBV6FQohc29zVkyEmcAw5ZjthzTiieXw_k49K-6JM1iZN8C_mxHPbcOPN8DjhK3IG59HC5RPXxtAHNI25sb3DdgEtYq3fiZBlkmO26GXaRRb56m2yiOp3ZO8JHGeQRZswodLQPHNpz6l11P8FR7Thj4HS28qLZaMlcvSCCE9aHqUhrRNIvLUTdeTD9uZeTAOC9xMj6ZBpeJHSsAW3oZb_MqmJuUDH60JYQGUVaRQ8gUgh79m4xNKFGTCcPJz1FVMFIqO6Sl2oOHqzSCm6kv-NaNOT2px3LomvmjFwcyqCX9YoCH7U8B70Nh2AkxsS54iA2KY9S1VqKGRsgJsgJvy77E9NnnSIir_8DwNyusb3QOxXRdZDIzoFE9eLt_Zdzx3OoOG8D2-8KNUoxyzN7NBrrkn82wpNM38ZB9-RQCYnoAWhh-plKf37q7vCuFGeH8fQX6V1tWfypnMFcRHwKMKGf2hzaHKDOINReUSNoUmeje-eNiPMRDv0DY0bStns5dDnYDbcSugjQTGAc25798IDdO15sc2_izLoZe8nO8_9uIgG5goRIqZDheau6yfwtRXwmYEwjVL-msalZx2kX51_pYkEx81RtkiuYmnYbb1QujtB5iP1kKb3uGtNZr7nxPNdZKyOC6SfljzfqfPVhEy0zl7WWCJd_9wvDWv1V6TytqedTWV-lwAmgHT2xEFdV9gE1VtZLvICOh9UYK3QDRzdZX9IcRAlwCdn-afiTssMBRREXhCNtJ_J5fzp2GvxIE1VrDtuOZJh_imqTz_wz6vfOz6PTQgwGcqY6IZWVGWyUgsfWs9b5sRn_Wn3eBxobaMEnMMNL15m9ARQRU0FJvDaemeijeH9C28SB2Npg3hEjXDr34__U8oCU4Ljs_Ok686PgweSSJs9uNwPtSAY8AOmrGC0f7mRl2XE1s1QFt13-VtvkSsg6XLEDajiEebr-aJZjp1buuiF4RhEpy9-L5lYuZJ7ZOOiLawj4VnOz4MRNtltn9Ocg8pscuWYrhejcIEsbfKlytJoAzATJWYatCtWyx5il1Z2mCbxieyZTvmPCxf9SKVarEGPmX0aOfwa8gFT-6o0R_-o7A9tYrTCFs7pYWPK1pAsTVwDjxbJ7rPxYc2HRvbmfxYmUBNBvjF4d5RtwaygTVRf7Trusnu6jKOA2a0bg1OgF36rvlEhNzRdBJWOydPRpEX3q5uU1qnPpsNcnQfyz-gYlgS5GX5sbSg3QcGoFbMeKvkW3PJt3NzKqpyoPW5K1muEgrXuNCqLnpAHX5knliitK0IBu361lRlSxYEd-oJJwz3V-VFPKb5mjIc4GYNexVYGOJsjcP-yl70PBCROe6PB2A444f1rjGoKOwMTapTrDjzDvMDPRqhYzcH5jiZyYSP_nBLuTT0GM9pqH1Eg0oL5ou4XI321qex-eWbB8WtjTsUxl0xyFEqmAVlqDoi-zTTD4_MRDxGGp_SRA6C2BUVVkU8zi_PUrRjrxv8Jk4bvxSZkKQPKPeHL03TLEQUkp5aEcEbxCASlzjL9fGcDpJZD0AeVaPJE262HxPdyOuVFGUykFPar1UCMi-wcBSshJjbSx1yxzNS1iWS4KnL6r0UMyEa1vgbbOUrCFdCV4UXRcvkhOcXtrDQA4JwJuB9gpVVn8bSrdS7kvbpJFQiS6d4UC-0pgQWMlDJeQWN6iCnfpSf0l59rLHSLWj94QEJATkfdU56B0yA_Q5D8Imu8EYn9M_aBNTOXhRiRNUjlBwilNGJoYNkL7G3oiFRwZLDN1YedYVgsVZ6-ZA4NggMv4PXiQSMxEMKE88YTZpYXY_q1P4Pmvb2sErInY29WgII-x19cK7ZF2CEWG7Gt70afIfoKWbsNdOfcCFcAq0h_p_YBjM-oUMeuZDRNoEj8euawUOdJmiYSGNGeQUqqODyBPXPKRVamuYeYcKDeQzzYIY9ESjHbQWyL2Jrh1JVh6WRzFicTxADU_7b2gIfZwq3MTtH3Z1jghSROLpPemwoYbKN9X4h9jtPzLueA66wtUtN7r-2KJ_A_8APoTJreGWY3Kwa3dQ9YO5zSf0f-H2tX4v57v6UwfEbItMbhWoeJYZR51EEKS86JyN8QJM5ARBPFX1pfEU_0boaCDyKY9-dgsAzVQGVOzh4WM3u8w--OjC7c3I2bCWO6QzpjBb3ox1CTJw764BkxXO3aaD9CjIJFRLFRVMX3bqdG5oKptULpEEnTNN6VDlPdnilVj2yKqbyT_Li3ZHKYEY-xs61DR8T2ecPn3Hvnlw7xyKHuYEKEKXndgoI6IgJCp7DqaJRia0gTpxRjEnE4ahMOJJmeKi0gQ4iIMOaO8BktK7VIpCfE6T9MyncXdMihR3CqKE25nR-B5kjw3qt7-RrPCn71b-4xuhg37rmsZDglXaTYuPyNxpIscXrzNENPoWSggctIs82IeeldEQu8wGVTYDX4Q4cbfAFF9fLFRcU1bQGL7IwMtUFkGZTY0GGsNuvbUpv6VVOHonPrVIIDZTUQ1gDUKP_i_w9joRRYR2u8ZRzwMClePPlvJaD0RwkIFoxaqWPjQLm73Vb_VPlcru3eC3LlthNz757kEziexLbqTM2DrFvHhuZU6vXiZwo9LDqoQsPY-vZL13RCRxTCJ9E23-PV5epn26zjHRUP34Fcekj_AXWuqRykMVNXsF1EhLQkHjH1XZtz6atOiSKJ88MRSKjlSamVh6Kpaq6SsM1kQ6pEuHZ7rXk876QdYS44GT9qM2JRzrMbboLiMsjbq9fnrmnXlsSDaJZ6c3WmjWYWBl_8EFE0LgrvOcxhjiIK1RJ6U_bbirlmnTvzxSBZWexPOykdG2X2EuhTV1XoYW2hG_prDG-6C0SBNDWGrUDMX6dx80w-Dyel2dQPsvH3xbdhyDzLfHdnUiYZ3MLRbN2ttCFJOAD85XILKOg2-wZNQVtGjFRn1eKC86rg8LudIwEGPrUyt6cCsPQkMwFmKCfgAdrlf9RslgFgYBCwJMbwx9E5omGc7ZoVEun1vJBNxZaYIfPX0sJtIQtU6_syAX6E1xsIgbHw3BviaP3uWRJOg84zmb3Lg9ZXYGyVrP7U6_wrnrmexChOT-Ggm8v15uyNDKxfcr6DpBqJxT9-fSb3PwRRTE4mQj0_ijlT3ldM6AVxVyE6BawJJqIrYmXSPWbo2TUKrWg03GO8zPrkMOo1AF40Tr5PhK2UqRZTu_4jJO2v-i6qx2Ewv9dvjYLMJ_WNcmJlvUWm4kHExnJqKVwX7TuWIhUGT6PqQtm4YPD8taJtW_4TPMM4Pjf5WSy-7hK9f9hCgra4GTOhxWWEFShpdCW8Dgjto5xmNvblfSBfnf-E-zGzi-u5isI2XXrRUT1Mwo5-4zFrgHXNjBWm-PD_emJPsufpKqiSV6q4kNtYgMIrJVPSGXyzxeyctOmaHsRtB_nEcvOcM0SRNX7hxLa8ceEsoMhy3QjgBY_RTleh55B7XAuc5twgStDNCxV3iXq7ImoE79yCBNt_tZ3XUmMzAgBv8noaV8VUPLynNj7dlSkqhzIaAeyoG9_c2kyfxPVav4PQoSlzC-PQz4eGakHELHqLNlmStw6Q3y2yMevWhKdnhsgtgR5WM2-4c39A-0xeLRXFyG3gx1ZpfubAnDeb3Vra33NAeUIJpjJfNpLu8ESYUB2EsfYhT3yCfjNrHxWfU5sexoJKns-QcCMAs9BubhAbYpvS--a7U7jmHikjl9iBk3HJQ-HEYTeawMIiz3cVKSO9_Jz58JZ9harBFBoXbHSHNWQCzizgJGMMDR4nG5fPaTn1fb0zYWVPQ9FQpTbb-bFz13wYRtImMgXleP6hWiK-S5MwkzxdBBLSO-SzlDcqo5ZXVV2PUT6NDOiGzbVvUfFBBiOg29gBQUsWJJfvz73xj5Hm_2U2SHu1Jr_ez2U_k8O86Gi4qc6oUN7GWCFGsPeUlpgWDgyxcMJzsBuBeXvujgq4YMHOtXkUoCckE7ggr-VRj0oEKoniuSBVeiBRoNT4oB6qHFFXXSrdeeVKp3A2jnI5yfezpVp1-SY91rEs71fyewhSqupjrE7o-xiSOenx5pcyB0SoY2N3PZonfpzej1Uj3A2G-qwN4mIMqRViAzpg5pE3WOXEyXo9suDttP28dcAHZiMfsOkBFPKfAu4C1lehgLdZ8cuoarFq5vPHucKXauGQT6ilNEiESVxZI3HVsmLpkavY1S7-4htg9v3ioQoKfKrp8Eivu3JysWUcb2w6OzBAgw9zWzsjDxbYVhmpm8u1UFi_WKBEPebOc9a7UZnPo-8DdOI3c-W2JGnrErbfcjrmLo-2wW7lx8T-pO6-FpWzhsEfCkXVcDxigI08qSQUgxtTS3Pcrum1L6iUy197D3D6KgutJVISy4Y4K4cytWuT08Be-XsfERIYL4iZ4LZ46l2XlZKQh9T_SS5v8YDUaTQB0pSVb1kWl2lkKJRuIzIxvbxkCrJCyqx9xqbgNTPj9yWKuXBDP4_yuNw7laxbLNCXk48AJL5QOfZWuTPDuasHooK6yuf51UtVVbbYz7EypJF3yqqbPzBvomNZ-enpdMAfKQ8CopdshTk8X-dKxsYBTFiqFVai-De9ZZ--KgkHaNes6wQK__EUGm-H_lTMFUqhmLjFvUE6Kdf51u-rUPSOoXiG5YQfUDak1_DFq3M5GjO8JlOK3QRwKuLepTOdFwBE0_ijVSHO_gMlUcGqOZHHr-E4g1ugT749df3ccIDDP-BZqeDwCugprwhFzrjEI0yaxjkh4BUtpQ1xkBBK2L1oe0QX3VRICAn8-4hJ_yM3c0OQm3_6EGBglnW3SOVz-K6D5xZiYXs4J3vvYV8Csonw7hYOFQErolYRZHghcjd8dVyqz8D4RZ6GgOsJlZB1DXS4lrsHspDQrGlS5kIqL22rLl-J_g-jJ5zC9JjbBK-Ftts7LIiL1VNRR1dSKie6vfdsqLJWbgcAO-Go8DuH6B_-BFHzhwwMfcwsGz1hWjvFYMCqX7izZXdiQPE640HhcPBOP1ofYNiRIyVH0ytK_qr_iOavsGu99DDrSZ5HV5CnA55lTdpiKnKBrR8ZNZUcd39niec03UPTH3amMrRLZPombv0Yu44Yp3Mtol-mcVeacH29Nq2flNFNTXll1SI3tuZmc8nxSxuitLYdqBlAxz0HkNFFvV38EzhZq2F4LRmKbai3TLGTuR50Q18RsGlxNpzCscrgMl36SgPIgnpRkJ46VLBHI1s1i5uy8qZudejrVP1Er9cWw7PgR19VEIk9t0b1SPQjg_zLMe-oObjncmcNN8s5dK2E1eaGrpjIUfywyCnJEWEVFE9qK3vVXp72H-VraPj-ukYxFM_OwX9pj0ZNhp19cSsesOfoUiN7da7LQq2Z6UK6SCn2HRlc8DbaUHpuEv_SfQQTheq3OsCBOudfD5ad1ZMk3e5j7d7i3VPJ-cwVnOwjvKTnrfmJ-yDuEzD-oTJgzjj7pII8HsGiZzCdfPEh7aJqa6LNMz5bbp2ZYFCsvYMTYteguMiFAXDq1FUCBYqp2Vy2jrrcF9UsJYG7DLYOXZ4hv48yvNoiqxYbw2IK2XlEjbIm7S0x2tZ-QhNNzYzdIU5smGsl1siBpmPaUv4uWnwim0pQG62IeyHQqMpWkmXEpKFnMBtCtsknNOhRPEmjTINdk3S47fF6iS1eOKNlQhSTNbIVNCMAAPyYs5K2IV_unFSz05UOJOSrQ1b3qR.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_04ba8bd97d1e2cd4016b23b1ba1e5087d192d95ed3c889c21e",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5236,
+    "completion_tokens": 1656,
+    "total_tokens": 6892,
+    "cost": 0.0296485,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 5233,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0296485,
+      "upstream_inference_prompt_cost": 0.0130885,
+      "upstream_inference_completions_cost": 0.01656
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 259,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

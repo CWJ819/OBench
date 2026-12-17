@@ -1,0 +1,98 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_08",
+    "apps": [
+      "com.android.settings"
+    ],
+    "goal": "开启屏幕自动旋转。",
+    "mechanism": "在系统设置中搜索“自动旋转”，打开对应的显示设置并启用自动旋转。",
+    "basis": "种子的路线已验证可以通过系统设置修改显示功能；这里将目标功能替换为屏幕自动旋转，需要设置提供可写入的系统旋转开关。",
+    "check": "退出并重新打开对应设置，查看自动旋转开关是否仍为开启，而不是仅凭当前屏幕方向判断。",
+    "unknown": "当前系统语言下的搜索关键词和入口名称可能不同。",
+    "initial_state": "屏幕自动旋转处于关闭状态。",
+    "success_criteria": "设备的自动旋转开关处于开启状态。"
+  },
+  {
+    "id": "C02",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": "task_15",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "将 workspace 中的 202211111111.png 裁成居中的正方形，并将结果另存于原目录。",
+    "mechanism": "在系统文件界面打开原图并交给图库编辑器，选择 1:1 裁剪框，让裁剪框覆盖完整短边并沿长边居中，再将结果作为副本保存在 workspace。",
+    "basis": "保留种子的源图和输出目录，将缩放改为裁剪；路线需要图库支持固定比例裁剪、另存副本和选择输出位置。",
+    "check": "查看原图和副本的尺寸并对照画面，确认副本边长等于原图短边、长边两侧裁去的像素数最多相差一个，且原图未被覆盖。",
+    "unknown": "该版本的图库编辑器是否允许把裁剪副本直接保存到源目录，以及是否会在保存时重新缩放。",
+    "initial_state": "workspace 中有一张宽高不等的图片 202211111111.png，尚无裁剪结果。",
+    "success_criteria": "原图保持不变；workspace 中新增一张正方形图片，边长等于原图较短边，内容为原图的中央区域，未拉伸。"
+  },
+  {
+    "id": "C03",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": "task_45",
+    "apps": [
+      "net.gsantner.markor",
+      "com.google.android.documentsui"
+    ],
+    "goal": "在 workspace 中创建一份 Markdown 文件，一级标题为“Pacific Ocean”，正文为“The Pacific Ocean is the largest Ocean on Earth.”。",
+    "mechanism": "在 Markor 中新建 Markdown 文档，以 `# Pacific Ocean` 写入一级标题并录入正文；保存后用系统文件管理界面将 .md 文件复制到 workspace。",
+    "basis": "种子已验证通过 Markor 创建文本并将其放入 workspace 的路线；新任务把输出格式改为带标题结构的 Markdown，需要编辑器能够保存 Markdown 源文件。",
+    "check": "在 workspace 中查看文件扩展名和源码，确认文件是 .md，只有一个指定的一级标题和一段指定正文。",
+    "unknown": "Markor 当前的默认保存目录是否能在系统文件管理界面中访问。",
+    "initial_state": "workspace 中没有文件。",
+    "success_criteria": "workspace 中新增一个 .md 文件，仅含指定的一级标题和一段指定正文，大小写和标点一致，允许空行和末尾换行。"
+  },
+  {
+    "id": "C04",
+    "status": "rejected",
+    "type": "path_expansion",
+    "seed_id": "task_08",
+    "apps": [
+      "com.android.settings"
+    ],
+    "goal": "开启暗色模式",
+    "mechanism": "从系统设置的无障碍类别进入“颜色和动态效果”，如果该页提供深色主题开关，就用它开启系统深色主题，不经过显示设置页。",
+    "basis": "部分 Android 13 系统在无障碍设置中也提供深色主题开关；这条路线要求该入口控制同一个系统级暗色模式状态。",
+    "check": "操作后查看系统深色主题是否已开启，确认启用的不是颜色反转或仅针对单个应用的主题。",
+    "unknown": "当前系统构建是否在无障碍类别下公开深色主题开关。"
+  },
+  {
+    "id": "C05",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_09",
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "请将workspace目录下的文件note.txt中的内容以.pdf的格式导出在原目录.",
+    "mechanism": "在 Collabora Office 中调用系统文件选择器，打开 workspace 中的 note.txt；按纯文本导入后，使用应用的 PDF 导出功能，在系统保存界面选择 workspace，而不是走打印流程。",
+    "basis": "这条路线需要 Collabora Office 能将本地纯文本作为文档打开，并使用自身的导出功能生成保留可提取文本的 PDF。",
+    "check": "检查 workspace 中是否新增或更新了一个 .pdf 文件，并将提取的 PDF 文本与原始 note.txt 内容对照。",
+    "unknown": "该 Android 版本的 Collabora Office 是否接受通过系统文件选择器选中的 .txt，以及 PDF 导出是否允许指定原目录。"
+  },
+  {
+    "id": "C06",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_15",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "将workspace中的图片202211111111.png的像素分辨率的长和宽都降为原先的1/2, 并保存在原目录",
+    "mechanism": "在系统文件界面将原图交给图库编辑器，查找整图缩放或尺寸调整功能，按原像素宽高计算一半并输入目标尺寸，只在出现半像素时取整，最后将结果保存到 workspace。",
+    "basis": "与已验证的 Pocket Paint 路线不同，这条路线依赖图库编辑器提供像素级整图缩放和原目录保存，而不是裁剪或仅降低编码质量。",
+    "check": "比较输出图和原图的像素宽高，确认两个维度均减半，仅允许整数像素取整；同时确认输出内容是完整原图的缩小版，并在原目录中有新增或更新的受支持图片文件。",
+    "unknown": "该图库版本是否提供可输入像素尺寸的整图缩放功能，以及是否可直接保存回 workspace。"
+  }
+]

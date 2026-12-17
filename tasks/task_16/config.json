@@ -1,0 +1,26 @@
+{
+  "task_id": "task_16",
+  "goal": "请告诉我workspace中的图片202211111111.png的拍摄日期和时间, 精确到分钟, 并用格式'{\"datetime\":str }'回答, 其中datetime表示为yyyy/mm/dd/hh/mm.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "photo",
+    "gallery",
+    "file"
+  ],
+  "evidence": {},
+  "success": {
+    "all": [
+      {
+        "id": "task_16_1",
+        "type": "answer",
+        "expected": {
+          "datetime": "2022/01/23/12/34"
+        },
+        "pattern": "\\d{4}/\\d{2}/\\d{2}/\\d{2}/\\d{2}"
+      }
+    ]
+  },
+  "class": "I"
+}

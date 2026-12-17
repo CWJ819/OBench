@@ -1,0 +1,48 @@
+{
+  "task_id": "task_01",
+  "class": "I",
+  "goal": "请查询加纳的首都Accra的经纬度坐标, 并用'{\"longitude\": float, \"latitude\": float}'格式回答, 采用十进制角度.",
+  "workspace": {
+    "local_path": "workspace"
+  },
+  "reference_routes": [
+    "地图",
+    "浏览器"
+  ],
+  "success": {
+    "all": [
+      {
+        "id": "accra_coordinates",
+        "input": {
+          "source": "agent_answer"
+        },
+        "params": {
+          "fields": {
+            "longitude": {
+              "min": -0.3,
+              "max": 0.0
+            },
+            "latitude": {
+              "min": 5.5,
+              "max": 5.7
+            }
+          },
+          "inclusive": true
+        }
+      }
+    ]
+  },
+  "mask_cases": {
+    "baseline": [],
+    "google_maps": [
+      "com.google.android.apps.maps"
+    ],
+    "osmand": [
+      "net.osmand"
+    ],
+    "both_maps": [
+      "com.google.android.apps.maps",
+      "net.osmand"
+    ]
+  }
+}

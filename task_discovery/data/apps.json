@@ -1,0 +1,77 @@
+{
+  "source": "seed_role_catalog_not_device_inventory",
+  "apps": [
+    {
+      "app_id": "chrome",
+      "display_name": "Chrome",
+      "package_hint": "com.android.chrome",
+      "installed": "unknown"
+    },
+    {
+      "app_id": "osmand",
+      "display_name": "OsmAnd",
+      "package_hint": "net.osmand",
+      "installed": "unknown"
+    },
+    {
+      "app_id": "markor",
+      "display_name": "Markor",
+      "package_hint": "net.gsantner.markor",
+      "installed": "unknown"
+    },
+    {
+      "app_id": "collabora",
+      "display_name": "Collabora Office",
+      "package_hint": "com.collabora.libreoffice",
+      "installed": "unknown"
+    },
+    {
+      "app_id": "pocket_paint",
+      "display_name": "Pocket Paint",
+      "package_hint": "org.catrobat.paintroid",
+      "installed": "unknown"
+    },
+    {
+      "app_id": "gallery",
+      "display_name": "Gallery (exact app unresolved)",
+      "package_hint": null,
+      "installed": "unknown"
+    },
+    {
+      "app_id": "notes",
+      "display_name": "Notes (exact app unresolved)",
+      "package_hint": null,
+      "installed": "unknown"
+    },
+    {
+      "app_id": "files",
+      "display_name": "Files (exact app unresolved)",
+      "package_hint": null,
+      "installed": "unknown"
+    },
+    {
+      "app_id": "camera",
+      "display_name": "Camera (exact app unresolved)",
+      "package_hint": null,
+      "installed": "unknown"
+    },
+    {
+      "app_id": "messages",
+      "display_name": "Messages (exact app unresolved)",
+      "package_hint": null,
+      "installed": "unknown"
+    },
+    {
+      "app_id": "settings",
+      "display_name": "Settings",
+      "package_hint": "com.android.settings",
+      "installed": "unknown"
+    },
+    {
+      "app_id": "system_ui",
+      "display_name": "System UI",
+      "package_hint": "com.android.systemui",
+      "installed": "unknown"
+    }
+  ]
+}

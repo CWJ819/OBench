@@ -1,0 +1,79 @@
+[
+  {
+    "id": "H01",
+    "key": "5742e876f53b3fafaee9",
+    "app": "com.android.settings",
+    "capability": "能通过系统设置搜索找到屏幕自动旋转开关，并将其从关闭改为开启。",
+    "question": "在当前系统语言下，能否通过设置搜索打开对应页面并实际开启自动旋转？",
+    "check": "先确认自动旋转已关闭，再用当前系统语言搜索并开启该开关；退出后重新进入设置页，确认开关仍为开启，不以当前屏幕朝向作为通过依据。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H03",
+    "key": "43d70b9700a5bfa2ff3f",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Collabora Office 调起的系统打开文件选择器中选中 workspace 中的 .txt 文件并将其交回 Collabora Office。",
+    "question": "Collabora Office 调起的选择器是否允许选择 workspace 中的 note.txt 并将选定文件交回应用？",
+    "check": "从 Collabora Office 发起打开文件操作，进入 workspace 并确认选择 note.txt，验证选择结果已返回给应用，而不只是文件名可见。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H04",
+    "key": "3ac77153da21bc810303",
+    "app": "com.collabora.libreoffice.snapshot",
+    "capability": "能将通过系统文件选择器传入的 .txt 文件作为纯文本文档打开。",
+    "question": "Collabora Office 能否把选择器交回的 note.txt 载入为纯文本文档？",
+    "check": "选择 workspace 中的 note.txt 后，确认 Collabora Office 成功打开文档，并核对载入的文本与原文件一致。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H05",
+    "key": "f2f5c02a82f46f463be8",
+    "app": "com.collabora.libreoffice.snapshot",
+    "capability": "能将导入的纯文本文档导出为可提取原文的 PDF。",
+    "question": "从 note.txt 导入的内容经应用自身导出后，PDF 中是否保留完整的可提取文本？",
+    "check": "用应用自身的 PDF 导出功能生成文件，提取其中的文本并与 note.txt 对照，确认没有遗漏或乱码，且输出不是仅含文字图像的 PDF。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H06",
+    "key": "57b9fe292df1dead113e",
+    "app": "com.google.android.documentsui",
+    "capability": "能通过系统文件浏览器将 workspace 中的 PNG 原图交给 Simple Gallery 读取。",
+    "question": "能否从系统文件浏览器把指定 PNG 实际交给 Simple Gallery，而不是只能看到它列在打开方式中？",
+    "check": "从系统文件浏览器对原图选用 Simple Gallery 打开，确认图库实际读取并显示同一张图。",
+    "candidate_ids": [
+      "C06"
+    ]
+  },
+  {
+    "id": "H07",
+    "key": "1198be8d003b625bdeb6",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能对从系统文件浏览器打开的 PNG 原图按指定像素宽高进行整图缩放，不裁掉原图内容。",
+    "question": "从文件浏览器打开原图后，能否将其像素宽高分别缩为原来的一半，而不是裁剪或只改变压缩质量？",
+    "check": "记录原图的像素宽高，在图库中执行整图缩放，再读取生成图片的实际像素宽高并对照图像内容，确认两个维度各减半且完整画面仍在，仅允许半像素取整。",
+    "candidate_ids": [
+      "C06"
+    ]
+  },
+  {
+    "id": "H08",
+    "key": "bfa032634cf7e7cd7625",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能将整图缩放后的图片直接保存到原图所在的 workspace 目录。",
+    "question": "图库能否直接把缩放结果写回 workspace，而不是只能保存到图库的默认目录？",
+    "check": "从图库完成保存后，在 workspace 中确认新增或更新了 PNG、JPG、JPEG 或 WebP 文件，并重新打开该文件核对它确实是缩放结果。",
+    "candidate_ids": [
+      "C06"
+    ]
+  }
+]
