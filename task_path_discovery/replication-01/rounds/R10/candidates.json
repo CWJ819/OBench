@@ -1,0 +1,33 @@
+[
+  {
+    "id": "C01",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui",
+      "com.google.android.apps.docs"
+    ],
+    "goal": "将工作区中单页平面图文档的页面顺时针旋转 90 度，并将文档保存在原目录。",
+    "mechanism": "在 Chrome 地址栏打开自包含的离线 data:text/html 工具页，通过系统文件选择器读取 workspace 中的平面图.pdf。页内脚本解析 PDF，确认只有一页，读取该页的有效 /Rotate 值（包括从页树继承的值），在页面字典中将其设为原值加 90 度后模 360 的结果。以增量更新写出 PDF，不改动内容流或页面边界框。先下载到临时位置，通过系统文件浏览器交给 Google Drive 的 PDF 查看器预览；确认无误后，用系统文件浏览器将输出替换为 workspace 中同名的平面图.pdf。",
+    "basis": "R02/H08–H09 已证实 Chrome 可离线运行 data 页面脚本并下载脚本生成的 PNG；这是在浏览器内处理文件的依据，但不是 PDF 读写已验证的证据。R02/H02 已证实系统文件浏览器可将共享目录中的文件复制到 workspace。修改 PDF 页面的 /Rotate 而不改写页面内容，可改变整页显示方向，无需截图、裁切或镜像。",
+    "check": "替换后关闭预览，从 workspace 重新打开平面图.pdf。确认仍为单页，页面相对初态净顺时针旋转 90 度，且图框、标题和图例均完整，无裁切或镜像。",
+    "unknown": "待验证当前 Chrome 版本能否从 data 页面读取所选本地 PDF 并下载生成的 PDF；脚本能否处理该原件的交叉引用和对象格式并写出有效的增量更新；Google Drive 是否能离线预览由文件浏览器传入的本地 PDF；以及文件浏览器的同名替换行为。",
+    "origin": {
+      "mode": "object-transfer",
+      "task_id": "task_03"
+    },
+    "initial_state": {
+      "workspace": [
+        "平面图.pdf"
+      ],
+      "document_state": "文档仅有一页，图框、标题和图例均完整可见。"
+    },
+    "success_criteria": [
+      "原目录中的平面图.pdf 仍为单页文档，关闭后重新打开，页面显示方向较初态顺时针旋转了 90 度。",
+      "图框、标题和图例完整保留，无裁切或镜像。"
+    ],
+    "rationale": "将旋转对象从位图迁移到文档页面。平面图横置时，需要校正整页方向以便阅读，同时保留原目录中的文档，避免已有引用失效。"
+  }
+]

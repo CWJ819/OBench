@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797775105-utRQ9jBjaOXPE7dGgDFT",
+  "object": "chat.completion",
+  "created": 1797775105,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"matches\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"task_id\": null,\n      \"reason\": \"task_34 要求制作白底黑字壁纸；本候选从已有提醒文档出发，要求文字在实际主屏幕上不被图标遮挡或边缘裁切，且四周有留白。task_06 则直接使用已有图片。\"\n    },\n    {\n      \"candidate_id\": \"C02\",\n      \"task_id\": null,\n      \"reason\": \"task_09 只要求将已有纯文本导出为 PDF；本候选还要求重新排版为单页大字提示牌，并在打印预览中确认文字位于可打印区域内。\"\n    },\n    {\n      \"candidate_id\": \"C03\",\n      \"task_id\": null,\n      \"reason\": \"task_03 旋转整张图片，task_28 将旋转后的文档照片转为 PDF；本候选只旋转已有三页 PDF 的第 2 页，要求页序和其余页面不变，并以指定名称另存且保留原件。\"\n    },\n    {\n      \"candidate_id\": \"C04\",\n      \"task_id\": null,\n      \"reason\": \"task_03 处理静态图片；本候选要求旋转整段视频，并验收画面无裁切或拉伸、片段完整、原有讲解完整且与画面同步。\"\n    },\n    {\n      \"candidate_id\": \"C07\",\n      \"task_id\": null,\n      \"reason\": \"最接近的 task_32 以 workspace/raw 中已有的纯文本为源，要求渲染内容与源文件一致；本候选未确定原稿的格式和位置，且明确验收通知关键字段及正文可选中复制，无法高置信度确认等价。\"\n    },\n    {\n      \"candidate_id\": \"C08\",\n      \"task_id\": null,\n      \"reason\": \"task_44 从 workspace 中的纯文本生成 HTML 和 PDF 并保存在原目录；本候选未指定定稿的格式和位置，明确要求将两份成品交付到 workspace/final，且 PDF 须可打印。\"\n    },\n    {\n      \"candidate_id\": \"C09\",\n      \"task_id\": null,\n      \"reason\": \"task_29 查询城市坐标并制作图片卡；本候选须根据参考图和地面参照物定位具体集合点，并交付可离线打开、可复制完整精度坐标的 HTML 文件。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9294,
+    "completion_tokens": 572,
+    "total_tokens": 9866,
+    "cost": 0.0289535,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9291,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 9291
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0289535,
+      "upstream_inference_prompt_cost": 0.0232335,
+      "upstream_inference_completions_cost": 0.00572
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

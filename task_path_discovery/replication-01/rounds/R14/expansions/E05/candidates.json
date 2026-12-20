@@ -1,0 +1,21 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_28",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.google.android.apps.photos"
+    ],
+    "goal": "workspace 中的 document.png 是一张方向错误的文档照片，请将其顺时针旋转90度，并转换为 PDF 保存",
+    "mechanism": "在系统文件管理器中打开 workspace/document.png，选择 Google 相册。在相册编辑器的裁剪工具中仅使用直角旋转控件，使图片净顺时针旋转 90°；若控件每次逆时针转 90°，则点三次。保持整图并保存本地副本。打开旋转后的副本，从菜单选择「打印」，预览确认整张照片未被裁切后，选择「另存为 PDF」，通过系统保存选择器将 document.pdf 保存到 workspace。",
+    "basis": "DocumentsUI 已确认能把 workspace 中的 PNG 交给 Google 相册，并能在系统保存选择器中将 PDF 保存到 workspace。驱动本次搜索的能力 R03/H02 用于在转换为 PDF 前完成不裁切的净顺时针 90° 旋转；R03/H03 已确认能保存旋转后的本地副本。Google 相册的打印转 PDF 功能来自待验证线索 R04/H02。",
+    "check": "确认 workspace 中生成了可打开的 document.pdf；对照 fixture/document.png，检查 PDF 中的完整照片净顺时针旋转了 90°，四边内容均未丢失，并按 task_28_1 的 rotate 条件验收。",
+    "unknown": "需实机确认此版本的 Google 相册对旋转后保存的本地副本提供「打印」入口，并且打印预览允许完整保留照片。尚未验证打印产生的页边距或缩放是否会影响 task_28_1 的判定。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "4adb16893ad59ecfe878"
+    }
+  }
+]

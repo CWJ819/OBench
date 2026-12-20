@@ -1,0 +1,65 @@
+{
+  "id": "gen-1797774920-51D98mxtp8h3gypxG66W",
+  "object": "chat.completion",
+  "created": 1797774920,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": null,\n      \"goal\": \"把出门提醒设为主屏幕壁纸，让用户解锁后不用打开文档就能看到提醒。\",\n      \"initial_state\": \"设备上有一份写着“出门前请带钥匙和门禁卡”的文档；当前主屏幕壁纸不含这条提醒。\",\n      \"success_criteria\": \"主屏幕已应用包含该提醒的壁纸。返回主屏幕后，整句文字清晰可读，没有被屏幕边缘裁掉或被图标遮住，文字四周有可见留白。\",\n      \"rationale\": \"用户需要的是日常可见的提醒，而不是一张需要主动打开的图片。完整文字和周围留白为避开主屏幕图标提供空间。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"为社区活动的签到桌准备一份可直接打印的单页 PDF 提示牌。\",\n      \"initial_state\": \"已有一份普通字号的文档，正文是“请先签到，再领取活动资料”，尚无可打印的提示牌。\",\n      \"success_criteria\": \"生成一份可打开的单页 PDF。页面只显示完整提示语及周围留白，不含编辑界面元素；打印预览中，提示语为清晰的大字，且没有超出可打印区域。\",\n      \"rationale\": \"签到桌上的提示需要让来访者一眼读懂。交付物是排版已经确定、可以交给他人直接打印的单页文件。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": "**Considering distinct formats**\n\nI'm thinking about creating visual reminders and raster PDF prints, making sure they differ materially. I'll pick two or three options and document the rendering issue with a screenshot for evidence. It’ll be important to maintain clarity in my choices!",
+        "reasoning_details": [
+          {
+            "type": "reasoning.summary",
+            "summary": "**Considering distinct formats**\n\nI'm thinking about creating visual reminders and raster PDF prints, making sure they differ materially. I'll pick two or three options and document the rendering issue with a screenshot for evidence. It’ll be important to maintain clarity in my choices!",
+            "format": "openai-responses-v1",
+            "index": 0
+          },
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrJ95LoJFKSws_N_nNBX4ctjsOGiZpMHHX-SrsGt3KWPMotdLIicz3CrudeC7oz-85nJXs5ympdgkDnpBLbKkIAvQpLwgeJpN6vSoViFdLj8kqMycLJE0iIyo0GPlxomPcCWrjauij-LeUL1kDd-_4WRiqKc67jrbozoNlCP9LqNooZRNNb3sP7Idmn0WSSErLQl8kRkdIgQ-W7CDTR5gf20Ff1ZsxDgOorqoP4bgJd1Tfka7ojckluYORAQGCVMJs_cNuyWra4Fd2v4DtovGORhXo__j1GV91lzHsufJcuquXFOLX8cQRjacVVdRIVEpKx7FcVj_GwFUs7LTP-HUdlb25L7cSkWC3ynUQs9shxZMbjkZxh-m-9K5o73aSOKiNomPxYLKeD-Qoez0_HlHVkywd9Mi2buZR7IxE4mf0kRFIN8XLUYGaEmk5UEtBBr8bU92vLhnLMdBFMEumMd4aDlPdNu33uXBVNRCOkHA8E9IAbVTIDLsXI0L5uXPrCXqe8HZTWotj00PHPZOIsk-nzrGfcpwL4D6qngh1hrUp7V_DYWGUTy-R7lSVs714FK2eT5tYX4HEtspjoCIsRoVmrhnY_buduzzyIGP6B_6NUhA6_cB_bf7a4BCPBfrElAFcbCQMZOD88NeXOJ_P1wWqnTkBP9ZTkkxMW0YoRdZHPlfZCzjdAcHWt8TOQrc_locqer7OvtG4vTGrKW40xmlmWI_1vRK4BHCRWze3iShQz7dZkhG-xoCkl8IzKaci8CYOhQbv1wk6RSIFZrMZ2GWRP0BverBJOOEWtn186x8E7GLV6QDosJ8k5ZwtUhycKzq5yakUySgsMPkMoAbm9Umw0ED_UecFC5iDJqzXIYspFVldG-cPvBMvH_1nZzGtQuoohn0jgLqwHfMkfO8KK6KWCHHDoxH8qG6dQqBZ-fTh9vnepw9xt2wT9Vw3Ahml5-9zCj1pn_Rmge9Q2WqxYIigEOD4oseSMQimZOztvfNTLqFsQhX4kbD9Vd3yI6I-uy1QlnLrvYG_FduqoP-4TV3ku90ETu4AD-rTvUVGOUec4cBB0FQYmf47IFutxUNyJK3pREeKkjpdRlIlY3baZ9ZGOQP7lECLI_tlufMsdkz7wbwKnivFbG-24_Nr4sqXbA7X93KLzjn5Fs7I-8klzQSWY4NCJtDLSGVOYsJhM-Mm5HZO-GhqOcE3bnK8xybFNYwoM1f8K0BPiBJBKan1Cu_JqH0qxbvT0bszsUjlExLpG7hyx0r1em98SuSRwSNNXWQYh53hUdhWI1RWZPw9Bmb3eWveXJUJ6URDk20LSq93FQzl5Xx_n3ApxBndGjQaICB__bG2SHlbYC0qKhmyOhJCScS3cwt28se5QpkInitiW5hkU59Yj4n-r1X5nBCmL9o3JFIf3enMAw1jZtBOUIX_Q8k9fbzYjB1sgmudqW2Fj-JBcX3xSQ3FRoK_Czu7WEvppOBco04C7eLvgoE6zzFTBh99G7_ztYwmHcvbcaQtZTzRpY3tw1wUZZwDtXLoWKdNfJxKJXhqL_ko2trCwrCvr5GqonXkmfhS6xZ_x96z-J_l9TUtVa52FHflSTFTZhXWs2k2w5pomsIHwR9M58yuzjoRG0kFVjlEN2i5UrfUA5khPD1aWP4jTecAewMdWaMy7xVsY53RnevZ_-K8CIU4x5Uo0vHxMyxPQBD6afx6ROh-KhCxn14FVtlekQbcfqEY-VAEdyoTymdsUJX_zH9-HwVwdaij2oPMy7owPNtg9IYGkU4XUTNjbvbgk_I9PcnQQv0jwNjiwRrZ_Ix1HDNCIB0cKCsZ9BE7RYpJX7RwFrGDcVyOL28ciSAD9-3jTCZBrEcN7eedhYMdlmTMYk2OwuxyGNXjtl5ac_QzZRWaU66Ho2awIckST_ttZ6595NtdBNJXtIdnqheI1EgoyDlFYehr2gdtdRDFrPLM7hD_Sg7o1yHksFXOVSfmNQ9DThhmye3v9wSJmzvCqPa6i6pOpTljbTLmMQsO60EAP8DGnjX_iKIe7gKerakeD6bKckcxUKqXswSLJFiToUIW7lw7WI5jfvmwOCwGYMESkMHrSv3a6eMDyENZ2Jf0Qi4W5bba92pCylSLVBDiWd34njcXTwUgd-p-wTE5OTP2TQzsNAy6j7egYuzWeAC5CmX47_jiZCPetwF46Ns9q11vieScyFcUiVN3DTUyHZum38_l9ZmZWVwtxo-L3wuKgfqfXfPnLN1yg8Sefpb0FfngvsvNTnhXgRbBGmbs6bSMqqkQbaXRRVlMMBslBCtlgbUOH6uG3fSyVIqbCBdIjpqvOn52HGKTC0-jgRCUMAbNZOiR6By2mJADUV4YnstCA_V04TlwbFOK9bQCacnEy9oVagbieZhEphK89OF1PvoyHKYs4iC8R1aIcBrIAojQOZYBoUJZmFe9bpab-zoVRcdJHCscOPEBFzKHgbiSntvgttH5ueWmlfmc-K7CtzXMCTzNuJArcku5ShIKAbw7KblsIC-eagILrSF-rALMuLFEWeCtWp9bDyu7fh-Gupj1M4BCUx8IndbSXrXyers7HczumABAhgZGaKvZg25LlLDsmScQ-iq8uKVtirpKHo-2XZmdBhrrgschu_mTNk4WkvomcquiiKmaC088BQ7C2AZ-T7HO7BTQgTwLgiL8OA7ecMJ_U3-ziyIikgH4_z2rO9-hIDz0ToiXMAtGpoJBXIKJ1-UeXDex7pL_uZ-BOKS-qAxXyGrO3wtT7Xr2CUNzHXZKzKQk2qM4w8QfkF1BbaFjYbYaHCieN0Ok0V4dTnnrAZ09DaNZBmAW8mnzPRvSx5GMOpPY8gwE0jYZ-Cs3BNb9tPJZ7GPKKB1rORvhjFKxEpWv20RMmjMxduW_OvN0wb2iq15bWESvE1SZXc9MbKBWkDNYvYigPDEExMeQ1Phx25fxe1wZGXmQPSI68-9ORj0ZmHWkEmjcF3lmvPAV7iZgJII21viaIDRTx6U-oi9GlFj2aZLMIODzzJaDPAUoTimwoZ_h0DQGrfasTguC-4m0IVwjB3XSu-FbzSEtc_Ot2DiNb5aw58dS3MkhvdLfAVwXNoIVyNWpiN56ye-eNLbHtAPSl59JErqKAhokfo4QCL_acu5KLE44na5L32BP1oczIi4wFeMMzJsrZ81_zlLkPePQequlEielCeFilmvkjDAXVGBg_fORgg8jr_9pHA4ZcG-mWre9uNTVG92RouEhce3yN48PP2Ksc4sIgBUZ6jB9TuQ6auwQpiKqo6rLAzbT44T6uONYqiJJ-bBGCTmy0NVDKJQw9ObKcn3f0cYHUUZHXokjjepoaCvEiApIpRBY3rN7uC8RxvrW9VWlIpkn6Emxd8rTtKiGdcfM6tZ7H2E4vL9tqEAPb4VnWky0OyB8SBph8rS6FdK3vHxrcmFy4G7JU-vXpyQZIJMM2H1PLsj5EAgduh67vx9S4CUOc-UNQrMih4GmVc81qgpdn9-JHIgXqNJjnrYnr0-sriiAdK8AFS8AEVIOv8MjsX5MF6xgB90Way2hYQ40TMkPtEzIX-dfGWEOnU1JRq2laHnuiEgdmBxiTu0J9O5welYokB1EGjog6qXzy0IA4UnaomdN2MP0on8KaVtSWUbaOMszbzQJ0SDcMuzPaGbPBk75Pd-8lDbp5Jq6-E1FnaRCkgU4RdKXJMSb74sP_Z6aSDWnIxZsVtfhX80UeEA_S2j6egPzLau80iCa4NC2DLZDb4fSLPuyvezdTYE=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0b5240c7b7f827b6016b27de48fc3c87d1a580e10641a24f4e",
+            "index": 1
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2105,
+    "completion_tokens": 438,
+    "total_tokens": 2543,
+    "cost": 0.009641,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2102,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2102
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.009641,
+      "upstream_inference_prompt_cost": 0.005261,
+      "upstream_inference_completions_cost": 0.00438
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 74,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

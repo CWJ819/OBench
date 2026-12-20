@@ -1,0 +1,41 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_32",
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace/raw 中的 page_content.txt 转换为能够正常渲染的 HTML 文件，并将生成的网页文件保存到 workspace/final",
+    "mechanism": "从 Collabora Office 发起「打开」，在系统文件选择器中进入 workspace/raw，直接选中 page_content.txt 并按纯文本打开。导出为 HTML，在保存选择器中直接写入 workspace/final/page_content.html。不创建临时副本，也不修改原文件。",
+    "basis": "R05/H03–H04 已验证系统选择器可将 workspace 中的 .txt 交给 Collabora 作为纯文本打开；R15/H04–H05 已验证 HTML 导出及直接保存到 workspace/final。与已有路径不同，本路线从 Collabora 发起并直接读取 raw 中的原件，省去复制和清理。",
+    "check": "确认 final 中的 page_content.html 能正常渲染，显示内容与 raw/page_content.txt 一致，输出不是仅改扩展名的纯文本，且原件未改动。",
+    "unknown": "尚未验证 Collabora 调起的打开选择器能否在本任务初态下直接选中 workspace/raw 中的原件；若保存时 final 不存在，需确认选择器可创建该子目录。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "e0da6c6a643ac1b284cd"
+    }
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_21",
+    "apps": [
+      "net.gsantner.markor",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "根据workspace中的page_content.txt的内容导出.html, 要求该html文件有正确的格式(在网页渲染后显示与源文件相同的内容).",
+    "mechanism": "在 Markor 中打开 workspace/page_content.txt，不编辑内容，使用「打开方式」或「分享文件」将 .txt 文件本身交给 Collabora Office，而不是分享一段文本。在 Collabora 中按纯文本打开并导出 HTML，通过系统保存选择器将结果直接写入 workspace/final/page_content.html；若 final 不存在，在保存时创建。",
+    "basis": "Markor 的作用是把现有文本作为文件交给 Collabora。Collabora 的纯文本导入、HTML 导出以及直接保存到 workspace/final 已分别在 R05/H04 和 R15/H04–H05 验证；Markor 到 Collabora 的文件交接尚未验证。",
+    "check": "确认生成的是新 HTML 文件，能够正常渲染，渲染后的内容与 workspace/page_content.txt 一致，且源文件未改动。",
+    "unknown": "需验证 Markor 能读取现有文件并传递可读的文件 URI，以及 Collabora 是否会作为接收应用出现并按纯文本打开该 URI；若 final 不存在，还需确认保存选择器可创建它。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "e0da6c6a643ac1b284cd"
+    }
+  }
+]

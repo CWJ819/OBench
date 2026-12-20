@@ -1,0 +1,66 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_45",
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将现有纯文本文件转换为文字可选取的 PDF，并保留原文件。",
+    "mechanism": "在 Collabora Office 中通过系统文件选择器打开 workspace 中现有的 .txt，不编辑原文。使用“导出为 PDF”，在系统保存选择器中选中 workspace，以新文件名保存 PDF；不对原 .txt 执行保存或覆盖。",
+    "basis": "R05/H03–H05 已确认系统选择器能将 workspace 中的 .txt 交给 Collabora Office，后者能以纯文本打开并导出为可提取原文的 PDF；R02/H05 已确认保存选择器能在 workspace 中创建 PDF。",
+    "check": "确认 workspace 中新增的 PDF 可正常打开，所选取或提取的正文仅为“The Pacific Ocean is the largest Ocean on Earth.”，允许末尾换行；确认原 .txt 仍在原位置且未被修改。",
+    "unknown": "关键能力均已确认；本次输入文件的实际导出结果仍需按验收条件检查。",
+    "origin": {
+      "mode": "capability-transfer",
+      "task_id": "task_45"
+    },
+    "initial_state": "workspace 中有一个 .txt 文件，正文仅包含“The Pacific Ocean is the largest Ocean on Earth.”，没有对应的 PDF。",
+    "success_criteria": "workspace 中新增一个可正常打开的 PDF。从中提取的正文仅包含指定英文句子，大小写和标点一致，允许末尾换行；原 .txt 文件保持不变。",
+    "rationale": "从新建纯文本转向生成便于分发的文档，同时保留可编辑的原件。纯文本转为可提取原文的 PDF 已有能力依据。"
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_45",
+    "apps": [
+      "com.google.android.documentsui"
+    ],
+    "goal": "将现有纯文本文件移入 workspace 中的“归档”子目录。",
+    "mechanism": "在系统文件管理器中打开 workspace 根目录，仅选中目标 .txt，从菜单选择“移动到”，进入已存在的“归档”子目录并确认移动。",
+    "basis": "R02/H02 已确认文件管理器可对共享目录文件执行复制；R04/H07 提供了“移动到某目录”的线索，但该线索来自图片操作。",
+    "check": "确认“归档”中存在与原件同名的 .txt，正文仍仅为“The Pacific Ocean is the largest Ocean on Earth.”，且 workspace 根目录不再有该文件。",
+    "unknown": "需验证此版本对单个 .txt 提供“移动到”操作，并且 workspace 的文件提供程序允许移动到该子目录。",
+    "origin": {
+      "mode": "capability-transfer",
+      "task_id": "task_45"
+    },
+    "initial_state": "workspace 根目录中有一个 .txt 文件，正文仅包含“The Pacific Ocean is the largest Ocean on Earth.”。“归档”子目录已存在且为空。",
+    "success_criteria": "该 .txt 文件位于“归档”子目录中，文件名和正文与原文件一致；workspace 根目录中不再有该文件。",
+    "rationale": "移动文件用于归类整理，与创建或复制文件不同。已有复制文件的能力，移动纯文本文件的路径仍需验证。"
+  },
+  {
+    "id": "C03",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_45",
+    "apps": [
+      "com.google.android.documentsui"
+    ],
+    "goal": "将现有纯文本文件打包成 ZIP 归档，以便传输并保留原件。",
+    "mechanism": "在系统文件管理器中打开 workspace，仅选中现有 .txt，使用菜单中的“压缩”生成 ZIP，保存到 workspace，不移动或删除原 .txt。",
+    "basis": "R04/H07 提供了将所选图片压缩为 ZIP 的线索，可据此尝试对单个纯文本文件执行同一文件管理操作。",
+    "check": "打开新增的 ZIP，确认它可解压且只包含一个与原件同名的 .txt，解压后的正文与原件一致；确认 workspace 中的原 .txt 未变。",
+    "unknown": "需验证此版本在 workspace 中对单个 .txt 提供“压缩”操作，并能将生成的 ZIP 写入 workspace。",
+    "origin": {
+      "mode": "capability-transfer",
+      "task_id": "task_45"
+    },
+    "initial_state": "workspace 中有一个 .txt 文件，正文仅包含“The Pacific Ocean is the largest Ocean on Earth.”，没有包含该文件的 ZIP 归档。",
+    "success_criteria": "workspace 中新增一个可解压的 .zip 文件，归档仅包含该 .txt 文件，解压后的文件名和正文与原件一致；原 .txt 文件保持不变。",
+    "rationale": "压缩归档提供独立的打包和传输用途。已有线索仅涉及图片打包，能否用于纯文本文件仍需验证。"
+  }
+]

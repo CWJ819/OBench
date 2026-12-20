@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797584374-UmYt9u7eX5Q0xyYZBINs",
+  "object": "chat.completion",
+  "created": 1797584374,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"goal_id\": \"G01\",\n      \"apps\": [\"net.gsantner.markor\", \"com.google.android.documentsui\"],\n      \"mechanism\": \"在 Markor 新建纯文本文件，依次输入鸡蛋、牛奶和苹果，每项独占一行。将文件以「周末采购清单.txt」保存到系统文件管理器可访问的目录，再从系统文件管理器找到并打开它。\",\n      \"basis\": \"驱动能力 R02/H01 已确认 Markor 可以创建纯文本文件并以 .txt 保存到系统文件管理器可访问的位置。DocumentsUI 从 workspace 选取 .txt 并交给应用打开的能力也已有证据（R05/H03）。\",\n      \"check\": \"在系统文件管理器中找到并打开「周末采购清单.txt」，确认它是纯文本，且鸡蛋、牛奶和苹果各占一行。\",\n      \"unknown\": \"待验证本机系统文件管理器点按 .txt 时是否直接打开，或需要通过「打开方式」选择文本应用。\"\n    },\n    {\n      \"goal_id\": \"G02\",\n      \"apps\": [\"com.google.android.documentsui\", \"net.gsantner.markor\", \"com.google.android.documentsui\"],\n      \"mechanism\": \"在系统文件管理器中定位「会议通知.txt」并记录其所在目录，用「打开方式」交给 Markor。只把会议时间字段中的 14:00 改为 15:30，保存到原文件，不另存副本。返回系统文件管理器，从原目录重新打开该文件。\",\n      \"basis\": \"驱动能力 R02/H01 已确认 Markor 可以编辑纯文本并以 .txt 保存到系统文件管理器可访问的位置，但未确认从 DocumentsUI 传入的现有文件可原地写回。\",\n      \"check\": \"从系统文件管理器重新打开原目录中的「会议通知.txt」，确认会议时间为 15:30、日期和地点与修改前一致，且文件仍为 .txt。\",\n      \"unknown\": \"待验证 Markor 是否出现在该文件的「打开方式」列表中，以及系统是否授予原文件的写入权限。若 Markor 只能另存副本，这条路径不能完成原文件更新。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3480,
+    "completion_tokens": 508,
+    "total_tokens": 3988,
+    "cost": 0.0137785,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3477,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0137785,
+      "upstream_inference_prompt_cost": 0.0086985,
+      "upstream_inference_completions_cost": 0.00508
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

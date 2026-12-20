@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797597910-Qw5SedXtr41Q1VEIqxsX",
+  "object": "chat.completion",
+  "created": 1797597910,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"task_28\",\n      \"apps\": [\n        \"com.google.android.documentsui\",\n        \"com.google.android.apps.photos\"\n      ],\n      \"mechanism\": \"在系统文件管理器中打开 workspace/document.png，选择 Google 相册。在相册编辑器的裁剪工具中仅使用直角旋转控件，使图片净顺时针旋转 90°；若控件每次逆时针转 90°，则点三次。保持整图并保存本地副本。打开旋转后的副本，从菜单选择「打印」，预览确认整张照片未被裁切后，选择「另存为 PDF」，通过系统保存选择器将 document.pdf 保存到 workspace。\",\n      \"basis\": \"DocumentsUI 已确认能把 workspace 中的 PNG 交给 Google 相册，并能在系统保存选择器中将 PDF 保存到 workspace。驱动本次搜索的能力 R03/H02 用于在转换为 PDF 前完成不裁切的净顺时针 90° 旋转；R03/H03 已确认能保存旋转后的本地副本。Google 相册的打印转 PDF 功能来自待验证线索 R04/H02。\",\n      \"check\": \"确认 workspace 中生成了可打开的 document.pdf；对照 fixture/document.png，检查 PDF 中的完整照片净顺时针旋转了 90°，四边内容均未丢失，并按 task_28_1 的 rotate 条件验收。\",\n      \"unknown\": \"需实机确认此版本的 Google 相册对旋转后保存的本地副本提供「打印」入口，并且打印预览允许完整保留照片。尚未验证打印产生的页边距或缩放是否会影响 task_28_1 的判定。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrJSraDkvNMMICPliNGqAyp5dOEkFCRJdaBZngYjgbXWvYv3X1c9WQWqiwMECGoqjISVDgZMfGHjCOSnDm75_oEvkNUeFI1aJAMlSHYO9IX0zdxKpVQ4cJfX7giPAca0Gv6upczOF0veSxnBSP3alp33inuQKInUxXJJXAh4gEUQXmUd-WkmB-FQ1J5mN3OZEN_rVxBL9eTIK4UCOQIxDjXE3M-r6nJyyN52fUC7x-6eucx8cLiaHqOqcbZj2BUVkPtzF2Xvhr-mmnzdc2ehXxSp3RW9nd1wHbWGa3hQ8LR-b22gfrDoQIWYNBB22A7LXLKoFyVLpNU4bR6k30TfhmvX8Xva7QpPAeyxPev1VNYkGc1XcLdo2BQA8XZee9swCA4ECZv0U4H14hfz_x3N-NtU3Joz5vP-JXRNBdv_C48vqvZjSmz2xD2j30ffYHwAncSkWuNUSlfABGk_t0asZ5jQjBDN3e5zC4UX2Ev1cKP3oiPVlS9dHyCjVjO0deMmMEeCHBTsQviQ9SLHpa70Y0oJ6qmPhRJojA628_VvkZjIpA2E5NNFgC5qokud9sVNvTBPP4cp97WfYBCTJpxASyKQcB0abhjIr7_PBssntdSag20tl09c_LcbjhXn2Aao57IDboaHChkqwKaOXARCyYCN-Sa814ZPy9iVZRGYotXOlx2GsdtZ5YHDGfI1mt1ba2nmLBu6lbQpy_kF5mZx6OcF-be6mx17iOqDhAgVZV1GqzmtHJgF3sLlLwhMP4Ec1Ob5sqcLgXeFCLWgUub2BPHwi2L1AnwlyDvN_0lMy5V626YvU-jeVn0xuNso5HiiEbsZdYmXSioEs5VjVDX9IXDA084S4E5HDeUqSbnPknohkOw2t9VrroRX_0O3JT0B7QRtz55WsUbOZ9WHA2ZyqHU-wZuap9DTa0bGm82wR2P4gIz-xryI_d9ND86Uk05UoClcxUkckPSQfxlFhUc8P5gRPtg7mMfdW6ZvxVQWZa3InI_KdSdOP7YoITiFviQ0aXHc0A4J4ZiEA3pPgkaqCL78AMwDYh5nA_eCWXuR4o1gYaFQVgBl42C6lx1r2UhiBOAt03-l-00S5eUlOJWsJQR2qBOutRqug2VBN5Z-k-NsMkqld30ved1EYT_vc4EPHkjhXnDdBJs4MXLdIEdCeTCCoNyNNC0aDq1EZJj66mfSEMty2DV-f21x2w1v0dcCQb3SX2MrA1Zi1xD4-SCIcZhPXHA-coZzkxxUlvDTLnN0HO5lnfREmi9Q7Lpk85fNnyz6XWGarUgtovNSTw9qrsr6Wdinjgw64daj9FLL6nvIwmy22lirvfySwS02WMwNEPa40LGtAuTl8Qz63yflgmW8F1g23XY2RhHoAcJgWzEa4yiKyFM3ZlGAA3z1t2-2oTwR5tz11eZdsk4t5mOT5MDj_uZRy_jWO5NTDVx5ae735rpH0f1ckudCzjUwuW3hP7AW7qI1W7mmck6PHz99CyYJ0OPHTvRipH56idqzDN3awJdD8cGfQ167-tKX2ECORCB79s12mJqthqubMqv4I3vUBHoTe8VcfUl4nE1vhYE4qfMfUXOW9XuNXnidLrulfzjtj6cMX16NRYIAiVRmXsAB7oGjV1N5unJKQV49Q9VTwoPtAggwnDxJDS_lcSp_9WDEooo_y5RQ7Jm17zki12JEQU32xmJwNQ6GF2DM33icOEaDDb4N3BnG5L2HeUs1Ghum3lZ06wa3avqmB3R6iyqKVy6sRmFZYK5hC84DATHStvlmsSP7-zoCMY0JtBQ__aBldlgavnu1TaXgyHg0gRTsctU53UQAaVWxXgbWc2-JEk1jlX_OSb4pZ3n-rao0uNWpZJRXBcucZ9OaDWXXxEHXHclG_mwYTW5q9A67jLGWR5oy82n7V3FlnwBsuyH27t0sPwNHQWMCqYzf-TefZNBknTc--dpJsZWgqS_2a_4VRSpHSqSVG-g_F70TNxNkWWACipXc30YgbHkKNeincI8pQlBsOZ0dAmNDFRt6uN7gZDlxKDSvMpxkEZCvcXZIzn615VlgSSQSJzZKABYBMDYJgsbujlgGLvhkfi705TQ5iJA8Y-dglbvQEkPxQblgXAY2UWzZ2mr-StqO1e5gttPehCzFohUIOHbniltOjtC94JvCXxdHRvAdgn3awck5AklR7CdB3TBxhqxKPyOUseArWMWKodSxyVw4Xll3HJI0VQhs74r84sdOU5CpJErwWN_99QywZfyjhB2AoGfLslzV5PJEA2IjsE-NVdG3U4SDv659exFEVIQgiggmeCgSubMu19Xt-5UqKYQYVK0_G17sqicjbkBjmYmP5g-MtqeB0b0njQXGhcZFYio7DPBPLI1EK3UeZWFH6xypujJ-3NtkiVvJMnLzSrSSme2kGusHjrvaLec65jYxRAx8-8hhyDrWPGLC_sfPAtyH_ocAXYWgV9wBrYHm8qMOmbjA4UpeJZ3xW1bm1o8LiINYMM9WRsagKhLCy_15zmtgx6OOJwyd9yyCUk2s4zAGsxhyLs1D6RucE9pJNey25-NSf1depenIbhA5WU1JAZCSrbjoz_eSuNIsSxyTW50Ws6KmpRY3bheA3PJgHqUpOhMykiiizyAoAO-jTAkC6-_v4Q9OpyyX_TeQlQfMUBt0ck6uY_xiFRSARAyWL-ZX-87HOeowY0CNVCKQ3Pqjlv_1-MGLdh97YicDvW0iPEUVkeAX8N3uCCtiG_Z6p3Jtn5aQJR8IzNr5ENOr5ZWnOCkHEpt8kM6ORwWm-C7F_nGxbcDaeLkT4ST1K8_tWI6i5GYSojVGP2dFm4YIuUGs4zsFP4u5YcG1BsCUGBHEJuMin2f8r3uTB-WRwijHVG7G1CXWnbA8IiUhbHpboujXvptPhYUYCW8A6Y857Lgv9EeBSD0ZVDCugjV_KTzKPLFpJ2QICObCfo69T-MnZT3NbKx0vPrF5EmGi_2X3UIcDLL5CQuzj_xbK3_NuVt7sRE1_DwBqdRnVvt2QubDr4yQTHUBFSebeP7l9GIPWdyDKyaSlGH9VnDlyOeHTZZqEDkhHj6MEGZbvTjhbsEsTPy2oQPM1ADuUMCV6AUg90DDkmITZSLvfl2UIpUSnJphGyUrHcqo53P2R8OBDstIp41R7IpN3JdlRY9culuq_jEDcG0Yz7Ou2Vzrv2aLNekxDf876dRNrR2I3gb8_E_BPhMzf48G-8-BR7I9a6tsYGHpagVvv6XHCQFO-cQY-uBAfzG0T-BqxucNsoj4Kv9cAZHQglyVMT0AJh1mjqPpy-Ag3aYxk-HYvX73sBedLfYzx-CgEtPlh8PVMBaomfuV9nfzpDSz1s8PpvzIT7EZdLe0nEA1PBDW-wWF1V_VG9Ve9lLy8aNj7bBQe42j_KgBSFNnomvYqxeXf7rGtG5z5tftlITCQzYl0O923226OGTfvCr-8D0M0jVk-vEbjTM3ZqI4wCEB3hiP6_QUrqR_qQWe7EoQCRqV7qBr4nEBO30JdgpD28krgIv8-IOPmgC-qRYkJr4fCpF_wqxnL6Q0rQgb5ysuC0MZf1oJ6d56xcdSkQDuDr8wJtAW9gfnhmCp2fRIKgP1Nvz3xV4SuVebwDwdUKxsxaqeR8LGqOjmZjXGlRlJnRTnYWc5IdmSMqtvIvzKdDwesm3lLGnrgC2v37ky-vfSGE1HwaFvOKI7g=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_033ce19353afc7c5016b252ad79b9087d28823b22a1f58a2fb",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7610,
+    "completion_tokens": 477,
+    "total_tokens": 8087,
+    "cost": 0.0237935,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7607,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0237935,
+      "upstream_inference_prompt_cost": 0.0190235,
+      "upstream_inference_completions_cost": 0.00477
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 72,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797612369-Tr13ZCBA2QB8Xit53Bc2",
+  "object": "chat.completion",
+  "created": 1797612369,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"task_12\",\n      \"apps\": [\"com.google.android.documentsui\"],\n      \"mechanism\": \"在系统文件管理器中选中 workspace/raw/note.txt，使用「复制到」将它复制到 workspace/final。确认目标副本可读后，只删除 raw 中的原件，不操作 final/report.md。\",\n      \"basis\": \"已确认 DocumentsUI 能把共享目录中的文件复制到 workspace；这里用复制生成目标副本，再删除源文件，完成归档。\",\n      \"check\": \"确认 final/note.txt 与 fixture/raw/note.txt 字节一致，raw/note.txt 不再存在，且 final/report.md 与其原始参考文件字节一致。\",\n      \"unknown\": \"仍需确认复制目标选择器允许选中 workspace/final 子目录，以及 workspace/raw 中的 TXT 文件有删除权限。\"\n    },\n    {\n      \"seed_id\": \"task_31\",\n      \"apps\": [\"com.collabora.libreoffice.snapshot\", \"com.google.android.documentsui\"],\n      \"mechanism\": \"在 Collabora Office 中通过系统文件选择器打开 workspace/raw/note.txt，按纯文本导入，不保存对源文件的修改。将文档导出为 PDF，先保存到共享的 Downloads，再用 DocumentsUI 将生成的 PDF 复制到 workspace/final。\",\n      \"basis\": \"已确认 Collabora 能将导入的纯文本导出为可提取原文的 PDF。驱动能力用于把共享下载目录中的导出文件复制到 workspace，完成最终归档。\",\n      \"check\": \"确认 raw/note.txt 与原始参考文件字节一致；确认 final 中有本次生成的 .pdf，且提取出的文本符合 fixture/raw/note.txt。\",\n      \"unknown\": \"仍需确认此环境的导出选择器可写入 Downloads，以及 DocumentsUI 可将 workspace/final 选为复制目标。\"\n    },\n    {\n      \"seed_id\": \"task_32\",\n      \"apps\": [\"com.google.android.documentsui\", \"com.collabora.libreoffice.snapshot\"],\n      \"mechanism\": \"先在 DocumentsUI 中把 workspace/raw/page_content.txt 复制到 workspace 根目录作为临时工作副本。用 Collabora Office 的系统文件选择器打开该副本，按纯文本导入；若提供 HTML 导出，则将其保存为 workspace/final/page_content.html。确认输出后，用 DocumentsUI 删除临时工作副本。\",\n      \"basis\": \"驱动能力用于在 workspace 根目录创建供 Collabora 打开的工作副本；该位置的 TXT 交接和纯文本导入已经确认。HTML 导出仅有 R05/H05 的未验证线索。\",\n      \"check\": \"确认 final 中存在本次生成的 .html 或 .htm 文件，能正常渲染，呈现内容符合 fixture/raw/page_content.txt，且 HTML 验收结果为 error=0。\",\n      \"unknown\": \"需验证该版本是否为导入的 TXT 提供 HTML 导出、是否允许保存到 workspace/final，以及生成的 HTML 是否满足指定验收。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrJWNXKbimO-8Gqjr7T-uXcyE_vbmcWRcPYg2QtVRUn5nJF7RHyxHy5lGltAsoWsgvEciLhB_IYkvxkLe2-vkcDci7-rM8UbJHgcqFdBNFso4LrejSxRyPq69VO6Qy8aBpp8Vhb--7p7RuuRjF96uKQ6g2GmP7uUzgwBVtPS5Dxb1OYCQGz3ImuzIaA903xJgm2EfhbbI2g1PbK5yMwww-gWWrOGqYD0Ui9PRntrOMMDF4rIHqAjwHd2W16hb2qjdZj3hp62MaMZ5vF5LApdXzcVbtQ3hw8TkVhUlSwL7Xz64QGZi8q_KOxBU9fyl0FwfYcF2K6Q9VveJ2rRyhHsglECFT0ZhY9HuyqUed3h8cSuJNP3mvLol5FjGrzPB9EV_rFI6gsWM5IK23QzBLAPrvc1tGYZVPsr_-7UvOByCQJJGeQvXLaSg_CJqoa21VujB-mldOEgPqAVbF0HDt0eURThWpYcmfcApHuyVfNpmtaGCGUt2q7RTnC49_C8xY70ppXGbvvgeKr5xb2KzjPyOOQTJaQztEKbwfUs1nfLQr5gnz1RV2IYMW7l5Hx1l_-ndRkf1-Xze5w40rautwveowbAm290dL6JxWalMaqbz7XH686cdufquWt2BI5IUYGL-30RqIhwGFkuJQxZlz5zMiNRtW3IAYodwfF7MG-wPeX50EN864fFXkfDKrfxU5DbSE8lu7v3u9hNSt__DzKcP3hRuAwglOSd9zl0EVrS-GtQUnPhQN7031ntrteF4daHlVfxHJBe6KZcQqU3c0GAUGj6C-2hDopD4Tf7uoTygDeGKGxehqJlDEMmQhELFCGbjTohVoPYkulnvPwwlREPoSxrTJWqzPNW99IFTEYY7k-cYmt_4tppR3vcBhecT7wNHf42MmkRaloCCvW7b9OuQ1f4vElnDCdYVaSYALvT7oBpe3k81Q9LZ9-VjbkXTmXKbj82tfZkTsKdglm9M7Gq7MTPZCDX_9c3UV1y2jMpyWgkIUHjJUVYhW_bAgN4oL16Fzm_x3kMaYSpBpcyMwmvTAVUam0XhE5SlMIDm3T9XhnV5LeamjmeZh1-9dfdX9u21yHir8gpFhO7IPk3csQaZJASqE4fJ7ePs3_fYiNio7RanXYC_es2-Nwn_mPwR6VBJQBCYnMV9Ked0W0qhTkCY9l01cCd_8STP8Sc9RxQCtPCR2TIc6_fWnRtGmK9a0akRq-N4AYQb9zcJYrdx7MRbkDbEkgMW3QHteFlxsSESn_sKOH7gx207ALlTv8XmEsCEQ0UbmS6nBBuIke47EsJ3gqhmNUmGrZIog3b1naktR2RzhiKfidQIC7rEi18hoiZQ9_ANPkSqO7WZJS702X7tK9NozuKgA1OZucQN2HH3FLBs7RBmoS-sFh2oaIFEml7_s18TrfzUK9H53TP0_WhFse-NkY5qY5FHa4NSwsgBquGQBYrylb8k8DwQ7VgSJuD_u03sDNk9RGGZhBabINW3u__cwD-OXo19GfVNO3i9Ci88HIVyCwxYO97G0xmtp6S3Od71lLhsiQuLa1om00wANMq45bYQ35tyrvf7Q9iN5BDM3ADv41TbUD0-2C_ithV0r-GAv_nCu_nljMS4RvkYhjEdFzathy2PHLx6mRRbiEl94kKnPjr3w4ltt3lzWR0XcWiZN0f-4P0J2NVYnClkBuqRIAF-rOeD3oIJbnJgXBHDCZ_qM1mDsY4mNR1aZbn6de4dCzGDs_5U1hMeecgZD66WZvxp3Pgyp80y0W7s57vMf9dlSqq39YwWLA_2N0nmR_m8c_bpmp1Yns5VBgoWURE_rL-DHAe_OkaE45smx6zkkJ_gv2bUasq7L05AyhprCEX6MIwyDEf2grDFXY3aWqp9nAxq92n5RE_-SNez-zjgfEqat8KqM4UtNhaRgcIX1C_TTm9awExv35cfd-4tOfVP3J4Lzvtbrmqvg-vKvOvlAU6IB25CJqjaC-n7PKeW0-QIA_r1CUma1AyeeLIS-YJN_rfMhOo03ShxyODhz7vzl-QMtP2mQJX18hn27u9lXKb2yC234GTbezG-3mCmlzpcbixhqMXDDrLfPWt9TkOUTF9bGQzlz6i8vH549tRdn7hA2xq5rRsWTivzftuy-mVxHnSGXGiXZXySz2YgJmqjvPBRLKD1uCP3sPtw8FP4tqdd-AMH4ua4uQIR1xjpptv3B3Pm4SFVF13tw5wob5PV0aDEQL0RRSL6jXUuSTlLBxr_IFuSimydkONDlQHplQifEgPrX8fA-nY0KB9X_CDIhzx9b3e4IfLWRxOg6QFnw64ZUU1obR3GV-orw4AeMO5Z2GfhMTwMivhZVZgFzwDFI-QeidBGT01t47dNkO8xeqdx_nbLKbOItQBEySpOsURaNoxfGzZAo634RjPI8HW0ya4aaSaxOqIdH93fbPD77NFfQ4HyV8xmucyva6uHnPW-nHv0HSffLKiMseevyNzTmUApo43Tn06c6V337MiIGKGwsvlEpJwZPJSSw-fjeNegkW5FhJDbIVuJjU2Ym3c1cxpZB2ytQU9HJ6JMmUmX4P_CkIC8RmiGEkUX3WfM5RDnqTD_QaGwsjPjCXJfFnh03XFe720qYkZ6RljeMWco9Pa-J8W_A-oGrLdvp4Ddl3smq5y_jKwGcqr5iqmeVMMGd86UwLGar4bhHbWa-SPuPTVtK0JFVy3s1OrSs5lL5UmU63Z61jVIJ6Z8e8CE4eLPYL0YVkr2zOWkfG1nHoOZrTiRmFCddg8GZYhIxBMcU86LvF60oAj8OpJHZIFPVHIfHAnqTz3_Tan6cQvQqtei4LtE1ooZCyrkDXQy9BD27-61Q4ATVIzSTwJougdmGODIimk8CSURru4EGML4z4Ge3PpqvOSKz3Vj52b1QUOjWhcgfwdulqWG8Ba5qOYe4ndBPW7wjvRvTiNEdfEYhs1bqgPHXs4jFIgfUtaGuh5nR1bq7ukJ4XzamAsg2Do5QuFCoS_H-ZQstX5VMyFpr_Aqg34Us8RHTFAP_iz2oYydMmZZfHB2oBbiEr0I4LYxlcm2KS11sLxpTtaWQUr-5bhMltML3CJnB1PwrrlBKSYyhxXJFNlvM5BkwzHtuPWyMfCVMmSj2oZs_UaD-iJxafSgrRWCX6h4XrhVvI5zt_MGcBrz0kL2VaLKHfpUxJlg5_m9iJhU9U0T5yFPIqOzPI5ivTolIL5juLpnb5XH8PjFwgQjnQv2J74IAFwloNGRqLC6jQvR9TNvuUp8ZQC4XIUwIjyGF1x3LD4iw_tW14wGVmrbbWudsCZ27IJ4NsDYfOnZnXFnxfP3OIdA2DLJLSEBgnmb1Edr6Abblx3RpLZNUYoYe-GrtSXvjUcNJAHeL53IrL8kSnTRLNUo1WZaekPZ0NybnhY9SJuxjl-JRzrcRdJIj4OysSCILBXcxLQFJlrLICSPvSoKrlMQ65TvqGnfaPcJoegf006FKk9W2MRGQ9jEloHd42B3sihGI0XNQsn6KHdnsbn4zGGYUWan2mdI-1pPdOAch7Is-ZvjtoeIwsS0EXt834zzKx1yX-7YDRP1AbL4Q56Trxt72VtvEK_GJvGoilO4XekHPlsH8aNWTNXCFlT4qxGkEqJQBmSKDJ5aDSa1nGKEzZfZ6L5hw4YbeaSqPY8a19r5rcca-E-NEjPUZD46zg5Tu1GsIAKCUYRlJNMxUhc2ScM-wv2o3R0e7P2onydShR_Dfz6d-GuXwdFk6LRsPyLU8ayvev6I69ImfNdNHq94EEeGci3SY4cmVCQv3ckmQyr223r5yEcM2kv2vFyLXpf8oEUxLz8BZ7kxChXdwyxidcXqt6wt6qGNoCvLn2CHzryuvI5PZqCiDddpiXJhBen873W1gDCGasTeWmynG9O8hlxLCWoPmtTYa-j_yWd0_fi6VlJNKOHIIHdKieUkGdrZPrRjAzK6n7UgHjuDkDdfDE_zyMhQYmQMozNkV1oA6hddDaRUeaxC8j3_uR0KzMF7Ni1R-_wfg6hApqmlCYLjRjsmZcBUzwR8S2BebEkQKyHquCX9YsLNwHteLOfJzGOOPrhzJrKqBW3-l7vLyslyeZy53nnpkA8khO47lLgQlAjORmFnwhUIT_kwYftA0HU1887zWnz5EfqpU84fQ73bUy7rmhGVtEFtsToZrMEpKzbH9E9Lq31YoxHObcO-txEw7lefg-mJRDzIthlel_pSeTnKscBu0vKJX4Xx_lyjDzjnRnOqhIge5m2sEDFnaw3oJkyDp-v7rwjs-c5mWBqi73ckuidegFjVIBby1W_0opIZ1edAmdGJWWZsOY8gTLoqdVCPwcm6-EaUyMsX1Lu98k5zAJtvCrwW79yBPgZqKMaPMvo5-4VVu1cZLLYJ2ANCSDbVipLIzMGkhZHx4v1KN68cn3RC5u1veVVXSEOIhe66_3he7pUOejyN2iF-NRIizy56gjSjHAE276LSaDLWFHKhmOawHCEhpsApAalRf44AWjWFbII0FjGtdxbuLd3oUjM5hGiOG57B8-oOOjZrDrIhHcU283xOS4AKkYUV8tp8DK3wZX9IMmwW8OKf2SQT17uiGFudzjGCW4SMepkZxplq_WyEcZ34zPbnkQMXqJmwxjKKAnnCG281QDwIT6OWjaqn1JQ76yB094znKQ2VgzeQ9oM47CXElHfC2kmRwiP3s2NMoFygARAeqhPP0-IJKejlXYbG1Les973vwJ6K-08ueFvvW4-jpRxeXRIKYx_26MEaoCyArhBsxjJgw5jerju_3wzagEQZYYCWlINZ2ODDXdhVvQp-Wm51wGOHbf4ao1wRu2W8H6uiOvBtRXJiamBsSefFG4UEqF2fgVPO3X-wrOKwBshGFhvHTdno_O3HIehjV8xsw1UTMy-HjE-nmvRKwnFCEUVG_NNm3FtXIVeiLOpsnDtgtZMc0fhMDXk-b9mETUIncpFU_wHwiN8sPi8JccG1CoMotdjC8_KKZ6N4_YpHkkWH4eOlLN0KqB4P-PJo1AZwLV_1kWiIvDpreAwuP8zzC2Jbrxa93mLv0_ZUSz3zISdQyypFfLPlpr-8GsyhHNVLaFK7T0Z0nvRzX0-tDXG-Ypgt_0S540iBYuijzInoMTk1gkpbQuV2mqHuzKrJagdCYFc4wh60_25zsP5DmzBHW7LfKNj6vo-ggW5DGpj_M98E9FCGoUiaXIj8_BBsTB99yTMTsO42UNfqFLsvtwmxa48E3RtBdUUySsFGRwbsjHd60QXSGlIHK_4tafpkV9VOvAhFnBLAUFq1FxfXs-Uinipm10FpxVreiNL7oengXfeWhp5sw2IpgstS6haq7M6plw2ggKgL5v60MSPygSrJt8vzAWsHcDgZDPMvPNJ1YvhfPcKrCcKDH9aDQZLlEMTfuA7H2HSWnhDicJTJXg83o3ODreDiyXC-CsOWj30uaQrUSUbAW0SHhCEG03HWTfc8SQh9HN_FMJxpSkBslilZoImC3LI7R9cx7DBLWVcVixLik6wTQ9-gid1tWNH3TbujjNlcliQBgEoPPTKMP6nR3aQzyob9KYL5PXeKt7sBIo5XquunDYxkyb_6r3e4iyNqEP6gSLBP9NiNBcsJ55WD0MjdNmTkHbmy-vlrHiWwXL7J9PEErppLOezcvUPfEzP2xz7b19440jInnMVxoBGncTJfcfuZgZd4RLAOV3_JhyWPXBi5Vyb7IC1b51Svdxu4fHRvHgfYD9dSBnxMeXqocr59hS736xRzWT-Plmb-BL5ouD7y1PbmZNHeJceXH6IXfg_iXI-cb3ntdrOx2uVQBJe5iy1wovwmSfEMOzML-Ty0i7AMy5PTJc0lvEAYH92-jE1fj2g==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_03cdb8c598d6e52b016b256351decc87d1956bb4ee4ca38957",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7853,
+    "completion_tokens": 915,
+    "total_tokens": 8768,
+    "cost": 0.028781,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7850,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.028781,
+      "upstream_inference_prompt_cost": 0.019631,
+      "upstream_inference_completions_cost": 0.00915
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 236,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

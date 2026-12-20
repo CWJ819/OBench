@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797597847-qNQ5U8T4yaMDzi3QCcZc",
+  "object": "chat.completion",
+  "created": 1797597847,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": null,\n      \"goal\": \"在离线状态下制作一张写有“会议进行中，请轻声”的横版提示牌，并保存为 meeting-sign.png。\",\n      \"initial_state\": \"设备未联网，下载目录中没有 meeting-sign.png。\",\n      \"success_criteria\": \"在系统文件管理器的下载目录中能找到并打开 meeting-sign.png。文件为 1200×600 像素的 PNG，白底黑字，指定文字完整、清晰并居中显示。\",\n      \"rationale\": \"用户没有网络时，也能制作一张尺寸固定、可供后续打印的提示牌。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"在离线状态下制作一张可叠加到其他图片上的“样稿”角标，并保存为 draft-label.png。\",\n      \"initial_state\": \"设备未联网，下载目录中没有 draft-label.png。\",\n      \"success_criteria\": \"在系统文件管理器的下载目录中能找到并打开 draft-label.png。文件为 320×120 像素的 PNG，深红色圆角底块内居中显示白色“样稿”二字，底块外的四角保留透明度。\",\n      \"rationale\": \"保留透明圆角的独立图片可以在不同底图上重复使用，不会出现多余的矩形底色。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1850,
+    "completion_tokens": 324,
+    "total_tokens": 2174,
+    "cost": 0.0078635,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1847,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0078635,
+      "upstream_inference_prompt_cost": 0.0046235,
+      "upstream_inference_completions_cost": 0.00324
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

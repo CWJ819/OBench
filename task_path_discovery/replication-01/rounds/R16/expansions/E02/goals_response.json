@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797774936-fEdlYiReFDJ1Vrerg9a2",
+  "object": "chat.completion",
+  "created": 1797774936,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": \"task_03\",\n      \"goal\": \"将扫描件 inspection.pdf 中方向错误的第 2 页顺时针旋转 90 度，另存为 inspection-upright.pdf，以便按原顺序阅读整份报告。\",\n      \"initial_state\": {\n        \"工作目录\": [\"inspection.pdf\"],\n        \"文件状态\": \"PDF 共 3 页，第 2 页需顺时针旋转 90 度才能正向阅读，其余两页方向正确。\"\n      },\n      \"success_criteria\": [\n        \"工作目录中存在可正常打开的 inspection-upright.pdf，共 3 页，页序与原件一致。\",\n        \"第 2 页相对原件顺时针旋转 90 度，整页内容无裁切；第 1 页和第 3 页的内容及方向不变。\",\n        \"原件 inspection.pdf 保持不变。\"\n      ],\n      \"rationale\": \"将整图旋转迁移到多页扫描件中的单页。报告只有一页扫歪了，用户需要的是一份连续可读的完整报告，而不是一张纠正方向后脱离上下文的图片。\"\n    },\n    {\n      \"seed_id\": \"task_03\",\n      \"goal\": \"将横躺的口述演示视频 demo.mp4 顺时针旋转 90 度，保存为可正向播放的 demo-upright.mp4，并保留完整讲解。\",\n      \"initial_state\": {\n        \"工作目录\": [\"demo.mp4\"],\n        \"文件状态\": \"视频全程画面横躺，需顺时针旋转 90 度才能正向观看；视频带有与画面同步的口头讲解。\"\n      },\n      \"success_criteria\": [\n        \"工作目录中存在可正常播放的 demo-upright.mp4，不调整设备方向即可正向观看。\",\n        \"输出视频全程画面相对原件顺时针旋转 90 度，无裁切、拉伸或片段删减。\",\n        \"原有讲解完整保留，并与对应的画面动作保持同步。\"\n      ],\n      \"rationale\": \"将静态图片的旋转迁移到带旁白的视频。观众需要边听说明边看对应动作，因此交付物必须是画面方向正确、讲解同步的完整视频，而不是旋转后的一帧截图。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrJ95ZilYPfWeJR7Gd_dHpfJXEH88YMVHVT2H9vtD9ASE6lEHPU9ybRntJepK-wvAhOt-8NzACAMjuYDeXPlPEK73jJwKoGffRfET0sgpUMg4Aa_mCTa765H5u59oa8NCxtsn_l4C7ATBQwAGqquUDzOFgmA7oi6Ami5v6YngmrnpEdfVNeykvn63AhyFfgG9RivbC804zyJkidNt1tpYAX8ONRaY3QJ21UodVot4FMYarzaKoIbaQImsG8YcCcnAQDa4CpSFtOmfa2aHc5SPaw8xlgkDHgifA7ZOOChFTWh-ODoFdrmNA4MNjczv2MvRfYzwIfrv6XMT1zTc_HVWNuRXTbThxUj9KSFVNsWw1BAdBl04IFUkqymSqOlMKOH5WYGCFhCqP0R0_FXlA0r-3DXp3uhg11Ei5Z3X4Zp9w8MrWc1ukF5ion-qcdv5a6o6a9BhbBu__X4a8LFdmyk_QO0jffavS7igFBn1Ho5AQp7OhNjxHJ88azgoQupZLUz2hVQ7dKv2qD_z4xBm5eS4cQwkZyN05Eowb6l9-5puSGLRNB98LLX_VrjlqT4ug_EUfK-xgL6VmSF8QVZJrgdWh6lWewXpzER1kEhJXFW9Cb81N2OskU2yML0E_eQHoSJGEtVRht2Ppaqm0PrNUiJbl-GPbqyVy8hWhh1e8wZV-M0IGlLKn1LWk_LYsyfwsQp9wurDpP9qs629l6dMOBEjwNtdaTb1LhItwFtSmF4bNmTV0oN0Un_jBBk2vaPlZp6BFX4CC9GwfKddQ9B2HwzGDM7IlhvduVqzHUQ43DXxBaCcR0ZBiR2qz7JG5IlJQB6Y7EqpOyBx2wzftjC3kd17aCPH8o_7K6iuSVZqd9jDYgQi57gpUEEM1i7yDKNL-h59oLrw9HIirl3wfDDfmwpDGLRzAn2gjQgvOakzxxqxp4KokRogkwNKIS2vgsurE2ZFgOvXtQhG-cnssxJWQgAD1U16T-wZcBHAJDK8Y6mryZry4LBSaWtSKyqpMkniBFLmrLmySx8vug0UsQXpCvomn9AjhmNpe3dWf0B4u_g0V9MPEOyK7bi-zgtQWYPkeioK0CjB_ZrlHNPekSH-VVEpHq5vhIdmuWjea0sSsI1QDP_TkqhrvkI09LYm90H1G-v9_24u8NXQj-NqaslLtvlh34xMV4RajiHTGM8uP73gQCN7mBf4jDqL0R7qKWhk886KYXd2y6HquXT1QyiztcPUnNRlch6Yzdy8ArdUVrBSPbAtpMHMdvgevMoPskwleDrsjJ7l1dyuCneZR1fAYoJSGbgqUg8nSDYP3FYJYjUq1GzWV1_VsxUaA3DZ7woa1H2xKEUk36bxVRScaWEa2c8MmLf4n9-e8XQ3QnjQHNUMHm9hro9XxvXzjR8Keul0_BOHO79knkHSRiYU7KbGbtwrWqmmHJrpuW4Zh3zsaquC1WFgHqHe69VBPsiFZwZv1bawgpbZuLtCWwM4N4qBzZ4ohpQ7EUK6eCWpBuXrkkCz5O9yRXQ-1M3he916VQUdb4FCPu569ja2jc_GgHYLtYuZcs6mEVaIWvTU6Vhmg2uNlmT5D9gzEQmdpqQ7BWytzKD4KsQMQQgz-yT1A8vuLRyKR1UGTk2NXqPEb-_UBMpG1_CEHd5PAa-EWFahIoENTsiUYrUPMwACwcC7dKEqf2WYbD34tLNBQYfq-KA2FhxUyZBfURMTjHsQ-bjul0OyMdN0P2HiFPUdAcHIuNivxURnfJuBmM5OhMVwpKXXF9NzESItJbJH5I83NViWCujxC75CN8TLPtKKOxKSZo8k0TDogKddU50JDdnp94JpFkiM5AQFM3mow5t-cwmU7XP5FA9rL0N2G-GHChZMONVXXN8b2ntG4x3kE_9nFQ6Pc4VGq5gAv2FjRT6NR-WX0mfN2wEV3Hp0WoFCEmSF7XJXzymkg1euC8Lm92QlfrSL_vLub7STzjUv7IIUD2_zX2n81qxqVwPKwHE5E1hdNXhzttVrGVmMHmqJa5x4C36eUs906FFkayQGlHRvZiM0gGc-HmK43eAPUb7oTcDntiCvV2fnPgSanRyIghpwuk0D-hJdYAqX9_Qo-iLMtODrbFDY04Fi5QgyC4G1JGQd2gRk-Fc3zQBf6gBqPtT3ar1MAX-vDBw6TEqH77NK9pkMjnIrffJdsh9ZGLq_MblECupI2UIqCex1QjyhqtTg-l_zOGmVRrX90F0pzTAseuyJDnu87z-51kvMp-A47n1bhIdeQhH8CrBnA3k9Go-v0etjqt9xzLagn4Seq7ZtXqpRF4gbgUz0mjJVfRn9wI1H4NjYFyjw_6RXHVLp6-qQfvCz8uUdtLC8-t1F4t-dQ47DbqXJxm9iDg-JIIN5bZMqIbOyId16Gkp4rORLsYsBnCI7tGNrlYwdlfI0sYrSaXstUAL2ECcS3l07rj8twC12rLJ_N0XHBjmoHEQDSsBijY99g9p7IR8vJUDtcH_8DNdqfW2879im01mS87cLiFT7_UGGuLacVdqFJotoRgXdjMEiF3Hbr3zG6kYewvHZUsw-JI_rrun2ZPd8XWv_4KlMcpO4Tbtj6MHZW1bUkUlyj7V8Njihf8CJfL3QDvR9iQlDc27mvwOBeb6Lv5ySJKyS8lIKi9Lb9uk6HRKmwN2OiD5shgM3n9o81-CH5D3FEpx1p3lf7icbpMqlcI6xn7YP31KOvXpLbAmBya8eDVmIzdHofcvQkCtuLTBcJEmIvvJvs_fLgl1ML7lXHJzLHVCFkQYcXnWliCB3H0ZYsEkKtUAJ_GBnxLdTrM1a_mTZ3OMOnUQhAvQNM0AYzo2eHDEbETITpQb-KC-1rHeuyulWCaWk_XUnaYD5gvb4mL_V6Zl9-eUbUmLbgCQw33pHbZzBr82Tx-ZTNOkhD-_tHP3dc_DYK3jhmYXBHi6PVWIWQm-QqzkFojICoiylij-IlDKX_kjZi5mFEWb9D1nqZLZCMI9mKGLpHE8zcwzMM76BGc752X4CSIrhc826NVuKEprPFXST20uwfyDcb1kZAinl430zQrX6u0qmuwv_GqSbXGcAIMPrDsiwvB2iVca8q05JDV0GN1job4qOc_g==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0f84d29c3ac80832016b27de58c0d487d1a9cf4cc8c35065f6",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2178,
+    "completion_tokens": 579,
+    "total_tokens": 2757,
+    "cost": 0.0112335,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2175,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2175
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0112335,
+      "upstream_inference_prompt_cost": 0.0054435,
+      "upstream_inference_completions_cost": 0.00579
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 30,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

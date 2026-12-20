@@ -1,0 +1,209 @@
+{
+  "seeds": [
+    {
+      "task_id": "task_45",
+      "goal": "将“The Pacific Ocean is the largest Ocean on Earth.”保存为 workspace 中的纯文本文件。",
+      "initial_state": "workspace 中没有文件。",
+      "success_conditions": "workspace 中新增一个 .txt 文件，正文仅包含指定英文句子，大小写和句末标点一致，允许末尾换行。",
+      "verified_paths": [
+        {
+          "task_id": "task_45",
+          "apps": [
+            "net.gsantner.markor"
+          ],
+          "mechanism": "在 Markor 中新建纯文本文件，录入指定句子并保存；再用系统文件管理器将文件复制到 workspace。",
+          "evidence": "j",
+          "initial_state": "workspace 中没有文件。",
+          "success_criteria": "workspace 中新增一个 .txt 文件，正文仅包含指定英文句子，大小写和句末标点一致，允许末尾换行。",
+          "status": "verified",
+          "path_id": "R02-C01",
+          "source_round": "R02",
+          "candidate_id": "C01"
+        }
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "package": "ca.zgrs.clipper",
+      "name": null,
+      "version": "1.1"
+    },
+    {
+      "package": "code.name.monkey.retromusic",
+      "name": null,
+      "version": "6.1.0"
+    },
+    {
+      "package": "com.android.camera2",
+      "name": null,
+      "version": "2.0.002"
+    },
+    {
+      "package": "com.android.chrome",
+      "name": null,
+      "version": "109.0.5414.123"
+    },
+    {
+      "package": "com.android.settings",
+      "name": null,
+      "version": "13"
+    },
+    {
+      "package": "com.android.stk",
+      "name": null,
+      "version": "13"
+    },
+    {
+      "package": "com.arduia.expense",
+      "name": null,
+      "version": "1.0.0-beta05"
+    },
+    {
+      "package": "com.collabora.libreoffice.snapshot",
+      "name": null,
+      "version": "26.04.6.2-989"
+    },
+    {
+      "package": "com.dimowner.audiorecorder",
+      "name": null,
+      "version": "0.9.26"
+    },
+    {
+      "package": "com.example.androidworld",
+      "name": null,
+      "version": "1.0"
+    },
+    {
+      "package": "com.flauschcode.broccoli",
+      "name": null,
+      "version": "1.2.6"
+    },
+    {
+      "package": "com.google.android.apps.docs",
+      "name": null,
+      "version": "2.22.297.0.x86_64.alldpi"
+    },
+    {
+      "package": "com.google.android.apps.maps",
+      "name": null,
+      "version": "11.129.0103"
+    },
+    {
+      "package": "com.google.android.apps.messaging",
+      "name": null,
+      "version": "messages.android_20221208_01_RC02_alldpi.x86_64.phone"
+    },
+    {
+      "package": "com.google.android.apps.photos",
+      "name": null,
+      "version": "6.29.0.519265844"
+    },
+    {
+      "package": "com.google.android.apps.youtube.music",
+      "name": null,
+      "version": "5.04.51"
+    },
+    {
+      "package": "com.google.android.calendar",
+      "name": null,
+      "version": "2022.30.2-463576837-release"
+    },
+    {
+      "package": "com.google.android.contacts",
+      "name": null,
+      "version": "4.1.17.505591926"
+    },
+    {
+      "package": "com.google.android.deskclock",
+      "name": null,
+      "version": "7.4"
+    },
+    {
+      "package": "com.google.android.dialer",
+      "name": null,
+      "version": "100.0.512999549"
+    },
+    {
+      "package": "com.google.android.documentsui",
+      "name": null,
+      "version": "t_frc_doc_330543000"
+    },
+    {
+      "package": "com.google.android.gm",
+      "name": null,
+      "version": "2023.01.08.501398065.Release"
+    },
+    {
+      "package": "com.google.android.googlequicksearchbox",
+      "name": null,
+      "version": "13.17.16.23.x86_64"
+    },
+    {
+      "package": "com.google.android.youtube",
+      "name": null,
+      "version": "19.17.42"
+    },
+    {
+      "package": "com.google.androidenv.miniwob",
+      "name": null,
+      "version": "null"
+    },
+    {
+      "package": "com.simplemobiletools.calendar.pro",
+      "name": null,
+      "version": "6.22.2"
+    },
+    {
+      "package": "com.simplemobiletools.draw.pro",
+      "name": null,
+      "version": "6.9.3"
+    },
+    {
+      "package": "com.simplemobiletools.gallery.pro",
+      "name": null,
+      "version": "6.28.1"
+    },
+    {
+      "package": "com.simplemobiletools.smsmessenger",
+      "name": null,
+      "version": "5.19.3"
+    },
+    {
+      "package": "de.dennisguse.opentracks",
+      "name": null,
+      "version": "v4.11.3"
+    },
+    {
+      "package": "net.cozic.joplin",
+      "name": null,
+      "version": "3.0.1"
+    },
+    {
+      "package": "net.gsantner.markor",
+      "name": null,
+      "version": "2.10.9"
+    },
+    {
+      "package": "net.osmand",
+      "name": null,
+      "version": "4.6.13"
+    },
+    {
+      "package": "org.catrobat.paintroid",
+      "name": null,
+      "version": "2.14.0"
+    },
+    {
+      "package": "org.tasks",
+      "name": null,
+      "version": "13.6.3"
+    },
+    {
+      "package": "org.videolan.vlc",
+      "name": null,
+      "version": "3.5.4"
+    }
+  ],
+  "mode": "capability-transfer"
+}

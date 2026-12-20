@@ -1,0 +1,46 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "在离线状态下制作一张写有“会议进行中，请轻声”的横版提示牌，并保存为 meeting-sign.png。",
+    "mechanism": "在离线 Chrome 中通过地址栏打开自包含的 data:text/html 页面。创建实际像素尺寸为 1200×600 的 Canvas，填满白色，再用黑色粗体绘制“会议进行中，请轻声”。用 measureText 测量文字宽度和字形边界，调整字号并让整行文字水平、垂直居中。点击页内下载按钮，用 Canvas 生成 PNG 并以 meeting-sign.png 保存到下载目录；随后在系统文件管理器中打开该文件。",
+    "basis": "R02/H08 已确认 Chrome 能离线执行 data:text/html 页内的 Canvas 绘字脚本；本次驱动能力 R02/H09 负责将生成的 PNG 按指定文件名保存到系统文件管理器可访问的下载目录。",
+    "check": "在系统文件管理器的下载目录确认 meeting-sign.png 存在且可打开。用离线页的本地文件选择器重新读取该文件，核对 PNG 签名和 1200×600 像素尺寸；目视确认白底黑字、文字与标点完整清晰且居中。",
+    "unknown": "尚需在目标设备上验证 Chrome 的系统字体回退能正确显示全部汉字和全角逗号，以及离线页能通过本地文件选择器回读下载文件。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "cce1cc9609f446ce049f"
+    },
+    "initial_state": "设备未联网，下载目录中没有 meeting-sign.png。",
+    "success_criteria": "在系统文件管理器的下载目录中能找到并打开 meeting-sign.png。文件为 1200×600 像素的 PNG，白底黑字，指定文字完整、清晰并居中显示。",
+    "rationale": "用户没有网络时，也能制作一张尺寸固定、可供后续打印的提示牌。"
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "在离线状态下制作一张可叠加到其他图片上的“样稿”角标，并保存为 draft-label.png。",
+    "mechanism": "在离线 Chrome 的自包含 data:text/html 页面中创建实际像素尺寸为 320×120 的透明 Canvas，不填充整幅画布。用路径绘制并填充深红色圆角矩形，例如使用 #8B0000 和 24 像素圆角，再在底块中央绘制白色“样稿”。点击页内下载按钮，将 Canvas 直接编码为保留透明度的 PNG，以 draft-label.png 保存到下载目录；随后在系统文件管理器中打开该文件。",
+    "basis": "R02/H08 已确认离线页面能在 Canvas 上绘字；本次驱动能力 R02/H09 负责直接下载 Canvas 生成的 PNG，使路线无需借助截图或不透明背景的中间图片。",
+    "check": "在系统文件管理器的下载目录确认 draft-label.png 存在且可打开。用离线页的本地文件选择器重新读取该文件，核对 PNG 签名和 320×120 像素尺寸；解码后读取四个角像素，确认 alpha 均为 0，并目视确认深红底块为圆角、白色“样稿”二字居中。不能仅凭查看器的背景颜色判断透明度。",
+    "unknown": "尚需在目标设备上验证“样稿”的系统字体渲染，以及本地文件选择器回读 PNG 后能否读取导出文件的 alpha；现有记录未单独验证透明角。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "cce1cc9609f446ce049f"
+    },
+    "initial_state": "设备未联网，下载目录中没有 draft-label.png。",
+    "success_criteria": "在系统文件管理器的下载目录中能找到并打开 draft-label.png。文件为 320×120 像素的 PNG，深红色圆角底块内居中显示白色“样稿”二字，底块外的四角保留透明度。",
+    "rationale": "保留透明圆角的独立图片可以在不同底图上重复使用，不会出现多余的矩形底色。"
+  }
+]

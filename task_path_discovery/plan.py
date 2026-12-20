@@ -80,7 +80,7 @@ def build_context(seeds_path, inventory_path, previous, reviewed=(), *, seed_rec
             "confirmed_updates": confirmed}
 
 
-def candidates_from(raw, context):
+def candidates_from(raw, context, *, allow_unseeded_tasks=False):
     data = json.loads(raw)
     candidates = data["candidates"]
     if not isinstance(candidates, list):
@@ -92,7 +92,8 @@ def candidates_from(raw, context):
     for i, item in enumerate(candidates, 1):
         kind = item["type"]
         seed_id = item["seed_id"]
-        if kind not in TYPES or seed_id not in seeds:
+        unseeded = allow_unseeded_tasks and kind == "task_expansion" and seed_id is None
+        if kind not in TYPES or (seed_id not in seeds and not unseeded):
             raise ValueError(f"Candidate {i}: unknown type or seed")
         counts[kind] += 1
         if counts[kind] > 3:

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "C01",
+    "status": "rejected",
+    "type": "path_expansion",
+    "seed_id": "task_06",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "将workspace中的图片202211111111.png设为主页壁纸.",
+    "mechanism": "在系统文件浏览器中进入 workspace，选中 202211111111.png，通过「打开方式」交给 Simple Gallery。在打开的图片菜单中选择设为壁纸，确认系统预览显示的是该原图，再选择仅应用到主屏幕。文件浏览器负责定位并传递原图，不依赖图库自行索引 workspace。",
+    "basis": "R04/H07 已证实文件浏览器能定位指定的 workspace PNG；R05/H06 已证实文件浏览器能将 workspace PNG 交给 Simple Gallery 读取；R04/H05–H06 已证实 Simple Gallery 能从已打开的图片调起显示同一图片的壁纸预览，并将其应用到主屏幕。",
+    "check": "应用后返回主屏幕，确认当前壁纸来自 fixture/202211111111.png，满足 task_06_1。",
+    "unknown": "尚未端到端验证：由文件浏览器传入原图时，Simple Gallery 的外部打开视图是否也提供已在图库内部打开视图中验证的「设为壁纸」入口。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_06"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.google.android.documentsui",
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "为活动报名页制作一张 960 × 540 像素的横幅副本，保留海报边缘的日期和地点。",
+    "mechanism": "在系统文件浏览器中找到 1920 × 1080 的海报 PNG，通过「打开方式」交给 Simple Gallery。进入编辑器的调整分辨率功能，将整图缩为 960 × 540，不使用裁剪工具。将结果以不同文件名另存为 PNG，保存到原图所在目录，不覆盖原图。",
+    "basis": "R05/H06 已验证系统文件浏览器可以将 PNG 交给 Simple Gallery；本轮驱动能力 R05/H07 用于按指定像素宽高缩放整图，不裁掉边缘内容。目标宽高均为原图的一半，无需拉伸。R05/H08 已验证缩放结果可保存到原图所在的 workspace 目录。",
+    "check": "在同一目录中重新打开副本，确认它是 960 × 540 像素的 PNG；对照原图检查四边完整、日期和地点未被截断，并确认原文件仍是未被覆盖的 1920 × 1080 PNG。",
+    "unknown": "目标海报所在目录未给出；需验证该目录可由系统文件浏览器访问，且 Simple Gallery 能在该目录用不同文件名保存 PNG。已验证的同目录保存发生在 workspace，指定文件名和扩展名目前只有待验证线索。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "1198be8d003b625bdeb6"
+    },
+    "initial_state": "本地有一张 1920 × 1080 像素的 PNG 活动海报，日期和地点靠近画面边缘，尚无符合报名页尺寸要求的副本。",
+    "success_criteria": "同一目录中有一张可打开的 960 × 540 像素 PNG 副本。原画面四边均完整保留，日期和地点未被截断，原文件未被覆盖。",
+    "rationale": "目标尺寸与原图比例一致，可通过整图缩放满足上传规格，无需牺牲边缘信息。"
+  }
+]

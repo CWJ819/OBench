@@ -1,0 +1,22 @@
+[
+  {
+    "id": "C01",
+    "status": "rejected",
+    "type": "path_expansion",
+    "seed_id": "task_25",
+    "apps": [
+      "net.gsantner.markor",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "对于workspace下的paragraph.txt，先统计全文总单词数，并在最后添加一行: \"word count : ...\" 其中...替换为真实词数, 再把该纯文本转换为 PDF 并保存在原目录中.",
+    "mechanism": "在 Markor 中打开 workspace/paragraph.txt，先逐段统计原文单词数并求和，再在末尾另起一行写入 `word count : ` 和实测词数，保存回原文件。随后在 Collabora Office 中通过系统文件选择器打开修改后的 paragraph.txt，将其导出为 workspace/paragraph.pdf。",
+    "basis": "本轮驱动能力用于在转换前编辑并保存纯文本（R02/H01）。已证实系统选择器能将 workspace 中的 .txt 文件交给 Collabora，Collabora 能将其导出为可提取文字的 PDF，系统保存选择器能在 workspace 中创建 PDF。",
+    "check": "确认统计只针对追加前的正文，实测总数为 108；检查 workspace/paragraph.pdf 的可提取文本完整保留原文，且最后一行为 `word count : 108`。",
+    "unknown": "尚未验证 Markor 能否取得现有 workspace/paragraph.txt 的写入权限并原位保存；本轮也未读取原文独立复核词数，108 来自验收条件。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "3fe76e1bbe54fbe646ef"
+    }
+  }
+]

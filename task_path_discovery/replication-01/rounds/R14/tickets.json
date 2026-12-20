@@ -1,0 +1,79 @@
+[
+  {
+    "id": "H01",
+    "key": "ee9516be9760f11436f1",
+    "app": "com.android.chrome",
+    "capability": "能在离线页面的 320×120 像素透明 Canvas 上绘制深红色圆角底块和居中的白色“样稿”文字。",
+    "question": "离线页面能否绘出指定样式，同时不填充圆角外的区域？",
+    "check": "导出前读取 Canvas 的实际像素宽高及四角像素，确认尺寸为 320×120 且四角 alpha 均为 0；目视确认深红底块为圆角，白色“样稿”二字居中。",
+    "candidate_ids": [
+      "C02"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "e01699e2aac2255ad3fb",
+    "app": "com.android.chrome",
+    "capability": "能将带透明区域的 Canvas 编码为保留透明度的 PNG。",
+    "question": "导出时，圆角外的透明像素是否会保留在实际下载的 PNG 中？",
+    "check": "对比导出前的 Canvas 和下载后的 PNG：解码文件后确认其实际尺寸仍为 320×120，且四角 alpha 均为 0；不以查看器的背景颜色为依据。",
+    "candidate_ids": [
+      "C02"
+    ]
+  },
+  {
+    "id": "H03",
+    "key": "2f5e213e5d71ab44a806",
+    "app": "com.google.android.documentsui",
+    "capability": "能在系统文件管理器的下载目录中找到并打开 PNG 文件。",
+    "question": "能否在下载目录中找到新生成的 draft-label.png 并将其打开？",
+    "check": "在系统文件管理器中进入下载目录并点开 draft-label.png，确认实际显示角标图像，而不是只看到文件条目。",
+    "candidate_ids": [
+      "C02"
+    ]
+  },
+  {
+    "id": "H04",
+    "key": "ded392a81e0a189d4151",
+    "app": "com.android.chrome",
+    "capability": "能在离线 data:text/html 页面中通过系统文件选择器回读下载的 PNG，并解码读取其像素透明度。",
+    "question": "离线页面能否读取用户选中的 draft-label.png，并取得实际的像素数据？",
+    "check": "断网后从页内文件选择器选中下载目录里的 draft-label.png，确认脚本读取的是所选文件的字节，能核对 PNG 签名、解码尺寸并读取四角 alpha，而不是复用导出前的 Canvas。",
+    "candidate_ids": [
+      "C02"
+    ]
+  },
+  {
+    "id": "H05",
+    "key": "52af80240a8244aa1c65",
+    "app": "com.google.android.documentsui",
+    "capability": "能将 workspace 中选中的单个 .txt 文件压缩成同目录下的 ZIP，并保留原文件不变。",
+    "question": "只选中 workspace 中的一个 .txt 时，能否执行压缩并在 workspace 中生成归档？",
+    "check": "记录原 .txt 的文件名和内容，只选中该文件并执行压缩。确认 workspace 中新增的 ZIP 可解压且仅含一个同名 .txt，解压内容与原件一致，原 .txt 仍在原位且未修改。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H06",
+    "key": "c1722ecc500fb606a071",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能从系统文件浏览器交给 Simple Gallery 的 PNG 图片视图发起设为壁纸操作，并让系统壁纸预览显示同一张原图。",
+    "question": "由文件浏览器打开的外部图片视图能否直接将该图送入系统壁纸预览？",
+    "check": "从文件浏览器将 202211111111.png 交给 Simple Gallery，不返回图库重新找图；在当前图片视图执行「设为壁纸」，核对系统预览显示的是同一张原图。",
+    "candidate_ids": [
+      "C07"
+    ]
+  },
+  {
+    "id": "H07",
+    "key": "b800c0a4913e8b670b46",
+    "app": "com.google.android.apps.photos",
+    "capability": "可以通过打印功能将图片转换为 PDF。",
+    "question": "Google 相册能否对刚保存的旋转副本执行「打印」，并输出保留整张照片的 PDF？",
+    "check": "重新打开旋转后的本地副本，执行「打印」并选择「另存为 PDF」。核对预览中的四边均未被裁切，并实际生成、打开 PDF，复核方向和四边内容；仅看到「打印」菜单不算通过。",
+    "candidate_ids": [
+      "C08"
+    ]
+  }
+]

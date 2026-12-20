@@ -1,0 +1,66 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_06",
+    "apps": [
+      "com.simplemobiletools.gallery.pro",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将图片 202211111111.png 转换为单页 PDF，便于将整张图片作为文档归档。",
+    "mechanism": "在 Simple Gallery 中打开 202211111111.png，从图片菜单进入打印，选择“另存为 PDF”。在打印预览中使用“适合页面”而不是“填满页面”，允许留白，确认整张原图只占一页且四边都可见。通过系统保存选择器将文件命名为 202211111111.pdf，不对原图执行编辑或保存。",
+    "basis": "已确认 Simple Gallery 能打开该原图，且系统保存选择器能创建 PDF。Simple Gallery 的图片打印入口来自待验证线索 R04/H04。",
+    "check": "重新打开 202211111111.pdf，确认可读且仅一页；对照原 PNG 检查图片四边完整、宽高比不变，并确认原 PNG 未被修改。",
+    "unknown": "需确认当前版本的图片菜单提供打印入口，且打印预览默认完整适配页面或允许切换到无裁切的适配模式。若预览只能填满并裁切，不保存该输出。",
+    "origin": {
+      "mode": "capability-transfer",
+      "task_id": "task_06"
+    },
+    "initial_state": {
+      "可访问的本地文件": [
+        "202211111111.png"
+      ],
+      "尚不存在的输出文件": [
+        "202211111111.pdf"
+      ]
+    },
+    "success_criteria": [
+      "生成可正常打开的 202211111111.pdf，且仅有一页。",
+      "页面完整呈现原图，四边未被裁切，宽高比保持不变。",
+      "原 PNG 文件未被修改。"
+    ],
+    "rationale": "保留同一张 PNG 图片，将用途从设置壁纸改为文档归档。原图读取和文档 PDF 导出已有验证，但图片转换为 PDF 的具体路径仍需另行搜索。"
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_06",
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "为图片 202211111111.png 制作带有“归档样张”文字标注的副本。",
+    "mechanism": "在 Chrome 地址栏打开离线 data:text/html 页面，用页面的文件选择控件调起系统选择器，选取 202211111111.png。按原图像素宽高创建 Canvas，把原图以原尺寸完整绘入，再在画面内叠加带对比底色的“归档样张”文字。将 Canvas 编码为 PNG，通过页面下载按钮另存为 202211111111_annotated.png；只读取原图，不覆盖它。",
+    "basis": "已确认 Chrome 能在离线 data:text/html 页面执行 Canvas 文字绘制，并以指定文件名下载生成的 PNG；DocumentsUI 已确认能定位该原图。",
+    "check": "在系统文件管理器中确认 202211111111_annotated.png 是可独立打开的 PNG，与原图像素宽高相同、四边完整，且“归档样张”清晰可见；确认原 PNG 未被修改。",
+    "unknown": "需确认此版本 Chrome 允许从 data: 页面调用文件选择器并读取所选 PNG，以及设备字体能正确渲染“归档样张”。",
+    "origin": {
+      "mode": "capability-transfer",
+      "task_id": "task_06"
+    },
+    "initial_state": {
+      "可访问的本地文件": [
+        "202211111111.png"
+      ],
+      "原图状态": "未添加“归档样张”标注"
+    },
+    "success_criteria": [
+      "存在可正常打开的独立图片副本 202211111111_annotated.png。",
+      "副本保留原图的完整画面，且画面中清晰可见“归档样张”字样。",
+      "原 PNG 文件未被修改。"
+    ],
+    "rationale": "文字标注可以说明图片用途，是独立于壁纸设置的操作。图片读取和编辑副本保存已有验证，但为现有图片添加文字的路径仍需另行搜索。"
+  }
+]

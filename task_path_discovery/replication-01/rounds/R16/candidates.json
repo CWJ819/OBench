@@ -1,0 +1,291 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "把出门提醒设为主屏幕壁纸，让用户解锁后不用打开文档就能看到提醒。",
+    "mechanism": "在 Collabora Office 打开已有提醒文档，调整字号和页面缩放，让“出门前请带钥匙和门禁卡”及四周留白清晰地显示在同一屏，再截取系统截图。从 Simple Gallery 自身的图库中打开截图，裁掉编辑界面并保留留白，另存为图片。再从图库中打开成品，发起设为壁纸，参考当前主屏幕图标布局调整文字位置，在系统预览中仅应用到主屏幕。",
+    "basis": "驱动能力 R02/H06 用于在截图前一次呈现完整文字和裁剪所需的留白；R02/H07 已确认 Simple Gallery 能裁剪并保存系统截图，R04/H05–H06 已确认从图库发起壁纸预览并应用到主屏幕。",
+    "check": "返回主屏幕，确认整句提醒清晰可读，未被屏幕边缘裁掉或被图标遮住，且文字四周均有可见留白；若位置不合适，调整图片中留白的分布后重新应用。",
+    "unknown": "已有文档的格式未说明，需确认 Collabora 能打开并调整其排版；主屏幕图标分布及系统对壁纸的实际缩放和裁切需在应用后核实。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "d998baf8b05a39baac06",
+      "expansion_id": "E01"
+    },
+    "initial_state": "设备上有一份写着“出门前请带钥匙和门禁卡”的文档；当前主屏幕壁纸不含这条提醒。",
+    "success_criteria": "主屏幕已应用包含该提醒的壁纸。返回主屏幕后，整句文字清晰可读，没有被屏幕边缘裁掉或被图标遮住，文字四周有可见留白。",
+    "rationale": "用户需要的是日常可见的提醒，而不是一张需要主动打开的图片。完整文字和周围留白为避开主屏幕图标提供空间。",
+    "origins": [
+      {
+        "mode": "capability-to-task",
+        "capability_id": "d998baf8b05a39baac06",
+        "expansion_id": "E01"
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "为社区活动的签到桌准备一份可直接打印的单页 PDF 提示牌。",
+    "mechanism": "在 Collabora Office 打开已有文档，将“请先签到，再领取活动资料”放大为适合打印的字号，并用页面缩放检查完整提示语和四周留白。通过文档的 PDF 导出功能生成文件，不使用截图；在系统保存选择器中保存到 workspace，随后从文件管理器打开成品并查看打印预览。",
+    "basis": "驱动能力 R02/H06 用于设置实际字号并在屏幕上检查文字和留白；页面缩放只影响编辑视图，不代替字号调整。R02/H04–H05 已确认文档可经系统保存选择器导出为 PDF 并写入 workspace。",
+    "check": "确认 PDF 可打开且恰好一页，页面只有完整提示语及周围留白，不含编辑界面元素；在打印预览中确认文字清晰、字号足够大，且没有超出可打印区域。",
+    "unknown": "已有文档的格式和纸张设置未说明；需确认 Collabora 能编辑该文档、当前环境能从成品 PDF 进入打印预览，并按预览所选纸张核实可打印边界。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "d998baf8b05a39baac06",
+      "expansion_id": "E01"
+    },
+    "initial_state": "已有一份普通字号的文档，正文是“请先签到，再领取活动资料”，尚无可打印的提示牌。",
+    "success_criteria": "生成一份可打开的单页 PDF。页面只显示完整提示语及周围留白，不含编辑界面元素；打印预览中，提示语为清晰的大字，且没有超出可打印区域。",
+    "rationale": "签到桌上的提示需要让来访者一眼读懂。交付物是排版已经确定、可以交给他人直接打印的单页文件。",
+    "origins": [
+      {
+        "mode": "capability-to-task",
+        "capability_id": "d998baf8b05a39baac06",
+        "expansion_id": "E01"
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将扫描件 inspection.pdf 中方向错误的第 2 页顺时针旋转 90 度，另存为 inspection-upright.pdf，以便按原顺序阅读整份报告。",
+    "mechanism": "在 Chrome 地址栏打开自包含的离线 HTML 工具，通过 DocumentsUI 选择工作目录中的 inspection.pdf。工具按 PDF 页树定位第 2 页，解析该页实际生效的 /Rotate（包括继承值），再以增量更新为该页写入原角度加 90° 后对 360° 取模的值。不重新渲染页面，也不改动页面边界、内容流或页序。下载为 inspection-upright.pdf，再用 DocumentsUI 将成品移入工作目录，保留原件。",
+    "basis": "R02/H08–H09 已验证 Chrome 能运行离线页内脚本并下载脚本生成的文件；R02/H02 已验证 DocumentsUI 能将共享目录中的文件交付到 workspace。PDF 页级旋转可以保留扫描内容，无需将三页拆成图片再拼回。",
+    "check": "从工作目录打开 inspection-upright.pdf，确认共 3 页且顺序不变；逐页与原件比较，确认仅第 2 页顺时针转了 90°、四边内容完整，第 1、3 页内容和方向均不变；确认 inspection.pdf 未被覆盖或修改。",
+    "unknown": "需验证该 Chrome 版本中离线页面的文件选择与 PDF Blob 下载，以及自包含工具能否装载并解析原件实际使用的交叉引用、对象流和页树结构。若原件加密或结构不受支持，此路线不成立。",
+    "origin": {
+      "mode": "object-transfer",
+      "task_id": "task_03",
+      "expansion_id": "E02"
+    },
+    "initial_state": {
+      "工作目录": [
+        "inspection.pdf"
+      ],
+      "文件状态": "PDF 共 3 页，第 2 页需顺时针旋转 90 度才能正向阅读，其余两页方向正确。"
+    },
+    "success_criteria": [
+      "工作目录中存在可正常打开的 inspection-upright.pdf，共 3 页，页序与原件一致。",
+      "第 2 页相对原件顺时针旋转 90 度，整页内容无裁切；第 1 页和第 3 页的内容及方向不变。",
+      "原件 inspection.pdf 保持不变。"
+    ],
+    "rationale": "将整图旋转迁移到多页扫描件中的单页。报告只有一页扫歪了，用户需要的是一份连续可读的完整报告，而不是一张纠正方向后脱离上下文的图片。",
+    "origins": [
+      {
+        "mode": "object-transfer",
+        "task_id": "task_03",
+        "expansion_id": "E02"
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui",
+      "org.videolan.vlc"
+    ],
+    "goal": "将横躺的口述演示视频 demo.mp4 顺时针旋转 90 度，保存为可正向播放的 demo-upright.mp4，并保留完整讲解。",
+    "mechanism": "在 Chrome 中运行自包含的离线 MP4 工具，通过 DocumentsUI 选取 demo.mp4。识别视频轨，在其现有显示变换上叠加顺时针 90° 旋转，并按旋转后的边界调整平移，不引入缩放；只改写视频轨的显示矩阵，保留原始音视频采样和时间戳。下载为 demo-upright.mp4，用 DocumentsUI 将成品移入工作目录，再用 VLC 在未启用手动旋转的情况下播放成品，验证文件自身的显示方向与讲解同步。",
+    "basis": "R02/H08–H09 已验证 Chrome 的离线脚本和生成文件下载链路；R02/H02 已验证 DocumentsUI 的 workspace 交付能力。修改 MP4 视频轨显示矩阵无需转码，因此不必舍弃画面边缘、片段或音频，也不必重建时间轴。",
+    "check": "保持设备方向不变，从工作目录打开 demo-upright.mp4 并完整播放；与原件对照确认全程画面顺时针旋转 90°、边缘无裁切、比例无拉伸、时长及片段完整，原有讲解完整且与对应动作同步。",
+    "unknown": "需验证 Chrome 能处理原视频的文件大小并下载 MP4 Blob，工具能正确识别视频轨和现有矩阵，以及 VLC 对输出矩阵的实际支持。此路线依赖播放器遵循文件中的旋转元数据；忽略该元数据的播放器不会正向显示。",
+    "origin": {
+      "mode": "object-transfer",
+      "task_id": "task_03",
+      "expansion_id": "E02"
+    },
+    "initial_state": {
+      "工作目录": [
+        "demo.mp4"
+      ],
+      "文件状态": "视频全程画面横躺，需顺时针旋转 90 度才能正向观看；视频带有与画面同步的口头讲解。"
+    },
+    "success_criteria": [
+      "工作目录中存在可正常播放的 demo-upright.mp4，不调整设备方向即可正向观看。",
+      "输出视频全程画面相对原件顺时针旋转 90 度，无裁切、拉伸或片段删减。",
+      "原有讲解完整保留，并与对应的画面动作保持同步。"
+    ],
+    "rationale": "将静态图片的旋转迁移到带旁白的视频。观众需要边听说明边看对应动作，因此交付物必须是画面方向正确、讲解同步的完整视频，而不是旋转后的一帧截图。",
+    "origins": [
+      {
+        "mode": "object-transfer",
+        "task_id": "task_03",
+        "expansion_id": "E02"
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_32",
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace/raw 中的 page_content.txt 转换为能够正常渲染的 HTML 文件，并将生成的网页文件保存到 workspace/final",
+    "mechanism": "从 Collabora Office 发起「打开」，在系统文件选择器中进入 workspace/raw，直接选中 page_content.txt 并按纯文本打开。导出为 HTML，在保存选择器中直接写入 workspace/final/page_content.html。不创建临时副本，也不修改原文件。",
+    "basis": "R05/H03–H04 已验证系统选择器可将 workspace 中的 .txt 交给 Collabora 作为纯文本打开；R15/H04–H05 已验证 HTML 导出及直接保存到 workspace/final。与已有路径不同，本路线从 Collabora 发起并直接读取 raw 中的原件，省去复制和清理。",
+    "check": "确认 final 中的 page_content.html 能正常渲染，显示内容与 raw/page_content.txt 一致，输出不是仅改扩展名的纯文本，且原件未改动。",
+    "unknown": "尚未验证 Collabora 调起的打开选择器能否在本任务初态下直接选中 workspace/raw 中的原件；若保存时 final 不存在，需确认选择器可创建该子目录。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "e0da6c6a643ac1b284cd",
+      "expansion_id": "E03"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-path",
+        "capability_id": "e0da6c6a643ac1b284cd",
+        "expansion_id": "E03"
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_21",
+    "apps": [
+      "net.gsantner.markor",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "根据workspace中的page_content.txt的内容导出.html, 要求该html文件有正确的格式(在网页渲染后显示与源文件相同的内容).",
+    "mechanism": "在 Markor 中打开 workspace/page_content.txt，不编辑内容，使用「打开方式」或「分享文件」将 .txt 文件本身交给 Collabora Office，而不是分享一段文本。在 Collabora 中按纯文本打开并导出 HTML，通过系统保存选择器将结果直接写入 workspace/final/page_content.html；若 final 不存在，在保存时创建。",
+    "basis": "Markor 的作用是把现有文本作为文件交给 Collabora。Collabora 的纯文本导入、HTML 导出以及直接保存到 workspace/final 已分别在 R05/H04 和 R15/H04–H05 验证；Markor 到 Collabora 的文件交接尚未验证。",
+    "check": "确认生成的是新 HTML 文件，能够正常渲染，渲染后的内容与 workspace/page_content.txt 一致，且源文件未改动。",
+    "unknown": "需验证 Markor 能读取现有文件并传递可读的文件 URI，以及 Collabora 是否会作为接收应用出现并按纯文本打开该 URI；若 final 不存在，还需确认保存选择器可创建它。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "e0da6c6a643ac1b284cd",
+      "expansion_id": "E03"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-path",
+        "capability_id": "e0da6c6a643ac1b284cd",
+        "expansion_id": "E03"
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.android.chrome"
+    ],
+    "goal": "把已定稿的社区停水通知交付为可在浏览器中阅读的 HTML 文件，供网站维护者发布。",
+    "mechanism": "用系统文件管理器定位定稿，在 Collabora Office 中打开原稿，不改动正文。选择导出为 HTML，在系统保存选择器中直接写入 workspace/final。再用 Chrome 打开交付的本地 .html 文件。",
+    "basis": "R15/H04 确认 Collabora Office 可导出 HTML；驱动能力 e0da6c6a643ac1b284cd（R15/H05）用于将网页直接保存到交付目录，无需中转复制。",
+    "check": "确认 workspace/final 中的 .html 文件能在 Chrome 中打开；逐项对照标题、停水时段、受影响楼栋和咨询电话，并选中、复制一段正文，确认正文是可复制的文字。",
+    "unknown": "原稿的格式和存放位置未指定，需确认 Collabora Office 能打开该原稿，以及 Chrome 109 能通过本机的文件打开流程读取交付文件。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "e0da6c6a643ac1b284cd",
+      "expansion_id": "E04"
+    },
+    "initial_state": "已有一份定稿的通知文档，包含标题、停水时段、受影响楼栋和咨询电话；交付目录 workspace/final 中没有该通知的网页版。",
+    "success_criteria": "workspace/final 中有一份可在浏览器中打开的 .html 文件。通知标题、停水时段、受影响楼栋和咨询电话与原稿一致，正文可选中和复制。",
+    "rationale": "网站维护者需要可直接接收的网页文件，而不是要求读者下载或安装文档阅读工具。",
+    "origins": [
+      {
+        "mode": "capability-to-task",
+        "capability_id": "e0da6c6a643ac1b284cd",
+        "expansion_id": "E04"
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui",
+      "com.android.chrome"
+    ],
+    "goal": "为同一份活动签到须知交付网页版和打印版，让参与者在线查阅，也让现场志愿者可以直接打印张贴。",
+    "mechanism": "在 Collabora Office 中打开同一份定稿，先将 HTML 直接导出到 workspace/final，再从未修改的原稿导出 PDF 到 Downloads。用系统文件管理器将 PDF 复制到 workspace/final，再打开交付目录中的 HTML 和 PDF 分别验收。",
+    "basis": "驱动能力 e0da6c6a643ac1b284cd（R15/H05）负责网页版直接落盘；R15/H03 确认 PDF 可导出到 Downloads，R15/H01 确认系统文件管理器可用「复制到」将文件放入 workspace/final。",
+    "check": "确认交付目录同时有两份文件，HTML 可在 Chrome 中打开，PDF 可进入打印预览。逐项核对两份文件的签到时间、地点和所需凭证，并检查 PDF 每一页，尤其是页底和分页处，确认正文未被截断。",
+    "unknown": "需确认原稿格式可由 Collabora Office 打开、本机 Chrome 可读取本地 HTML，以及本机能打开导出的 PDF 并进入打印预览。原稿的分页效果须以实际导出的 PDF 为准。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "e0da6c6a643ac1b284cd",
+      "expansion_id": "E04"
+    },
+    "initial_state": "已有一份定稿的签到须知，包含签到时间、地点和所需凭证；workspace/final 中没有对应的网页版或打印版。",
+    "success_criteria": "workspace/final 中同时存在可在浏览器中打开的 HTML 文件和可打印的 PDF 文件。两份文件中的签到时间、地点和所需凭证均与原稿一致，PDF 页面没有截断正文。",
+    "rationale": "线上阅读和现场张贴是两种不同的使用场景，任一格式都不能单独满足这次交付需求。",
+    "origins": [
+      {
+        "mode": "capability-to-task",
+        "capability_id": "e0da6c6a643ac1b284cd",
+        "expansion_id": "E04"
+      }
+    ]
+  },
+  {
+    "id": "C09",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.google.android.apps.maps",
+      "net.gsantner.markor",
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.android.chrome"
+    ],
+    "goal": "为外勤小组交付一份可在浏览器中离线查阅的集合点坐标卡，方便队员复制精确坐标。",
+    "mechanism": "在 Google 地图中用参考图和地面参照物说明定位圈定点，放大核对后在该点长按落针。读取该图钉的十进制度坐标，按纬度、经度分别抄录，保留显示的全部小数位。用 Markor 将集合点名称、参照物说明和坐标写成 UTF-8 纯文本。通过系统选择器将 .txt 交给 Collabora Office，导出不依赖外部资源的 HTML，直接保存到 workspace/final。",
+    "basis": "R01/H04、H06 确认可手动落针并读取完整坐标；R02/H01 确认 Markor 可保存共享位置的 .txt；R05/H03、H04 确认可经系统选择器在 Collabora Office 中打开纯文本。驱动能力 e0da6c6a643ac1b284cd（R15/H05）负责生成最终交付目录中的本地网页。",
+    "check": "对照参考图和地面参照物复核图钉位置，逐字符核对网页中的经纬度与落针读数。断网后从 workspace/final 重新在 Chrome 中打开 .html，确认名称和说明可读、经纬度可选中复制，并且没有用附近地名中心坐标替代。",
+    "unknown": "参考图和参照物说明必须足以唯一定位落针点，取点时 Google 地图也须有可用地图数据；若不能确定位置，不应猜测坐标。还需验收导出的 HTML 无外部资源依赖，且本机 Chrome 能离线打开该本地文件。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "e0da6c6a643ac1b284cd",
+      "expansion_id": "E04"
+    },
+    "initial_state": "已有一张圈出集合点的地图参考图和一条地面参照物说明；集合点尚无坐标记录，workspace/final 中也没有对应的坐标卡。",
+    "success_criteria": "workspace/final 中有一份断网后仍可在浏览器中打开的 HTML 文件，其中包含集合点名称、地面参照物说明和可复制的十进制度纬度、经度。坐标对应参考图圈定的位置，保留读数的完整小数位，不以附近地名的中心坐标替代。",
+    "rationale": "队员需要定位的是一个具体集合点，而不是搜索结果中的地名标记；离线坐标卡让他们在没有网络时也能读取和复制交接数据。",
+    "origins": [
+      {
+        "mode": "capability-to-task",
+        "capability_id": "e0da6c6a643ac1b284cd",
+        "expansion_id": "E04"
+      }
+    ]
+  }
+]

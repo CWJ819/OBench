@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797584370-1AnivkRb46wNS5Z12nAN",
+  "object": "chat.completion",
+  "created": 1797584370,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": null,\n      \"goal\": \"创建一份可从系统文件管理器打开的周末采购清单。\",\n      \"initial_state\": \"系统文件管理器可访问的位置中没有名为「周末采购清单.txt」的文件。\",\n      \"success_criteria\": \"系统文件管理器中可找到并打开「周末采购清单.txt」；文件为纯文本，鸡蛋、牛奶和苹果各占一行。\",\n      \"rationale\": \"用户需要一份采购时可随时查看、无需专用应用的清单。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"将现有会议通知中的时间从 14:00 改为 15:30。\",\n      \"initial_state\": \"系统文件管理器中可访问的「会议通知.txt」包含会议时间 14:00，以及会议日期和地点。\",\n      \"success_criteria\": \"从系统文件管理器重新打开「会议通知.txt」时，会议时间显示为 15:30，日期和地点保持不变，文件仍为 .txt 格式。\",\n      \"rationale\": \"会议时间变更后，用户需要更新通知，同时保留其他安排。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 154,
+    "completion_tokens": 278,
+    "total_tokens": 432,
+    "cost": 0.003088,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.003088,
+      "upstream_inference_prompt_cost": 0.000308,
+      "upstream_inference_completions_cost": 0.00278
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

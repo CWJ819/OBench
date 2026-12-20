@@ -1,0 +1,73 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.android.chrome"
+    ],
+    "goal": "把已定稿的社区停水通知交付为可在浏览器中阅读的 HTML 文件，供网站维护者发布。",
+    "mechanism": "用系统文件管理器定位定稿，在 Collabora Office 中打开原稿，不改动正文。选择导出为 HTML，在系统保存选择器中直接写入 workspace/final。再用 Chrome 打开交付的本地 .html 文件。",
+    "basis": "R15/H04 确认 Collabora Office 可导出 HTML；驱动能力 e0da6c6a643ac1b284cd（R15/H05）用于将网页直接保存到交付目录，无需中转复制。",
+    "check": "确认 workspace/final 中的 .html 文件能在 Chrome 中打开；逐项对照标题、停水时段、受影响楼栋和咨询电话，并选中、复制一段正文，确认正文是可复制的文字。",
+    "unknown": "原稿的格式和存放位置未指定，需确认 Collabora Office 能打开该原稿，以及 Chrome 109 能通过本机的文件打开流程读取交付文件。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "e0da6c6a643ac1b284cd"
+    },
+    "initial_state": "已有一份定稿的通知文档，包含标题、停水时段、受影响楼栋和咨询电话；交付目录 workspace/final 中没有该通知的网页版。",
+    "success_criteria": "workspace/final 中有一份可在浏览器中打开的 .html 文件。通知标题、停水时段、受影响楼栋和咨询电话与原稿一致，正文可选中和复制。",
+    "rationale": "网站维护者需要可直接接收的网页文件，而不是要求读者下载或安装文档阅读工具。"
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui",
+      "com.android.chrome"
+    ],
+    "goal": "为同一份活动签到须知交付网页版和打印版，让参与者在线查阅，也让现场志愿者可以直接打印张贴。",
+    "mechanism": "在 Collabora Office 中打开同一份定稿，先将 HTML 直接导出到 workspace/final，再从未修改的原稿导出 PDF 到 Downloads。用系统文件管理器将 PDF 复制到 workspace/final，再打开交付目录中的 HTML 和 PDF 分别验收。",
+    "basis": "驱动能力 e0da6c6a643ac1b284cd（R15/H05）负责网页版直接落盘；R15/H03 确认 PDF 可导出到 Downloads，R15/H01 确认系统文件管理器可用「复制到」将文件放入 workspace/final。",
+    "check": "确认交付目录同时有两份文件，HTML 可在 Chrome 中打开，PDF 可进入打印预览。逐项核对两份文件的签到时间、地点和所需凭证，并检查 PDF 每一页，尤其是页底和分页处，确认正文未被截断。",
+    "unknown": "需确认原稿格式可由 Collabora Office 打开、本机 Chrome 可读取本地 HTML，以及本机能打开导出的 PDF 并进入打印预览。原稿的分页效果须以实际导出的 PDF 为准。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "e0da6c6a643ac1b284cd"
+    },
+    "initial_state": "已有一份定稿的签到须知，包含签到时间、地点和所需凭证；workspace/final 中没有对应的网页版或打印版。",
+    "success_criteria": "workspace/final 中同时存在可在浏览器中打开的 HTML 文件和可打印的 PDF 文件。两份文件中的签到时间、地点和所需凭证均与原稿一致，PDF 页面没有截断正文。",
+    "rationale": "线上阅读和现场张贴是两种不同的使用场景，任一格式都不能单独满足这次交付需求。"
+  },
+  {
+    "id": "C03",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.google.android.apps.maps",
+      "net.gsantner.markor",
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.android.chrome"
+    ],
+    "goal": "为外勤小组交付一份可在浏览器中离线查阅的集合点坐标卡，方便队员复制精确坐标。",
+    "mechanism": "在 Google 地图中用参考图和地面参照物说明定位圈定点，放大核对后在该点长按落针。读取该图钉的十进制度坐标，按纬度、经度分别抄录，保留显示的全部小数位。用 Markor 将集合点名称、参照物说明和坐标写成 UTF-8 纯文本。通过系统选择器将 .txt 交给 Collabora Office，导出不依赖外部资源的 HTML，直接保存到 workspace/final。",
+    "basis": "R01/H04、H06 确认可手动落针并读取完整坐标；R02/H01 确认 Markor 可保存共享位置的 .txt；R05/H03、H04 确认可经系统选择器在 Collabora Office 中打开纯文本。驱动能力 e0da6c6a643ac1b284cd（R15/H05）负责生成最终交付目录中的本地网页。",
+    "check": "对照参考图和地面参照物复核图钉位置，逐字符核对网页中的经纬度与落针读数。断网后从 workspace/final 重新在 Chrome 中打开 .html，确认名称和说明可读、经纬度可选中复制，并且没有用附近地名中心坐标替代。",
+    "unknown": "参考图和参照物说明必须足以唯一定位落针点，取点时 Google 地图也须有可用地图数据；若不能确定位置，不应猜测坐标。还需验收导出的 HTML 无外部资源依赖，且本机 Chrome 能离线打开该本地文件。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "e0da6c6a643ac1b284cd"
+    },
+    "initial_state": "已有一张圈出集合点的地图参考图和一条地面参照物说明；集合点尚无坐标记录，workspace/final 中也没有对应的坐标卡。",
+    "success_criteria": "workspace/final 中有一份断网后仍可在浏览器中打开的 HTML 文件，其中包含集合点名称、地面参照物说明和可复制的十进制度纬度、经度。坐标对应参考图圈定的位置，保留读数的完整小数位，不以附近地名的中心坐标替代。",
+    "rationale": "队员需要定位的是一个具体集合点，而不是搜索结果中的地名标记；离线坐标卡让他们在没有网络时也能读取和复制交接数据。"
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797583761-jwantUllLQlWykwFssiY",
+  "object": "chat.completion",
+  "created": 1797583761,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"seed-task_06-01\",\n      \"apps\": [\"com.google.android.documentsui\", \"com.simplemobiletools.gallery.pro\"],\n      \"mechanism\": \"在系统文件浏览器中进入 workspace，选中 202211111111.png，通过「打开方式」交给 Simple Gallery。在打开的图片菜单中选择设为壁纸，确认系统预览显示的是该原图，再选择仅应用到主屏幕。文件浏览器负责定位并传递原图，不依赖图库自行索引 workspace。\",\n      \"basis\": \"R04/H07 已证实文件浏览器能定位指定的 workspace PNG；R05/H06 已证实文件浏览器能将 workspace PNG 交给 Simple Gallery 读取；R04/H05–H06 已证实 Simple Gallery 能从已打开的图片调起显示同一图片的壁纸预览，并将其应用到主屏幕。\",\n      \"check\": \"应用后返回主屏幕，确认当前壁纸来自 fixture/202211111111.png，满足 task_06_1。\",\n      \"unknown\": \"尚未端到端验证：由文件浏览器传入原图时，Simple Gallery 的外部打开视图是否也提供已在图库内部打开视图中验证的「设为壁纸」入口。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrJPOTtOrx2_1Jouz02aM4DnoILy3VsR9URJfBZfT4Ti7FbViKMvNKyxukcg3bef8xBQVBYPNZm7pK4s_yGGXVAHWld9324daH8Ayreru3NK_DeW3XQYa9e-2mqhxpw7Ovaow2K5yBxzrGr5ZqQgg6W0BvhR2w1qAMqTmgn3CT4VK3rk5iZQpPtp0bp7rlUU-ijXQ8_srlmC0yMm1Fy6twEejjeTx1NQ6nX3dWVWuVtnJMHoziuQHrPvvuSnDzGVAkKobpqqQXUS7uKUtYygkv7fJoaDwPtehuTTYjO83NlCUCfxG0cJ1rl9TIFqLU-UpxEUEwfsY4BbckvsOUiWMQuJv0aJ60Hj9NFVV4BkDVj-wM012kSyPpnMX35fAwfF6EQ7htwMnpWZrD-cCj406MsjVMqPy0BEuuH1HGWEe1MVUELLQRHKYzgl2z6khCR47qKKFj8OY8Sv_ndbhQR6tvvk96-YOKrOR3D_MKNBKjFSySyyNMtvocWhkMu0xVtTx-euMCg7xVkEYLoJUC3LWQykhJKTBcAC_JQZ3HmjJVT8_9WxHt6o9_guELKKiNb88RD8O9mggNhl28LpIME69SK6wx4NLDqt24E3yMDQ4oLHxFi0oTSGtugWZWow66EuddmH3DryAucJiaiWwVgXEFhTQy90-rMa4x2af1YLw1czN_Tc7uOVUHU4vXHyxwnyLuwq6StDoP19M6djR2dEGnNLpbE1e529c8ZpEPr0dnBWusaQjy2hffL03lSVloQEjGm6m8mgDZfApWCheg-GOX8oNKqVBfentNhtpzVMLFxiler5iS2g3SLnIstqpRik-0TJfj1zOFwz7wVoyNgCW0OvecvC6lwQstSngj-1pD0Hv2QoPK_vCugd0H_oTBumi1ukJf5dAv3cMbI34w3_4qAfIvrA1I0aWqaawOBrkKoA9Ypq1mUjvviXFe7k2Rq3BZJhEjV-GSZqefHCyw00F9knk-6-V7rAtDAucaamjN4QMEFoDVeThMrEHjQSk8lCqy6uy3PDcNzCYcDrDkd62jGKWHy1T5GfLp-hHtyqykLBm1wWB8GE5ASc20rfbboH1q33g4bH6kYbmIu6UjZ2SmjjVZxnUPoIIuYE9ScnTyrmAtnQ1bel74tdtXNdwvc7RyoiIof336yuZAxiKFwzLG5rj-_N080WHQV4ymVXC74fPpNMeXvQDiWSYUlUH8Ka23xrBfLI3xZXYyqPzUx8uZ5aOOiRqRPXBeyd1klv2EyHYRZjJv4OrKfL6BU4Gk4n7keVj1ta4st_-nZLkQucHj_vf24EfbpnHbXit62IUAEdJOv53jLcGz14iX3TpklQcvHmcvkI-AdB_ISjuQi47PjcDJz87G7qs2UgTTkKHvW34RBDdxwRekhy78Hyj1_E-Ax1uqk1syuZLdPzi4uyVyPGbSIYsRfbaGvNJLZgqYraJoDbHxge01CUNKKsD74a1YBjtFUy2-a4OldDCGaAz6t4dfrH6EXqDXufuStIr_mfl2p06G0_UPmO6hq3u4AXMjfeVpsa1ndMubwPvNt5uchKDxkmJfdb72dyfz552XrUm9r-DFMbFWAmorM9vVYkGfDfF5yrpvJDX7715smARd4GNVlcZAtK1LoUfaR74IL_1NlUocGD9kxPVl5-bikdd3VG-qsJw5-b2Aw1WJkG9H0HV54P-3OChUo69qy5NuGNi2oXfyAoYCAWj1Yz-wvh_bZ9HOxkOBjHMmdwQn7f7meRMhEuQv01l6Whls8fn1Qf2X4g9j28svv06pj5T0Nhi0KIneqbZ1UC8qHwGp3YmkPgOsYKiCsKZ9Ce-O_uPwA3YH1SrUXE5AVZGotAWabJk_PHuduZ6PXIPEcHdSWjPbjkcBqJMbIMWJ_TgOsM1LxgYSX8CZ4p9tRTFWD-54gNvL-Ppx9M_ALhWfPX-PygSVYz2WJNHF84cj5Ko6G3QrMWzk7bNn39X-DjMiRGNvJ4nKsqi_Av2ad-p3bmWNua8QJaGBPfDo3cRjHIDd12ETBd-d_glvlWHCKwzmP1BZuYIjyp36yahhThCsPaKbJ7NofYWaeFTaPQidwtpGb1hSCQ0CJPJegr1g90kxTEgmlhe2pr_O-DxAhmbhGU3EStFays93HZp0cUS5un2113PWzl9NPsh2fVsWau5HhtNXD9H6F20p_gAu0Iy6nmi0sfHBFcMdEZwap0v-P-dasqfC1cE8Tm_dWRt9q-eurwi911-DGap7jpTb_sHsM1DPsDllLh6ggxwZI3nirWpR6XBoF_c2FQOSv4NakikjGoxa6H1DkOLrfM0ZC5acvfhcoKh796gF3HyjmFHTJ6T8bYSkqvy8aaw7zIZHTgfcuP6QxY1BeMa0Jg5ep36J6xGZiODUdBzm7A19DVdTHvj-sncY_k9dcCrOfH73ju7cvb81nakHZ38EjG2rY8Fy1V9tjIpM6RUnr4fY6-CYvVQUCZAhOMn1fHDbzExVgWYjIKc8ZjWcFgRkoM3H6Eol4dLHNUOjpXxSjtTgR41WlKStt0KlqbhNz_Y69F47pCUIwC9VnyAj_gvLu4i0K7mixYHE5BQEM4OVAWbWOmiCwC2iTln23xwKEjC-mV2_LtUH0DmUhKpGR8R2o85yOa-xYhnWhXWYsMP6NOFsSakoAE5yVgvIYuIyo1DreDRDbMy_4kLrZhenBMypiRWD8122SeY9f3efjs59LVnOAgYkOT8W-dDPF-aKIhvbR7PlLfgbJCUrCF_Ic4WHHZ1MezFv3yPakufyUlxRdaZ6WnjEjJ8fB-yOalYry4GZI_dp8FfI-2nSF620d1pn2TNx6iyOIwp6ovLUMQ6bMLiPpI53-zCDW0F4zejIjqxExsMXtg_uyVaU3MYqEIpRcd8D22P3OENEp0dhi7xxkDcx50zQR__MFtrDOmN8RQCzug-TDtILCbzvdFVBFmYF5Rwo_ZJPUOcnvxgvLkxFywhqv5SeX_A5WrwtTMaGiUiYwxUfbMwU-h6G0ow5FoaI7AiD9uVImTiAGx-W0o3rTQ2_sP1rxcjS5nPBQl27A3T8kpi_NVFLgccNmYvP33P63f19218U97rmNuuaxu18bUCJ97ahN20pYgYuJ7_QDtGhnN0MU3u88V7fA1PFcp-r95KhQbidYvZr9Tc6jDJ_ttE_uffKd41NZ7Vqji5H7KCv0rrzgengHfQ_6Vb-YTFmKmqFvQzuCYZHkt5uz0R_K2S-5XJSClyTAxFhqGodp7B7ayVOdFRoIv8QYesE1JPFCrZi4kQoo7t0T7-KXHeIfAq7mjIvJD1bJFoCePKMb3_EQgRkLPwW5c-6T6QP_No9HvXN8XGR5dhPNVAbr73y6vQODPu0qrCaewzcGNBy7zw=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_04bfbb0a94ff6ae7016b24f39224b887d2b02a009aa9c2b86e",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3528,
+    "completion_tokens": 349,
+    "total_tokens": 3877,
+    "cost": 0.0123085,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3525,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0123085,
+      "upstream_inference_prompt_cost": 0.0088185,
+      "upstream_inference_completions_cost": 0.00349
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 51,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

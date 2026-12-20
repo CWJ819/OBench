@@ -1,0 +1,20 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_46",
+    "apps": [
+      "com.google.android.googlequicksearchbox"
+    ],
+    "goal": "开启设备的省电模式。",
+    "mechanism": "在 Google 应用中唤起 Google 助理，发出「开启省电模式」指令，由助理直接切换设备的省电模式，不进入电池设置手动开启。",
+    "basis": "Google 助理可作为设备控制入口；若该指令受支持，这条路线会直接切换系统状态，与已有的设置页路线不同。",
+    "check": "保持设备未连接电源，核对系统省电状态已从关闭变为开启。仅收到助理回复、打开设置页或配置自动开启条件均不算成功。",
+    "unknown": "尚未验证该版本 Google 应用在此设备上能否唤起助理，以及助理是否会直接执行该指令，而不是返回搜索结果或打开设置页。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_46"
+    }
+  }
+]

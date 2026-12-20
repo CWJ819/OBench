@@ -1,0 +1,47 @@
+[
+  {
+    "id": "C01",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "net.gsantner.markor",
+      "com.google.android.documentsui"
+    ],
+    "goal": "创建一份可从系统文件管理器打开的周末采购清单。",
+    "mechanism": "在 Markor 新建纯文本文件，依次输入鸡蛋、牛奶和苹果，每项独占一行。将文件以「周末采购清单.txt」保存到系统文件管理器可访问的目录，再从系统文件管理器找到并打开它。",
+    "basis": "驱动能力 R02/H01 已确认 Markor 可以创建纯文本文件并以 .txt 保存到系统文件管理器可访问的位置。DocumentsUI 从 workspace 选取 .txt 并交给应用打开的能力也已有证据（R05/H03）。",
+    "check": "在系统文件管理器中找到并打开「周末采购清单.txt」，确认它是纯文本，且鸡蛋、牛奶和苹果各占一行。",
+    "unknown": "待验证本机系统文件管理器点按 .txt 时是否直接打开，或需要通过「打开方式」选择文本应用。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "3fe76e1bbe54fbe646ef"
+    },
+    "initial_state": "系统文件管理器可访问的位置中没有名为「周末采购清单.txt」的文件。",
+    "success_criteria": "系统文件管理器中可找到并打开「周末采购清单.txt」；文件为纯文本，鸡蛋、牛奶和苹果各占一行。",
+    "rationale": "用户需要一份采购时可随时查看、无需专用应用的清单。"
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.google.android.documentsui",
+      "net.gsantner.markor",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将现有会议通知中的时间从 14:00 改为 15:30。",
+    "mechanism": "在系统文件管理器中定位「会议通知.txt」并记录其所在目录，用「打开方式」交给 Markor。只把会议时间字段中的 14:00 改为 15:30，保存到原文件，不另存副本。返回系统文件管理器，从原目录重新打开该文件。",
+    "basis": "驱动能力 R02/H01 已确认 Markor 可以编辑纯文本并以 .txt 保存到系统文件管理器可访问的位置，但未确认从 DocumentsUI 传入的现有文件可原地写回。",
+    "check": "从系统文件管理器重新打开原目录中的「会议通知.txt」，确认会议时间为 15:30、日期和地点与修改前一致，且文件仍为 .txt。",
+    "unknown": "待验证 Markor 是否出现在该文件的「打开方式」列表中，以及系统是否授予原文件的写入权限。若 Markor 只能另存副本，这条路径不能完成原文件更新。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "3fe76e1bbe54fbe646ef"
+    },
+    "initial_state": "系统文件管理器中可访问的「会议通知.txt」包含会议时间 14:00，以及会议日期和地点。",
+    "success_criteria": "从系统文件管理器重新打开「会议通知.txt」时，会议时间显示为 15:30，日期和地点保持不变，文件仍为 .txt 格式。",
+    "rationale": "会议时间变更后，用户需要更新通知，同时保留其他安排。"
+  }
+]

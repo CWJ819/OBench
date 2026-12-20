@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797612407-jDUt5uBlGC3nfhTibgHH",
+  "object": "chat.completion",
+  "created": 1797612407,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": \"task_01\",\n      \"goal\": \"为外地同事提供纽约曼哈顿百老汇与西34街交叉口的坐标，作为步行会合点。仅以十进制度 JSON 对象回答，包含 longitude 和 latitude 两个数值字段。\",\n      \"initial_state\": {\n        \"已知地点\": \"纽约曼哈顿百老汇与西34街交叉口\",\n        \"现有坐标\": null\n      },\n      \"success_criteria\": [\n        \"答案是有效的 JSON 对象，且仅包含 longitude 和 latitude 两个数值字段。\",\n        \"坐标对应指定交叉口，与两条道路中心线的交点相距不超过30米。\"\n      ],\n      \"rationale\": \"保留查询并返回十进制度坐标的核心效果，将对象从城市迁移到道路交叉口。城市级坐标足以指示所在城市，却不能让步行到场的人找到同一个会合点。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"将纯文本《值班交接说明》转换为可搜索、可复制正文的 PDF，供下一班同事查看并引用交接内容。\",\n      \"initial_state\": {\n        \"已有文件\": \"值班交接说明.txt\",\n        \"文件内容\": \"含中文标题、编号条目和交接备注的纯文本\",\n        \"现有PDF\": null\n      },\n      \"success_criteria\": [\n        \"交付一个可正常打开的 PDF，包含源文件的全部正文，条目顺序不变。\",\n        \"正文以可提取的文本保留；可在 PDF 内搜索源文短语，复制出的文字与原文一致。\"\n      ],\n      \"rationale\": \"保留将内容转换为 PDF 的核心效果，将对象从图片迁移到纯文本交接说明。接班人需要搜索条目并复制原文，仅保留页面外观的图片式 PDF 无法满足这一需求。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrJWOAejbVwculCdvO9iFjgJxXB5nt19Zl65XrydWRzah6U5YdUTvbUmlOVlu7HUqL0vIYFHdA-rlSz70JxiTo55G7igpg3AoH35q9YvmFpXZZ54HuXybEPKxKJxeRdDXsUz4tV6bxhLOQ8MIYkpp3JiFfme0I6Q4nq8nG4eGszb28A3s8-50uA_e0pjJqssAHzrw7QXZKT_S4w7Sx58UK3bxVaWd25RWDz6N9kIMlmS9Jr028z4YESCOJhOTK8LBjkbeu7V1kaI0AxrA8_2rRMi7EZ5fFzsBZ92M7w6TlM5wRBWEAAdx6dVi-w-6Xz9-2Zle8nVuFT6WZ46_jgKiBaRmLiIGm0Qr9mOBuUv4zaCnmXiQ6fn8LRV11VzfC4Wj8uj3eSs6yre9Drn2biyay0V5rLHN7ZeK_3vNZ-sPnEk0r7JXX5LtzCY68c23kvtYAzwilJ0rkakVZfjF_zpFj5MMeCGXaYJfXXRruJeiZ2Z8zU4tRRAaEnPA2SB0h5gw_cvl88yacvxSO0iX3fWN0U_xDQOUIryaI89PmHQJcy0_bGf4FWaR6fsPpojkBUKcIERj8vDzdVFRSKAxStpTQcsxo_sHeI-q3aiFgaMqncW0sd3yyAselJuJKyouTp4P29-PzgP20rkfhiiPj2AQ5scmTmpJrYEjpjvlrr39ShwXD11yvvjd4x4voIKq1OQeU7gYtYbhRk7G2HNjqC2R_mZ8sa5XNwtijJAbVhEHJQZQay_zp15fpxfuApcQXVvULCbIIfBpmtbQwPtquBVu1X8JRrEMcyB6CZkyNU9J2ltKqqBuMgNuOlmh-PvOVTaNEUEHcHPFJ8jTBQT9gwbcBmUlrq59TQPubrbhO--kt9qx63V38LYJ954GmJ2-60lGfhY5ibFzJT6v6R9zVjBXMQ2gJMkSU2wJDu1wS33S1Z6X_KLwr502MIO0X_kuJG3arq67oFBgllENQOUkq4Kpc8ry3lTMvop21fE_wPKmYFsfamDu2HrfRDRGHvk-kZbu0CQgZCqDHJwO8V79HcbLZ0i2n6ZDj7hsNh7hcelVRgyI58pibf9KUZprwj-MjD-2aKQE0SuostK5A691obT8vCATX-ChqnWQBu1yIYIR2nbQvFOK_a5kICX5MEtS6oEcjUN0eZ-msb5Ilni4-6BxKEz7r5GAS3g663NRHq5zu5lJjlFBL6_3O2ugneTI0ITCcPiSH-_sDV1nLVQqrBotPRaHM5_ypdw8ZFOGOVcZOT5mDb4QpwMU4QrrSOdvLvj6MDH7B8cmgg8oOtbTuOek6kCGexHIkILNXHRrzjatTyzFKrIWw1mCuvTniEvT73sIYdM5hw1boN3iVl2ZaxmQrdee7PAyWtbNDAA86rQbriPpADnOtm-SGlLEB-eF3mIzSnTY2EuSQqWSc1iwjZSxUA_IfihL45p9tpKa8k0IJsGCDVY0a0FNlUr7dtQ6ICe6vxw8keag2kLQDxQPbn7cjiTExwArsIFYsBVxLlkJyRPQ-TOc2Gi4jS4h_0y7GRCkISurE_dfox9b3cm8avZBjRNrFF8T4NGF9As6vYMKav8aeglUTDJ_Ci7W2HDxgOGUYa03uR6hBBXcPakQpH4ql3H_8nl9hrS9VVUbvr6zdgzU2yp3tuvUHJn7RNjuBkXXyTDSKd-ErNsR-VDj0KyQPG_cH4JFi9cbyZou2jSov3yjJbaOAn7rw2yK3XkyGvV6Ov1bqua4mDb_DpVCvS6o7IBMbDJT-6Jv_jf5SsLmDEWBpseMvJIXxrSQM4Uyr18y8Qdps2odbztyCP_cB-d3ux2EetGqmj-p0xHrwz4jGbqA1aZ-12RveNJZ34E1gjZlKshbDdz2CW_LeCC22Bn0HzA2cGsXi_WEWvj6SbWiAqHlml3kKWNfJXivYTDv15iEd4sywy0WtJcvlc1K6ZNjLjsoBujGD4xe1h_PdXy_9S0OJecXBaDDgQx99jVJnNLWqA33TA4gJ2sOajGIaxPFzRYR_P1Q_e0XGZqrTpb0fw9Rsvl1AZ1N9M3Mr9gi73z2T0zQjWO8G0honVa91Em40DfEStr7Eum8r4x_rTz50OiUBmtcRAA9gSnM55rEcjpuF8iEVddB9vSR0iCEard5pOXcOI_V2NGMKWz2DaUR3jETMuAu0J_WZf1micv-LFeQ5wORHFPIq3914VmXqBZZLO580-s2PaXQ5ikzO_GoJMuiByok1fmgl7jIjJXZUP_icCW8WNxbCQlFCyT3_2cv98FUtvZJZp3qtW-SfM3bdSehq_wFvbWIDhOP-sKVKqWkhWZeQhaNW8Z0ZaClHuwHf2xQ1SyJ22pnEkwpvxTIdPQTKnzr_cvTGBkf2MZhXg-Rm80_SQIViKm_J_wPGq_v8D24_ttlhF_tEWn2bNe9B3lc-Y3pEYuFZF3wpDshfG2lexkwsmeUSONr6gNzGscRzGf1TmXZEXKl4DxKZbWSjm94K-lvjgkKM_6HkpbT5j9WsCcwm7RKqJ3gViHANYKdut9WWSf5330EdZ4FY_bUYQyMzU1GXla8LZcGZrOnPIZ1O-O6G-4BR5IQzbzC0SvIHpXspscZa64eNqyKlpl_7mjtd_8uQCtw59nB7C7dKX5GEgayZnR99k21Hw4LWO5bJPqUURKPIokEiPX-Cgry_m1nFYPocvhyCvdf45WIqJY0COZsZ9wr_TGVWl6mJ5QgsonZTKovTk0VBW6XaPUS_eRuZUIMjOFw9qb4-3pUeodDjRZdSZaQJa5N3GFBerbrgXPgRVlQT3fULbi2gIOjSrX7-qAsPYDgbTicWsp0BEu3qCdobFp-8SPHnsSmDhSjFvXcMjRWUEFYMahOOhXY5QImG2qBgTIY8egnbgyvADGzTOTdwZ1v1sZJDv18wLCPj_E_4IldQX8kz01aMXAFZIlNBo0AbZZ61AqgkNS_aDxy60g_l1SNh5rlHXmcW7cKoMMyRaF55KUgpNPuN8mcaqcb31zDeXBUPpX99mcPC4BFIMQaCF8uofv7ZBYLDdm7Cy_1Bo5owdjgMRE_-RolOdOyvMKL2pijEstdxlfXsrI5hyPegbSceL-UOrJVMRigY2l6vp1p23JXPfQtGC8EzzxrkZeYot1ZK8A-rgRcEeC6IugXjqUVKYFEz-bllXdjyj6RwQyqBrpmFhA9IZpj5ASBB2WXh_OjpbLfJFYQyTcunZu9QW8rkvQrXBGezM-BQ_ISGBS8Sq9J6eeCHVILdXg4BjBbdbsVKVGtYAIYg1LzsIFQvWYt_5BUdC4dURcHPIitd90Uvcr_s6ij514A8zxeg469P3rgyoNHrdLde4FnzK3cJyHsNlj9ZZIMufKnJV5UZVKp4CuHUKalgFBP62LiBDhIz7IaNhHaYl6fAeVwk-DnX6dNQIE4W8Ldjv-tzilJ6H0OlByE6hqnZ_7q7mZJJWS1MnN3O5nGt-QJygk2gj7MV-PIKDNs5CwB2oH_AeRyQseB9dHq3v34ynt-hCTS95622Y4G4FZ72kJxwXEe17JNQd6km6-VkrDqzxo8kAXbEi5iZ737VYNGeH2ijnVIETfXwhomoXCHTXnOOiqyivjVpnUzC-cgD3sAtmVIdbx8Hh3GGmp9QhXpfd0wn4oM0nnFHZXX6dANuv6yb_C6RoPCieEt1OI4__-X2cdyrrkx6pOo928h3-5Qr1dYmcSkIwHk4WDHcSEmX2ntIGas2SYDLGNVx7t35w7-6uqijUax86c2rIF1USIH_UHrElk_vPS59idv4_0xt6Y9nQQClUsEaP_oLrYT6lfe4Pmk3ipwjjyIP0UtjjRC9pyGoY3NJMiy0kjsqzvEHql5sHMf4Bd1WWAGZT_cQbWkBhnOP33AJMi2629eXcn68SuVeLIKql0Kzb99bICoRGF8_onextvog8GI-X4uCFkQAifG2RCg9xbmWWIfirxWxXAQShkS2IkDMZ2Z04Reek5PU8dTq--5JERoN8hNOKdBF4HtHNpsdZh2rd2D6U7CcMpQjjzMGrOij_XLXcoyTkYi_mjQ3f7CmD1KOnvFfl7DgQnKTLMhZW88AgXsYcFmvQYMVyLWLMt2H5pa3-WRR_ZgSTTw5aA22cN4yUHhrWQi3Ug4um4F3tGLhVMq1ZlZrYmZSgokDTP-wI_9GsgojiZ8yB-un-emVMBtBj9wHvbasRqgHFVt2S-whpuh8vp98obO8mUdtv-mFnufCHtuCmquReerxiWQ1f-f5ebfUuZrJAODtt_N0I8U6XtCT3MfMLwE_iURaNmklDLl2hbNPfnkPKwmiAp50Ga9pd9d3EszF5-1_XtvywTqLGrbGxc4ErMvJf9hskTctSGgxziyVjiXFj20S-Cw71hI90g_O0mKcPdnOfVbSuy0kY_Fvg5fO1erKk3qSjt54ErbGjriopT8mooYRO1tx8MZ3F7Bg4uMk64wcMMPeFSQ4y8AyDRQZkbv9fe2XXa9IaAafllFNSwd2AA-u1R0I-U5OaMc0Y-_RJOvtYWtNYPjoa485HtW0HuTiUlbvB7SXVXdPakq9CVZgd-rS4_xICcx3llCK1I8ewtvbkIEvZ81JeRcbRZ3W7vAd9NVaCf3ZVTtmNXqJbw6kQm_J4KIAVTH5TPHiNZM6-_DsNmISyllB1_4CHQopAQ9b3sqw-pKk8_8go_IIhaSu1YO9PsmvbvzLM2t0nML5vYk8co8WYc5_l6A1NJdbZnrTsXOyUNtEIWZ6kdjuKWqx46kCNQGEyOQ3ug2gRaK0APqpBQgBHGPAkEj1RHJJgYnkVCDO_QAAlSU9swelU1JCpuRemNmSWk3ZTRbGdGPyuDJY8QLq6PW_yeOynDgqay6x0SuLbuONl5gWw_OA36_phns_XvlifmXLTepSuJ7MdEtFXDx4m9Fr-266LaCUzeAqkLq_TLU2uZHtkZTyGKuoslMuAhP_GjKmyKubdpuP_Cgf8EVWJ7yb9z_VkjsPJetKlBCFwANTrKQdY4VsgBIlSwwT52xcBel864Thux7bhpZKNiaryJuG-6aAAtWXY9CLrs65RJCsh01bXQpCu2RV2nJ4HKYopYrApmVyHBNQGb6w25sqG9G6OZrNRPv8aFBaGQDvrAB6RqyE_k13TCA7YlBCKe_BiyT0JY2NkGoKFO71huGGhvCTQql_0Cvg0tLV5WIft5Mtjv7bqhmYKP2w0PwqHj9K0ElR3e317MwCFjNip-3irDeM_pJnH0eTPCOUBtQQgDv1SrfyOLa2Uf-vrek1Af0yS4FUJG0w3ANlVGKUQ2M3UO3WRJBQ-s9Nwh9vUXelaLmKbV-Dk0h8rzwDiDPEFRs0HVKb_quH_D-ukMCebZfe8bSf3BTWhAvQZufOxRij--os40I7BmaLxd5AC7n05ChUx3v94FWkGMwl1JMk88sREIEnHnv98y9SvxSr0mKzHe5kKVklw1napT7vVpcwo_WIf0FzOZ7d3DWbGn320snGSyQjxCCXE_tpsxElDsQIxJhn-3TJQHXx0himg0XkI5zQDyp3txIbk-LJ1GUPA12JBfSModcgfTW-YqhYo9EqLerrB0nUcRzZCGj6ivCEKhkYWxgujy_iiYzLwZa7C8Pw82YSKP4hs68cIQ5PAgfUjPi5bLQCapTaVCibJlW6R3aQlFsxQwuu98l5Tk7X5VBmAXyLnduI3jUmXZ0dwsK55q32ueak9rYAv1_YjiRudUBIbY6ABxVC1kFLd5KdzDYSjwtoQSkQyd34ofk8akb6T3zAZiZosSaqjuXSFYnzH8XDyDg8cHNCn5XwZ-Qoh7GWZ1kNS46a6yOkw1kelbeMh5nIqUdQav1NNZ64zf-CdTWeWDh2pPe2nC06ClUCX3nM1A==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_07a3b1be1a7eb153016b2563794f1487d18e6ef367bccf6788",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2091,
+    "completion_tokens": 693,
+    "total_tokens": 2784,
+    "cost": 0.012156,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2088,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.012156,
+      "upstream_inference_prompt_cost": 0.005226,
+      "upstream_inference_completions_cost": 0.00693
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 234,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

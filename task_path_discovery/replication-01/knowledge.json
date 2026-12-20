@@ -81,6 +81,34 @@
         "sources": [
           "R05/H06"
         ]
+      },
+      "2f5e213e5d71ab44a806": {
+        "capability": "能在系统文件管理器的下载目录中找到并打开 PNG 文件。",
+        "verdict": "yes",
+        "sources": [
+          "R14/H03"
+        ]
+      },
+      "52af80240a8244aa1c65": {
+        "capability": "能将 workspace 中选中的单个 .txt 文件压缩成同目录下的 ZIP，并保留原文件不变。",
+        "verdict": "no",
+        "sources": [
+          "R14/H05"
+        ]
+      },
+      "b27bceb0461924e9194b": {
+        "capability": "能在系统文件管理器中使用「复制到」把选中的文件复制到 workspace/final，并保留原件。",
+        "verdict": "yes",
+        "sources": [
+          "R15/H01"
+        ]
+      },
+      "140b76ee6a9f01315f91": {
+        "capability": "能在系统文件管理器中删除 workspace 中选中的单个 .txt 文件，而不影响其他文件。",
+        "verdict": "yes",
+        "sources": [
+          "R15/H02"
+        ]
       }
     },
     "com.collabora.libreoffice.snapshot": {
@@ -117,6 +145,33 @@
         "verdict": "yes",
         "sources": [
           "R05/H05"
+        ]
+      },
+      "7a5732369e961d0d5491": {
+        "capability": "能通过 PDF 导出时调起的系统文件选择器将生成的 PDF 写入共享的 Downloads 目录。",
+        "verdict": "yes",
+        "sources": [
+          "R15/H03"
+        ]
+      },
+      "00f39573703f31c51ab8": {
+        "capability": "可以将文档导出为 HTML 格式。",
+        "verdict": "yes",
+        "sources": [
+          "R15/H04"
+        ],
+        "observations": [
+          {
+            "decision": "R05/H05",
+            "quote": "html"
+          }
+        ]
+      },
+      "e0da6c6a643ac1b284cd": {
+        "capability": "能在导出 HTML 时将生成的网页文件直接保存到 workspace/final。",
+        "verdict": "yes",
+        "sources": [
+          "R15/H05"
         ]
       }
     },
@@ -162,6 +217,13 @@
         "sources": [
           "R05/H08"
         ]
+      },
+      "c1722ecc500fb606a071": {
+        "capability": "能从系统文件浏览器交给 Simple Gallery 的 PNG 图片视图发起设为壁纸操作，并让系统壁纸预览显示同一张原图。",
+        "verdict": "no",
+        "sources": [
+          "R14/H06"
+        ]
       }
     },
     "com.android.chrome": {
@@ -177,6 +239,20 @@
         "verdict": "yes",
         "sources": [
           "R02/H09"
+        ]
+      },
+      "ee9516be9760f11436f1": {
+        "capability": "能在离线页面的 320×120 像素透明 Canvas 上绘制深红色圆角底块和居中的白色“样稿”文字。",
+        "verdict": "yes",
+        "sources": [
+          "R14/H01"
+        ]
+      },
+      "e01699e2aac2255ad3fb": {
+        "capability": "能将带透明区域的 Canvas 编码为保留透明度的 PNG。",
+        "verdict": "yes",
+        "sources": [
+          "R14/H02"
         ]
       }
     },
@@ -222,6 +298,19 @@
         "sources": [
           "R04/H09"
         ]
+      },
+      "b800c0a4913e8b670b46": {
+        "capability": "可以通过打印功能将图片转换为 PDF。",
+        "verdict": "yes",
+        "sources": [
+          "R14/H07"
+        ],
+        "observations": [
+          {
+            "decision": "R04/H02",
+            "quote": "通过打印将图片转为pdf格式"
+          }
+        ]
       }
     },
     "com.android.settings": {
@@ -237,6 +326,22 @@
         "verdict": "yes",
         "sources": [
           "R05/H01"
+        ]
+      }
+    },
+    "com.google.android.googlequicksearchbox": {
+      "33082c84ee5b1f620a20": {
+        "capability": "能从 Google 应用唤起可接收指令的 Google 助理。",
+        "verdict": "no",
+        "sources": [
+          "R15/H06"
+        ]
+      },
+      "3a73c027a6160c6ea63d": {
+        "capability": "能在设备未连接电源时，通过 Google 助理的「开启省电模式」指令直接开启系统省电模式。",
+        "verdict": "no",
+        "sources": [
+          "R15/H07"
         ]
       }
     }
@@ -341,15 +446,6 @@
           {
             "decision": "R02/H04",
             "quote": "选择保存为的文件名称"
-          }
-        ]
-      },
-      "00f39573703f31c51ab8": {
-        "capability": "可以将文档导出为 HTML 格式。",
-        "sources": [
-          {
-            "decision": "R05/H05",
-            "quote": "html"
           }
         ]
       },
@@ -606,6 +702,24 @@
             "quote": "扩展名"
           }
         ]
+      },
+      "4909d1258b8321840d34": {
+        "capability": "从文件系统进入相册应用时，可以使用编辑功能。",
+        "sources": [
+          {
+            "decision": "R14/H06",
+            "quote": "编辑"
+          }
+        ]
+      },
+      "602bd939d40f0a5fc522": {
+        "capability": "从文件系统进入相册应用时，可以使用分享功能。",
+        "sources": [
+          {
+            "decision": "R14/H06",
+            "quote": "分享"
+          }
+        ]
       }
     },
     "com.google.android.apps.photos": {
@@ -723,15 +837,6 @@
           {
             "decision": "R04/H02",
             "quote": "图片占用的字节数"
-          }
-        ]
-      },
-      "b800c0a4913e8b670b46": {
-        "capability": "可以通过打印功能将图片转换为 PDF。",
-        "sources": [
-          {
-            "decision": "R04/H02",
-            "quote": "通过打印将图片转为pdf格式"
           }
         ]
       }
@@ -1387,6 +1492,149 @@
       "path_id": "R05-C06",
       "source_round": "R05",
       "candidate_id": "C06"
+    },
+    "R14-C08": {
+      "task_id": "task_28",
+      "apps": [
+        "com.google.android.documentsui",
+        "com.google.android.apps.photos"
+      ],
+      "mechanism": "在系统文件管理器中打开 workspace/document.png，选择 Google 相册。在相册编辑器的裁剪工具中仅使用直角旋转控件，使图片净顺时针旋转 90°；若控件每次逆时针转 90°，则点三次。保持整图并保存本地副本。打开旋转后的副本，从菜单选择「打印」，预览确认整张照片未被裁切后，选择「另存为 PDF」，通过系统保存选择器将 document.pdf 保存到 workspace。",
+      "evidence": "j",
+      "initial_state": {
+        "workspace_files": [
+          "document.png"
+        ]
+      },
+      "success_criteria": {
+        "all": [
+          {
+            "id": "task_28_1",
+            "type": "pdf_image",
+            "extensions": [
+              ".pdf"
+            ],
+            "changed": true,
+            "operation": "rotate",
+            "reference": "fixture/document.png"
+          }
+        ]
+      },
+      "status": "verified",
+      "path_id": "R14-C08",
+      "source_round": "R14",
+      "candidate_id": "C08"
+    },
+    "R15-C01": {
+      "task_id": "task_12",
+      "apps": [
+        "com.google.android.documentsui"
+      ],
+      "mechanism": "在系统文件管理器中选中 workspace/raw/note.txt，使用「复制到」将它复制到 workspace/final。确认目标副本可读后，只删除 raw 中的原件，不操作 final/report.md。",
+      "evidence": "j",
+      "initial_state": {
+        "workspace_files": [
+          "final/report.md",
+          "raw/note.txt"
+        ]
+      },
+      "success_criteria": {
+        "all": [
+          {
+            "id": "task_12_1",
+            "type": "file",
+            "path": "final/note.txt",
+            "reference": "fixture/raw/note.txt"
+          },
+          {
+            "id": "task_12_2",
+            "type": "absent",
+            "path": "raw/note.txt"
+          },
+          {
+            "id": "task_12_3",
+            "type": "file",
+            "path": "final/report.md",
+            "reference": "fixture/final/report.md"
+          }
+        ]
+      },
+      "status": "verified",
+      "path_id": "R15-C01",
+      "source_round": "R15",
+      "candidate_id": "C01"
+    },
+    "R15-C02": {
+      "task_id": "task_31",
+      "apps": [
+        "com.collabora.libreoffice.snapshot",
+        "com.google.android.documentsui"
+      ],
+      "mechanism": "在 Collabora Office 中通过系统文件选择器打开 workspace/raw/note.txt，按纯文本导入，不保存对源文件的修改。将文档导出为 PDF，先保存到共享的 Downloads，再用 DocumentsUI 将生成的 PDF 复制到 workspace/final。",
+      "evidence": "j",
+      "initial_state": {
+        "workspace_files": [
+          "raw/note.txt"
+        ]
+      },
+      "success_criteria": {
+        "all": [
+          {
+            "id": "task_31_1",
+            "type": "file",
+            "path": "raw/note.txt",
+            "reference": "fixture/raw/note.txt"
+          },
+          {
+            "id": "task_31_2",
+            "type": "pdf_text",
+            "extensions": [
+              ".pdf"
+            ],
+            "reference": "fixture/raw/note.txt",
+            "changed": true,
+            "directory": "final"
+          }
+        ]
+      },
+      "status": "verified",
+      "path_id": "R15-C02",
+      "source_round": "R15",
+      "candidate_id": "C02"
+    },
+    "R15-C03": {
+      "task_id": "task_32",
+      "apps": [
+        "com.google.android.documentsui",
+        "com.collabora.libreoffice.snapshot"
+      ],
+      "mechanism": "先在 DocumentsUI 中把 workspace/raw/page_content.txt 复制到 workspace 根目录作为临时工作副本。用 Collabora Office 的系统文件选择器打开该副本，按纯文本导入；若提供 HTML 导出，则将其保存为 workspace/final/page_content.html。确认输出后，用 DocumentsUI 删除临时工作副本。",
+      "evidence": "j",
+      "initial_state": {
+        "workspace_files": [
+          "raw/page_content.txt"
+        ]
+      },
+      "success_criteria": {
+        "all": [
+          {
+            "id": "task_32_1",
+            "type": "html",
+            "extensions": [
+              ".html",
+              ".htm"
+            ],
+            "reference": "fixture/raw/page_content.txt",
+            "changed": true,
+            "directory": "final",
+            "error": 0
+          }
+        ]
+      },
+      "status": "verified",
+      "path_id": "R15-C03",
+      "source_round": "R15",
+      "candidate_id": "C03"
     }
   },
   "decisions": {
@@ -1554,6 +1802,76 @@
       "source": "rounds/R05/tickets.md",
       "verdict": "yes",
       "quote": "结果：能"
+    },
+    "R14/H01": {
+      "source": "rounds/R14/tickets.md",
+      "verdict": "yes",
+      "quote": "结果：能"
+    },
+    "R14/H02": {
+      "source": "rounds/R14/tickets.md",
+      "verdict": "yes",
+      "quote": "结果：能"
+    },
+    "R14/H03": {
+      "source": "rounds/R14/tickets.md",
+      "verdict": "yes",
+      "quote": "结果：能"
+    },
+    "R14/H04": {
+      "source": "rounds/R14/tickets.md",
+      "verdict": null,
+      "quote": "结果：未确认"
+    },
+    "R14/H05": {
+      "source": "rounds/R14/tickets.md",
+      "verdict": "no",
+      "quote": "结果：不能"
+    },
+    "R14/H06": {
+      "source": "rounds/R14/tickets.md",
+      "verdict": "no",
+      "quote": "结果：不能"
+    },
+    "R14/H07": {
+      "source": "rounds/R14/tickets.md",
+      "verdict": "yes",
+      "quote": "结果：能"
+    },
+    "R15/H01": {
+      "source": "rounds/R15/tickets.md",
+      "verdict": "yes",
+      "quote": "结果：能"
+    },
+    "R15/H02": {
+      "source": "rounds/R15/tickets.md",
+      "verdict": "yes",
+      "quote": "结果：能"
+    },
+    "R15/H03": {
+      "source": "rounds/R15/tickets.md",
+      "verdict": "yes",
+      "quote": "结果：能"
+    },
+    "R15/H04": {
+      "source": "rounds/R15/tickets.md",
+      "verdict": "yes",
+      "quote": "结果：能"
+    },
+    "R15/H05": {
+      "source": "rounds/R15/tickets.md",
+      "verdict": "yes",
+      "quote": "结果：能"
+    },
+    "R15/H06": {
+      "source": "rounds/R15/tickets.md",
+      "verdict": "no",
+      "quote": "结果：不能"
+    },
+    "R15/H07": {
+      "source": "rounds/R15/tickets.md",
+      "verdict": "no",
+      "quote": "结果：不能"
     }
   },
   "task_decisions": {
@@ -1604,6 +1922,3687 @@
     "R05/C01": {
       "decision": "accept",
       "task_id": "task_47"
+    },
+    "R10/C01": {
+      "decision": "reject"
+    },
+    "R11/C01": {
+      "decision": "reject"
+    },
+    "R12/C01": {
+      "decision": "reject"
+    },
+    "R13/C01": {
+      "decision": "reject"
+    },
+    "R14/C01": {
+      "decision": "reject"
+    },
+    "R14/C03": {
+      "decision": "reject"
+    },
+    "R14/C04": {
+      "decision": "reject"
+    },
+    "R14/C06": {
+      "decision": "reject"
+    },
+    "R14/C09": {
+      "decision": "reject"
+    },
+    "R14/C10": {
+      "decision": "reject"
+    }
+  },
+  "scheduler": {
+    "opportunities": {
+      "object-transfer/task_47": {
+        "mode": "object-transfer",
+        "seed": "task_47",
+        "weight": 100
+      },
+      "object-transfer/task_01": {
+        "mode": "object-transfer",
+        "seed": "task_01",
+        "weight": 100
+      },
+      "object-transfer/task_03": {
+        "mode": "object-transfer",
+        "seed": "task_03",
+        "weight": 100
+      },
+      "object-transfer/task_06": {
+        "mode": "object-transfer",
+        "seed": "task_06",
+        "weight": 100
+      },
+      "object-transfer/task_45": {
+        "mode": "object-transfer",
+        "seed": "task_45",
+        "weight": 100
+      },
+      "object-transfer/task_09": {
+        "mode": "object-transfer",
+        "seed": "task_09",
+        "weight": 100
+      },
+      "object-transfer/task_15": {
+        "mode": "object-transfer",
+        "seed": "task_15",
+        "weight": 100
+      },
+      "object-transfer/task_05": {
+        "mode": "object-transfer",
+        "seed": "task_05",
+        "weight": 100
+      },
+      "object-transfer/task_46": {
+        "mode": "object-transfer",
+        "seed": "task_46",
+        "weight": 100
+      },
+      "object-transfer/task_08": {
+        "mode": "object-transfer",
+        "seed": "task_08",
+        "weight": 100
+      },
+      "object-transfer/task_02": {
+        "mode": "object-transfer",
+        "seed": "task_02",
+        "weight": 100
+      },
+      "capability-transfer/task_47": {
+        "mode": "capability-transfer",
+        "seed": "task_47",
+        "weight": 100
+      },
+      "capability-transfer/task_01": {
+        "mode": "capability-transfer",
+        "seed": "task_01",
+        "weight": 100
+      },
+      "capability-transfer/task_03": {
+        "mode": "capability-transfer",
+        "seed": "task_03",
+        "weight": 100
+      },
+      "capability-transfer/task_06": {
+        "mode": "capability-transfer",
+        "seed": "task_06",
+        "weight": 95
+      },
+      "capability-transfer/task_45": {
+        "mode": "capability-transfer",
+        "seed": "task_45",
+        "weight": 100
+      },
+      "capability-transfer/task_09": {
+        "mode": "capability-transfer",
+        "seed": "task_09",
+        "weight": 100
+      },
+      "capability-transfer/task_15": {
+        "mode": "capability-transfer",
+        "seed": "task_15",
+        "weight": 100
+      },
+      "capability-transfer/task_05": {
+        "mode": "capability-transfer",
+        "seed": "task_05",
+        "weight": 100
+      },
+      "capability-transfer/task_46": {
+        "mode": "capability-transfer",
+        "seed": "task_46",
+        "weight": 100
+      },
+      "capability-transfer/task_08": {
+        "mode": "capability-transfer",
+        "seed": "task_08",
+        "weight": 100
+      },
+      "capability-transfer/task_02": {
+        "mode": "capability-transfer",
+        "seed": "task_02",
+        "weight": 100
+      },
+      "scenario-intent/task_47": {
+        "mode": "scenario-intent",
+        "seed": "task_47",
+        "weight": 100
+      },
+      "scenario-intent/task_01": {
+        "mode": "scenario-intent",
+        "seed": "task_01",
+        "weight": 100
+      },
+      "scenario-intent/task_03": {
+        "mode": "scenario-intent",
+        "seed": "task_03",
+        "weight": 100
+      },
+      "scenario-intent/task_06": {
+        "mode": "scenario-intent",
+        "seed": "task_06",
+        "weight": 100
+      },
+      "scenario-intent/task_45": {
+        "mode": "scenario-intent",
+        "seed": "task_45",
+        "weight": 100
+      },
+      "scenario-intent/task_09": {
+        "mode": "scenario-intent",
+        "seed": "task_09",
+        "weight": 100
+      },
+      "scenario-intent/task_15": {
+        "mode": "scenario-intent",
+        "seed": "task_15",
+        "weight": 100
+      },
+      "scenario-intent/task_05": {
+        "mode": "scenario-intent",
+        "seed": "task_05",
+        "weight": 100
+      },
+      "scenario-intent/task_46": {
+        "mode": "scenario-intent",
+        "seed": "task_46",
+        "weight": 100
+      },
+      "scenario-intent/task_08": {
+        "mode": "scenario-intent",
+        "seed": "task_08",
+        "weight": 100
+      },
+      "scenario-intent/task_02": {
+        "mode": "scenario-intent",
+        "seed": "task_02",
+        "weight": 100
+      },
+      "task-to-path/task_47": {
+        "mode": "task-to-path",
+        "seed": "task_47",
+        "weight": 100
+      },
+      "task-to-path/task_01": {
+        "mode": "task-to-path",
+        "seed": "task_01",
+        "weight": 100
+      },
+      "task-to-path/task_03": {
+        "mode": "task-to-path",
+        "seed": "task_03",
+        "weight": 100
+      },
+      "task-to-path/task_06": {
+        "mode": "task-to-path",
+        "seed": "task_06",
+        "weight": 100
+      },
+      "task-to-path/task_45": {
+        "mode": "task-to-path",
+        "seed": "task_45",
+        "weight": 100
+      },
+      "task-to-path/task_09": {
+        "mode": "task-to-path",
+        "seed": "task_09",
+        "weight": 100
+      },
+      "task-to-path/task_15": {
+        "mode": "task-to-path",
+        "seed": "task_15",
+        "weight": 100
+      },
+      "task-to-path/task_05": {
+        "mode": "task-to-path",
+        "seed": "task_05",
+        "weight": 100
+      },
+      "task-to-path/task_46": {
+        "mode": "task-to-path",
+        "seed": "task_46",
+        "weight": 100
+      },
+      "task-to-path/task_08": {
+        "mode": "task-to-path",
+        "seed": "task_08",
+        "weight": 100
+      },
+      "task-to-path/task_02": {
+        "mode": "task-to-path",
+        "seed": "task_02",
+        "weight": 100
+      },
+      "capability-to-task/66baa8421c5a01553627": {
+        "mode": "capability-to-task",
+        "seed": "66baa8421c5a01553627",
+        "weight": 100
+      },
+      "capability-to-task/cce1cc9609f446ce049f": {
+        "mode": "capability-to-task",
+        "seed": "cce1cc9609f446ce049f",
+        "weight": 100
+      },
+      "capability-to-task/ca60b31560b8b44214ee": {
+        "mode": "capability-to-task",
+        "seed": "ca60b31560b8b44214ee",
+        "weight": 100
+      },
+      "capability-to-task/3fe76e1bbe54fbe646ef": {
+        "mode": "capability-to-task",
+        "seed": "3fe76e1bbe54fbe646ef",
+        "weight": 100
+      },
+      "capability-to-task/28e833b35f23a72a0346": {
+        "mode": "capability-to-task",
+        "seed": "28e833b35f23a72a0346",
+        "weight": 100
+      },
+      "capability-to-task/fe6345237e18f182f345": {
+        "mode": "capability-to-task",
+        "seed": "fe6345237e18f182f345",
+        "weight": 100
+      },
+      "capability-to-task/774877487503dc3a259f": {
+        "mode": "capability-to-task",
+        "seed": "774877487503dc3a259f",
+        "weight": 100
+      },
+      "capability-to-task/d998baf8b05a39baac06": {
+        "mode": "capability-to-task",
+        "seed": "d998baf8b05a39baac06",
+        "weight": 100
+      },
+      "capability-to-task/fe01a4d4504629817c23": {
+        "mode": "capability-to-task",
+        "seed": "fe01a4d4504629817c23",
+        "weight": 100
+      },
+      "capability-to-task/4436e3cbcb2f6a614dec": {
+        "mode": "capability-to-task",
+        "seed": "4436e3cbcb2f6a614dec",
+        "weight": 100
+      },
+      "capability-to-task/3ac77153da21bc810303": {
+        "mode": "capability-to-task",
+        "seed": "3ac77153da21bc810303",
+        "weight": 100
+      },
+      "capability-to-task/6d5b91c84b2f11091110": {
+        "mode": "capability-to-task",
+        "seed": "6d5b91c84b2f11091110",
+        "weight": 100
+      },
+      "capability-to-task/f2f5c02a82f46f463be8": {
+        "mode": "capability-to-task",
+        "seed": "f2f5c02a82f46f463be8",
+        "weight": 100
+      },
+      "capability-to-task/a89e9c1475f3bb6cb00f": {
+        "mode": "capability-to-task",
+        "seed": "a89e9c1475f3bb6cb00f",
+        "weight": 100
+      },
+      "capability-to-task/69f547f484dbb5a1ca45": {
+        "mode": "capability-to-task",
+        "seed": "69f547f484dbb5a1ca45",
+        "weight": 100
+      },
+      "capability-to-task/45c88d82070de7f48a72": {
+        "mode": "capability-to-task",
+        "seed": "45c88d82070de7f48a72",
+        "weight": 100
+      },
+      "capability-to-task/43d70b9700a5bfa2ff3f": {
+        "mode": "capability-to-task",
+        "seed": "43d70b9700a5bfa2ff3f",
+        "weight": 100
+      },
+      "capability-to-task/def40da3e7dfbfc023d9": {
+        "mode": "capability-to-task",
+        "seed": "def40da3e7dfbfc023d9",
+        "weight": 100
+      },
+      "capability-to-task/d704cc6893be9ba4cec9": {
+        "mode": "capability-to-task",
+        "seed": "d704cc6893be9ba4cec9",
+        "weight": 100
+      },
+      "capability-to-task/1198be8d003b625bdeb6": {
+        "mode": "capability-to-task",
+        "seed": "1198be8d003b625bdeb6",
+        "weight": 50
+      },
+      "capability-to-task/4adb16893ad59ecfe878": {
+        "mode": "capability-to-task",
+        "seed": "4adb16893ad59ecfe878",
+        "weight": 100
+      },
+      "capability-to-task/bfa032634cf7e7cd7625": {
+        "mode": "capability-to-task",
+        "seed": "bfa032634cf7e7cd7625",
+        "weight": 100
+      },
+      "capability-to-task/5742e876f53b3fafaee9": {
+        "mode": "capability-to-task",
+        "seed": "5742e876f53b3fafaee9",
+        "weight": 100
+      },
+      "capability-to-task/57b9fe292df1dead113e": {
+        "mode": "capability-to-task",
+        "seed": "57b9fe292df1dead113e",
+        "weight": 100
+      },
+      "capability-to-task/2a795aa97f96c9a8a1bc": {
+        "mode": "capability-to-task",
+        "seed": "2a795aa97f96c9a8a1bc",
+        "weight": 100
+      },
+      "capability-to-task/e78827156873063a9791": {
+        "mode": "capability-to-task",
+        "seed": "e78827156873063a9791",
+        "weight": 100
+      },
+      "capability-to-task/2a1b72bd64896e279e96": {
+        "mode": "capability-to-task",
+        "seed": "2a1b72bd64896e279e96",
+        "weight": 100
+      },
+      "capability-to-path/66baa8421c5a01553627": {
+        "mode": "capability-to-path",
+        "seed": "66baa8421c5a01553627",
+        "weight": 100
+      },
+      "capability-to-path/cce1cc9609f446ce049f": {
+        "mode": "capability-to-path",
+        "seed": "cce1cc9609f446ce049f",
+        "weight": 100
+      },
+      "capability-to-path/ca60b31560b8b44214ee": {
+        "mode": "capability-to-path",
+        "seed": "ca60b31560b8b44214ee",
+        "weight": 100
+      },
+      "capability-to-path/3fe76e1bbe54fbe646ef": {
+        "mode": "capability-to-path",
+        "seed": "3fe76e1bbe54fbe646ef",
+        "weight": 100
+      },
+      "capability-to-path/28e833b35f23a72a0346": {
+        "mode": "capability-to-path",
+        "seed": "28e833b35f23a72a0346",
+        "weight": 100
+      },
+      "capability-to-path/fe6345237e18f182f345": {
+        "mode": "capability-to-path",
+        "seed": "fe6345237e18f182f345",
+        "weight": 100
+      },
+      "capability-to-path/774877487503dc3a259f": {
+        "mode": "capability-to-path",
+        "seed": "774877487503dc3a259f",
+        "weight": 100
+      },
+      "capability-to-path/d998baf8b05a39baac06": {
+        "mode": "capability-to-path",
+        "seed": "d998baf8b05a39baac06",
+        "weight": 100
+      },
+      "capability-to-path/fe01a4d4504629817c23": {
+        "mode": "capability-to-path",
+        "seed": "fe01a4d4504629817c23",
+        "weight": 100
+      },
+      "capability-to-path/4436e3cbcb2f6a614dec": {
+        "mode": "capability-to-path",
+        "seed": "4436e3cbcb2f6a614dec",
+        "weight": 100
+      },
+      "capability-to-path/3ac77153da21bc810303": {
+        "mode": "capability-to-path",
+        "seed": "3ac77153da21bc810303",
+        "weight": 100
+      },
+      "capability-to-path/6d5b91c84b2f11091110": {
+        "mode": "capability-to-path",
+        "seed": "6d5b91c84b2f11091110",
+        "weight": 100
+      },
+      "capability-to-path/f2f5c02a82f46f463be8": {
+        "mode": "capability-to-path",
+        "seed": "f2f5c02a82f46f463be8",
+        "weight": 100
+      },
+      "capability-to-path/a89e9c1475f3bb6cb00f": {
+        "mode": "capability-to-path",
+        "seed": "a89e9c1475f3bb6cb00f",
+        "weight": 100
+      },
+      "capability-to-path/69f547f484dbb5a1ca45": {
+        "mode": "capability-to-path",
+        "seed": "69f547f484dbb5a1ca45",
+        "weight": 100
+      },
+      "capability-to-path/45c88d82070de7f48a72": {
+        "mode": "capability-to-path",
+        "seed": "45c88d82070de7f48a72",
+        "weight": 100
+      },
+      "capability-to-path/43d70b9700a5bfa2ff3f": {
+        "mode": "capability-to-path",
+        "seed": "43d70b9700a5bfa2ff3f",
+        "weight": 100
+      },
+      "capability-to-path/def40da3e7dfbfc023d9": {
+        "mode": "capability-to-path",
+        "seed": "def40da3e7dfbfc023d9",
+        "weight": 100
+      },
+      "capability-to-path/d704cc6893be9ba4cec9": {
+        "mode": "capability-to-path",
+        "seed": "d704cc6893be9ba4cec9",
+        "weight": 100
+      },
+      "capability-to-path/1198be8d003b625bdeb6": {
+        "mode": "capability-to-path",
+        "seed": "1198be8d003b625bdeb6",
+        "weight": 100
+      },
+      "capability-to-path/4adb16893ad59ecfe878": {
+        "mode": "capability-to-path",
+        "seed": "4adb16893ad59ecfe878",
+        "weight": 100
+      },
+      "capability-to-path/bfa032634cf7e7cd7625": {
+        "mode": "capability-to-path",
+        "seed": "bfa032634cf7e7cd7625",
+        "weight": 100
+      },
+      "capability-to-path/5742e876f53b3fafaee9": {
+        "mode": "capability-to-path",
+        "seed": "5742e876f53b3fafaee9",
+        "weight": 100
+      },
+      "capability-to-path/57b9fe292df1dead113e": {
+        "mode": "capability-to-path",
+        "seed": "57b9fe292df1dead113e",
+        "weight": 100
+      },
+      "capability-to-path/2a795aa97f96c9a8a1bc": {
+        "mode": "capability-to-path",
+        "seed": "2a795aa97f96c9a8a1bc",
+        "weight": 100
+      },
+      "capability-to-path/e78827156873063a9791": {
+        "mode": "capability-to-path",
+        "seed": "e78827156873063a9791",
+        "weight": 100
+      },
+      "capability-to-path/2a1b72bd64896e279e96": {
+        "mode": "capability-to-path",
+        "seed": "2a1b72bd64896e279e96",
+        "weight": 100
+      },
+      "capability-to-task/b800c0a4913e8b670b46": {
+        "mode": "capability-to-task",
+        "seed": "b800c0a4913e8b670b46",
+        "weight": 100
+      },
+      "capability-to-task/2f5e213e5d71ab44a806": {
+        "mode": "capability-to-task",
+        "seed": "2f5e213e5d71ab44a806",
+        "weight": 100
+      },
+      "capability-to-task/e01699e2aac2255ad3fb": {
+        "mode": "capability-to-task",
+        "seed": "e01699e2aac2255ad3fb",
+        "weight": 100
+      },
+      "capability-to-task/ee9516be9760f11436f1": {
+        "mode": "capability-to-task",
+        "seed": "ee9516be9760f11436f1",
+        "weight": 100
+      },
+      "capability-to-path/b800c0a4913e8b670b46": {
+        "mode": "capability-to-path",
+        "seed": "b800c0a4913e8b670b46",
+        "weight": 100
+      },
+      "capability-to-path/2f5e213e5d71ab44a806": {
+        "mode": "capability-to-path",
+        "seed": "2f5e213e5d71ab44a806",
+        "weight": 100
+      },
+      "capability-to-path/e01699e2aac2255ad3fb": {
+        "mode": "capability-to-path",
+        "seed": "e01699e2aac2255ad3fb",
+        "weight": 100
+      },
+      "capability-to-path/ee9516be9760f11436f1": {
+        "mode": "capability-to-path",
+        "seed": "ee9516be9760f11436f1",
+        "weight": 100
+      },
+      "object-transfer/task_28": {
+        "mode": "object-transfer",
+        "seed": "task_28",
+        "weight": 100
+      },
+      "capability-transfer/task_28": {
+        "mode": "capability-transfer",
+        "seed": "task_28",
+        "weight": 100
+      },
+      "scenario-intent/task_28": {
+        "mode": "scenario-intent",
+        "seed": "task_28",
+        "weight": 100
+      },
+      "task-to-path/task_28": {
+        "mode": "task-to-path",
+        "seed": "task_28",
+        "weight": 100
+      },
+      "capability-to-task/7a5732369e961d0d5491": {
+        "mode": "capability-to-task",
+        "seed": "7a5732369e961d0d5491",
+        "weight": 100
+      },
+      "capability-to-task/00f39573703f31c51ab8": {
+        "mode": "capability-to-task",
+        "seed": "00f39573703f31c51ab8",
+        "weight": 100
+      },
+      "capability-to-task/e0da6c6a643ac1b284cd": {
+        "mode": "capability-to-task",
+        "seed": "e0da6c6a643ac1b284cd",
+        "weight": 100
+      },
+      "capability-to-task/b27bceb0461924e9194b": {
+        "mode": "capability-to-task",
+        "seed": "b27bceb0461924e9194b",
+        "weight": 100
+      },
+      "capability-to-task/140b76ee6a9f01315f91": {
+        "mode": "capability-to-task",
+        "seed": "140b76ee6a9f01315f91",
+        "weight": 100
+      },
+      "capability-to-path/7a5732369e961d0d5491": {
+        "mode": "capability-to-path",
+        "seed": "7a5732369e961d0d5491",
+        "weight": 100
+      },
+      "capability-to-path/00f39573703f31c51ab8": {
+        "mode": "capability-to-path",
+        "seed": "00f39573703f31c51ab8",
+        "weight": 100
+      },
+      "capability-to-path/e0da6c6a643ac1b284cd": {
+        "mode": "capability-to-path",
+        "seed": "e0da6c6a643ac1b284cd",
+        "weight": 100
+      },
+      "capability-to-path/b27bceb0461924e9194b": {
+        "mode": "capability-to-path",
+        "seed": "b27bceb0461924e9194b",
+        "weight": 100
+      },
+      "capability-to-path/140b76ee6a9f01315f91": {
+        "mode": "capability-to-path",
+        "seed": "140b76ee6a9f01315f91",
+        "weight": 100
+      },
+      "object-transfer/task_12": {
+        "mode": "object-transfer",
+        "seed": "task_12",
+        "weight": 100
+      },
+      "capability-transfer/task_12": {
+        "mode": "capability-transfer",
+        "seed": "task_12",
+        "weight": 100
+      },
+      "scenario-intent/task_12": {
+        "mode": "scenario-intent",
+        "seed": "task_12",
+        "weight": 100
+      },
+      "task-to-path/task_12": {
+        "mode": "task-to-path",
+        "seed": "task_12",
+        "weight": 100
+      },
+      "object-transfer/task_31": {
+        "mode": "object-transfer",
+        "seed": "task_31",
+        "weight": 100
+      },
+      "capability-transfer/task_31": {
+        "mode": "capability-transfer",
+        "seed": "task_31",
+        "weight": 100
+      },
+      "scenario-intent/task_31": {
+        "mode": "scenario-intent",
+        "seed": "task_31",
+        "weight": 100
+      },
+      "task-to-path/task_31": {
+        "mode": "task-to-path",
+        "seed": "task_31",
+        "weight": 100
+      },
+      "object-transfer/task_32": {
+        "mode": "object-transfer",
+        "seed": "task_32",
+        "weight": 100
+      },
+      "capability-transfer/task_32": {
+        "mode": "capability-transfer",
+        "seed": "task_32",
+        "weight": 100
+      },
+      "scenario-intent/task_32": {
+        "mode": "scenario-intent",
+        "seed": "task_32",
+        "weight": 100
+      },
+      "task-to-path/task_32": {
+        "mode": "task-to-path",
+        "seed": "task_32",
+        "weight": 100
+      }
+    },
+    "batches": {
+      "R14": {
+        "random_seed": "42",
+        "budget": 6,
+        "pool": [
+          {
+            "opportunity": "capability-to-path/1198be8d003b625bdeb6",
+            "mode": "capability-to-path",
+            "seed": "1198be8d003b625bdeb6",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/28e833b35f23a72a0346",
+            "mode": "capability-to-path",
+            "seed": "28e833b35f23a72a0346",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/2a1b72bd64896e279e96",
+            "mode": "capability-to-path",
+            "seed": "2a1b72bd64896e279e96",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/2a795aa97f96c9a8a1bc",
+            "mode": "capability-to-path",
+            "seed": "2a795aa97f96c9a8a1bc",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/3ac77153da21bc810303",
+            "mode": "capability-to-path",
+            "seed": "3ac77153da21bc810303",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/3fe76e1bbe54fbe646ef",
+            "mode": "capability-to-path",
+            "seed": "3fe76e1bbe54fbe646ef",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/43d70b9700a5bfa2ff3f",
+            "mode": "capability-to-path",
+            "seed": "43d70b9700a5bfa2ff3f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/4436e3cbcb2f6a614dec",
+            "mode": "capability-to-path",
+            "seed": "4436e3cbcb2f6a614dec",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/45c88d82070de7f48a72",
+            "mode": "capability-to-path",
+            "seed": "45c88d82070de7f48a72",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/4adb16893ad59ecfe878",
+            "mode": "capability-to-path",
+            "seed": "4adb16893ad59ecfe878",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/5742e876f53b3fafaee9",
+            "mode": "capability-to-path",
+            "seed": "5742e876f53b3fafaee9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/57b9fe292df1dead113e",
+            "mode": "capability-to-path",
+            "seed": "57b9fe292df1dead113e",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/66baa8421c5a01553627",
+            "mode": "capability-to-path",
+            "seed": "66baa8421c5a01553627",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/69f547f484dbb5a1ca45",
+            "mode": "capability-to-path",
+            "seed": "69f547f484dbb5a1ca45",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/6d5b91c84b2f11091110",
+            "mode": "capability-to-path",
+            "seed": "6d5b91c84b2f11091110",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/774877487503dc3a259f",
+            "mode": "capability-to-path",
+            "seed": "774877487503dc3a259f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/a89e9c1475f3bb6cb00f",
+            "mode": "capability-to-path",
+            "seed": "a89e9c1475f3bb6cb00f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/bfa032634cf7e7cd7625",
+            "mode": "capability-to-path",
+            "seed": "bfa032634cf7e7cd7625",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/ca60b31560b8b44214ee",
+            "mode": "capability-to-path",
+            "seed": "ca60b31560b8b44214ee",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/cce1cc9609f446ce049f",
+            "mode": "capability-to-path",
+            "seed": "cce1cc9609f446ce049f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/d704cc6893be9ba4cec9",
+            "mode": "capability-to-path",
+            "seed": "d704cc6893be9ba4cec9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/d998baf8b05a39baac06",
+            "mode": "capability-to-path",
+            "seed": "d998baf8b05a39baac06",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/def40da3e7dfbfc023d9",
+            "mode": "capability-to-path",
+            "seed": "def40da3e7dfbfc023d9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/e78827156873063a9791",
+            "mode": "capability-to-path",
+            "seed": "e78827156873063a9791",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/f2f5c02a82f46f463be8",
+            "mode": "capability-to-path",
+            "seed": "f2f5c02a82f46f463be8",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/fe01a4d4504629817c23",
+            "mode": "capability-to-path",
+            "seed": "fe01a4d4504629817c23",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/fe6345237e18f182f345",
+            "mode": "capability-to-path",
+            "seed": "fe6345237e18f182f345",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/1198be8d003b625bdeb6",
+            "mode": "capability-to-task",
+            "seed": "1198be8d003b625bdeb6",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/28e833b35f23a72a0346",
+            "mode": "capability-to-task",
+            "seed": "28e833b35f23a72a0346",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/2a1b72bd64896e279e96",
+            "mode": "capability-to-task",
+            "seed": "2a1b72bd64896e279e96",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/2a795aa97f96c9a8a1bc",
+            "mode": "capability-to-task",
+            "seed": "2a795aa97f96c9a8a1bc",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/3ac77153da21bc810303",
+            "mode": "capability-to-task",
+            "seed": "3ac77153da21bc810303",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/3fe76e1bbe54fbe646ef",
+            "mode": "capability-to-task",
+            "seed": "3fe76e1bbe54fbe646ef",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/43d70b9700a5bfa2ff3f",
+            "mode": "capability-to-task",
+            "seed": "43d70b9700a5bfa2ff3f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/4436e3cbcb2f6a614dec",
+            "mode": "capability-to-task",
+            "seed": "4436e3cbcb2f6a614dec",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/45c88d82070de7f48a72",
+            "mode": "capability-to-task",
+            "seed": "45c88d82070de7f48a72",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/4adb16893ad59ecfe878",
+            "mode": "capability-to-task",
+            "seed": "4adb16893ad59ecfe878",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/5742e876f53b3fafaee9",
+            "mode": "capability-to-task",
+            "seed": "5742e876f53b3fafaee9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/57b9fe292df1dead113e",
+            "mode": "capability-to-task",
+            "seed": "57b9fe292df1dead113e",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/66baa8421c5a01553627",
+            "mode": "capability-to-task",
+            "seed": "66baa8421c5a01553627",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/69f547f484dbb5a1ca45",
+            "mode": "capability-to-task",
+            "seed": "69f547f484dbb5a1ca45",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/6d5b91c84b2f11091110",
+            "mode": "capability-to-task",
+            "seed": "6d5b91c84b2f11091110",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/774877487503dc3a259f",
+            "mode": "capability-to-task",
+            "seed": "774877487503dc3a259f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/a89e9c1475f3bb6cb00f",
+            "mode": "capability-to-task",
+            "seed": "a89e9c1475f3bb6cb00f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/bfa032634cf7e7cd7625",
+            "mode": "capability-to-task",
+            "seed": "bfa032634cf7e7cd7625",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/ca60b31560b8b44214ee",
+            "mode": "capability-to-task",
+            "seed": "ca60b31560b8b44214ee",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/cce1cc9609f446ce049f",
+            "mode": "capability-to-task",
+            "seed": "cce1cc9609f446ce049f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/d704cc6893be9ba4cec9",
+            "mode": "capability-to-task",
+            "seed": "d704cc6893be9ba4cec9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/d998baf8b05a39baac06",
+            "mode": "capability-to-task",
+            "seed": "d998baf8b05a39baac06",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/def40da3e7dfbfc023d9",
+            "mode": "capability-to-task",
+            "seed": "def40da3e7dfbfc023d9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/e78827156873063a9791",
+            "mode": "capability-to-task",
+            "seed": "e78827156873063a9791",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/f2f5c02a82f46f463be8",
+            "mode": "capability-to-task",
+            "seed": "f2f5c02a82f46f463be8",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/fe01a4d4504629817c23",
+            "mode": "capability-to-task",
+            "seed": "fe01a4d4504629817c23",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/fe6345237e18f182f345",
+            "mode": "capability-to-task",
+            "seed": "fe6345237e18f182f345",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_01",
+            "mode": "capability-transfer",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_02",
+            "mode": "capability-transfer",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_03",
+            "mode": "capability-transfer",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_05",
+            "mode": "capability-transfer",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_06",
+            "mode": "capability-transfer",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_08",
+            "mode": "capability-transfer",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_09",
+            "mode": "capability-transfer",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_15",
+            "mode": "capability-transfer",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_45",
+            "mode": "capability-transfer",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_46",
+            "mode": "capability-transfer",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_47",
+            "mode": "capability-transfer",
+            "seed": "task_47",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_01",
+            "mode": "object-transfer",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_02",
+            "mode": "object-transfer",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_03",
+            "mode": "object-transfer",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_05",
+            "mode": "object-transfer",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_06",
+            "mode": "object-transfer",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_08",
+            "mode": "object-transfer",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_09",
+            "mode": "object-transfer",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_15",
+            "mode": "object-transfer",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_45",
+            "mode": "object-transfer",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_46",
+            "mode": "object-transfer",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_47",
+            "mode": "object-transfer",
+            "seed": "task_47",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_01",
+            "mode": "scenario-intent",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_02",
+            "mode": "scenario-intent",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_03",
+            "mode": "scenario-intent",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_05",
+            "mode": "scenario-intent",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_06",
+            "mode": "scenario-intent",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_08",
+            "mode": "scenario-intent",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_09",
+            "mode": "scenario-intent",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_15",
+            "mode": "scenario-intent",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_45",
+            "mode": "scenario-intent",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_46",
+            "mode": "scenario-intent",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_47",
+            "mode": "scenario-intent",
+            "seed": "task_47",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_01",
+            "mode": "task-to-path",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_02",
+            "mode": "task-to-path",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_03",
+            "mode": "task-to-path",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_05",
+            "mode": "task-to-path",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_06",
+            "mode": "task-to-path",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_08",
+            "mode": "task-to-path",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_09",
+            "mode": "task-to-path",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_15",
+            "mode": "task-to-path",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_45",
+            "mode": "task-to-path",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_46",
+            "mode": "task-to-path",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_47",
+            "mode": "task-to-path",
+            "seed": "task_47",
+            "weight": 100
+          }
+        ],
+        "jobs": [
+          {
+            "opportunity": "capability-to-task/cce1cc9609f446ce049f",
+            "mode": "capability-to-task",
+            "seed": "cce1cc9609f446ce049f",
+            "weight": 100,
+            "id": "E01",
+            "status": "waiting",
+            "candidate_ids": [
+              "C01",
+              "C02"
+            ]
+          },
+          {
+            "opportunity": "capability-transfer/task_45",
+            "mode": "capability-transfer",
+            "seed": "task_45",
+            "weight": 100,
+            "id": "E02",
+            "status": "settled",
+            "candidate_ids": [
+              "C03",
+              "C04",
+              "C05"
+            ],
+            "results": {
+              "C03": "reject",
+              "C04": "reject",
+              "C05": "capability_failed"
+            },
+            "weight_before": 100,
+            "weight_after": 100
+          },
+          {
+            "opportunity": "capability-to-task/1198be8d003b625bdeb6",
+            "mode": "capability-to-task",
+            "seed": "1198be8d003b625bdeb6",
+            "weight": 100,
+            "id": "E03",
+            "status": "settled",
+            "candidate_ids": [
+              "C06"
+            ],
+            "results": {
+              "C06": "reject"
+            },
+            "weight_before": 100,
+            "weight_after": 50
+          },
+          {
+            "opportunity": "task-to-path/task_06",
+            "mode": "task-to-path",
+            "seed": "task_06",
+            "weight": 100,
+            "id": "E04",
+            "status": "settled",
+            "candidate_ids": [
+              "C07"
+            ],
+            "results": {
+              "C07": "capability_failed"
+            },
+            "weight_before": 100,
+            "weight_after": 100
+          },
+          {
+            "opportunity": "capability-to-path/4adb16893ad59ecfe878",
+            "mode": "capability-to-path",
+            "seed": "4adb16893ad59ecfe878",
+            "weight": 100,
+            "id": "E05",
+            "status": "settled",
+            "candidate_ids": [
+              "C08"
+            ],
+            "results": {
+              "C08": "adopt"
+            },
+            "weight_before": 100,
+            "weight_after": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_06",
+            "mode": "capability-transfer",
+            "seed": "task_06",
+            "weight": 100,
+            "id": "E06",
+            "status": "settled",
+            "candidate_ids": [
+              "C09",
+              "C10"
+            ],
+            "results": {
+              "C09": "reject",
+              "C10": "reject"
+            },
+            "weight_before": 100,
+            "weight_after": 50
+          }
+        ],
+        "published": true
+      },
+      "R15": {
+        "random_seed": "R15",
+        "budget": 4,
+        "pool": [
+          {
+            "opportunity": "capability-to-path/1198be8d003b625bdeb6",
+            "mode": "capability-to-path",
+            "seed": "1198be8d003b625bdeb6",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/28e833b35f23a72a0346",
+            "mode": "capability-to-path",
+            "seed": "28e833b35f23a72a0346",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/2a1b72bd64896e279e96",
+            "mode": "capability-to-path",
+            "seed": "2a1b72bd64896e279e96",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/2a795aa97f96c9a8a1bc",
+            "mode": "capability-to-path",
+            "seed": "2a795aa97f96c9a8a1bc",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/2f5e213e5d71ab44a806",
+            "mode": "capability-to-path",
+            "seed": "2f5e213e5d71ab44a806",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/3ac77153da21bc810303",
+            "mode": "capability-to-path",
+            "seed": "3ac77153da21bc810303",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/3fe76e1bbe54fbe646ef",
+            "mode": "capability-to-path",
+            "seed": "3fe76e1bbe54fbe646ef",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/43d70b9700a5bfa2ff3f",
+            "mode": "capability-to-path",
+            "seed": "43d70b9700a5bfa2ff3f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/4436e3cbcb2f6a614dec",
+            "mode": "capability-to-path",
+            "seed": "4436e3cbcb2f6a614dec",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/45c88d82070de7f48a72",
+            "mode": "capability-to-path",
+            "seed": "45c88d82070de7f48a72",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/4adb16893ad59ecfe878",
+            "mode": "capability-to-path",
+            "seed": "4adb16893ad59ecfe878",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/5742e876f53b3fafaee9",
+            "mode": "capability-to-path",
+            "seed": "5742e876f53b3fafaee9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/57b9fe292df1dead113e",
+            "mode": "capability-to-path",
+            "seed": "57b9fe292df1dead113e",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/66baa8421c5a01553627",
+            "mode": "capability-to-path",
+            "seed": "66baa8421c5a01553627",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/69f547f484dbb5a1ca45",
+            "mode": "capability-to-path",
+            "seed": "69f547f484dbb5a1ca45",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/6d5b91c84b2f11091110",
+            "mode": "capability-to-path",
+            "seed": "6d5b91c84b2f11091110",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/774877487503dc3a259f",
+            "mode": "capability-to-path",
+            "seed": "774877487503dc3a259f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/a89e9c1475f3bb6cb00f",
+            "mode": "capability-to-path",
+            "seed": "a89e9c1475f3bb6cb00f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/b800c0a4913e8b670b46",
+            "mode": "capability-to-path",
+            "seed": "b800c0a4913e8b670b46",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/bfa032634cf7e7cd7625",
+            "mode": "capability-to-path",
+            "seed": "bfa032634cf7e7cd7625",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/ca60b31560b8b44214ee",
+            "mode": "capability-to-path",
+            "seed": "ca60b31560b8b44214ee",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/cce1cc9609f446ce049f",
+            "mode": "capability-to-path",
+            "seed": "cce1cc9609f446ce049f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/d704cc6893be9ba4cec9",
+            "mode": "capability-to-path",
+            "seed": "d704cc6893be9ba4cec9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/d998baf8b05a39baac06",
+            "mode": "capability-to-path",
+            "seed": "d998baf8b05a39baac06",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/def40da3e7dfbfc023d9",
+            "mode": "capability-to-path",
+            "seed": "def40da3e7dfbfc023d9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/e01699e2aac2255ad3fb",
+            "mode": "capability-to-path",
+            "seed": "e01699e2aac2255ad3fb",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/e78827156873063a9791",
+            "mode": "capability-to-path",
+            "seed": "e78827156873063a9791",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/ee9516be9760f11436f1",
+            "mode": "capability-to-path",
+            "seed": "ee9516be9760f11436f1",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/f2f5c02a82f46f463be8",
+            "mode": "capability-to-path",
+            "seed": "f2f5c02a82f46f463be8",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/fe01a4d4504629817c23",
+            "mode": "capability-to-path",
+            "seed": "fe01a4d4504629817c23",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/fe6345237e18f182f345",
+            "mode": "capability-to-path",
+            "seed": "fe6345237e18f182f345",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/1198be8d003b625bdeb6",
+            "mode": "capability-to-task",
+            "seed": "1198be8d003b625bdeb6",
+            "weight": 50
+          },
+          {
+            "opportunity": "capability-to-task/28e833b35f23a72a0346",
+            "mode": "capability-to-task",
+            "seed": "28e833b35f23a72a0346",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/2a1b72bd64896e279e96",
+            "mode": "capability-to-task",
+            "seed": "2a1b72bd64896e279e96",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/2a795aa97f96c9a8a1bc",
+            "mode": "capability-to-task",
+            "seed": "2a795aa97f96c9a8a1bc",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/2f5e213e5d71ab44a806",
+            "mode": "capability-to-task",
+            "seed": "2f5e213e5d71ab44a806",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/3ac77153da21bc810303",
+            "mode": "capability-to-task",
+            "seed": "3ac77153da21bc810303",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/3fe76e1bbe54fbe646ef",
+            "mode": "capability-to-task",
+            "seed": "3fe76e1bbe54fbe646ef",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/43d70b9700a5bfa2ff3f",
+            "mode": "capability-to-task",
+            "seed": "43d70b9700a5bfa2ff3f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/4436e3cbcb2f6a614dec",
+            "mode": "capability-to-task",
+            "seed": "4436e3cbcb2f6a614dec",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/45c88d82070de7f48a72",
+            "mode": "capability-to-task",
+            "seed": "45c88d82070de7f48a72",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/4adb16893ad59ecfe878",
+            "mode": "capability-to-task",
+            "seed": "4adb16893ad59ecfe878",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/5742e876f53b3fafaee9",
+            "mode": "capability-to-task",
+            "seed": "5742e876f53b3fafaee9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/57b9fe292df1dead113e",
+            "mode": "capability-to-task",
+            "seed": "57b9fe292df1dead113e",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/66baa8421c5a01553627",
+            "mode": "capability-to-task",
+            "seed": "66baa8421c5a01553627",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/69f547f484dbb5a1ca45",
+            "mode": "capability-to-task",
+            "seed": "69f547f484dbb5a1ca45",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/6d5b91c84b2f11091110",
+            "mode": "capability-to-task",
+            "seed": "6d5b91c84b2f11091110",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/774877487503dc3a259f",
+            "mode": "capability-to-task",
+            "seed": "774877487503dc3a259f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/a89e9c1475f3bb6cb00f",
+            "mode": "capability-to-task",
+            "seed": "a89e9c1475f3bb6cb00f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/b800c0a4913e8b670b46",
+            "mode": "capability-to-task",
+            "seed": "b800c0a4913e8b670b46",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/bfa032634cf7e7cd7625",
+            "mode": "capability-to-task",
+            "seed": "bfa032634cf7e7cd7625",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/ca60b31560b8b44214ee",
+            "mode": "capability-to-task",
+            "seed": "ca60b31560b8b44214ee",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/d704cc6893be9ba4cec9",
+            "mode": "capability-to-task",
+            "seed": "d704cc6893be9ba4cec9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/d998baf8b05a39baac06",
+            "mode": "capability-to-task",
+            "seed": "d998baf8b05a39baac06",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/def40da3e7dfbfc023d9",
+            "mode": "capability-to-task",
+            "seed": "def40da3e7dfbfc023d9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/e01699e2aac2255ad3fb",
+            "mode": "capability-to-task",
+            "seed": "e01699e2aac2255ad3fb",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/e78827156873063a9791",
+            "mode": "capability-to-task",
+            "seed": "e78827156873063a9791",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/ee9516be9760f11436f1",
+            "mode": "capability-to-task",
+            "seed": "ee9516be9760f11436f1",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/f2f5c02a82f46f463be8",
+            "mode": "capability-to-task",
+            "seed": "f2f5c02a82f46f463be8",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/fe01a4d4504629817c23",
+            "mode": "capability-to-task",
+            "seed": "fe01a4d4504629817c23",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/fe6345237e18f182f345",
+            "mode": "capability-to-task",
+            "seed": "fe6345237e18f182f345",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_01",
+            "mode": "capability-transfer",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_02",
+            "mode": "capability-transfer",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_03",
+            "mode": "capability-transfer",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_05",
+            "mode": "capability-transfer",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_06",
+            "mode": "capability-transfer",
+            "seed": "task_06",
+            "weight": 70
+          },
+          {
+            "opportunity": "capability-transfer/task_08",
+            "mode": "capability-transfer",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_09",
+            "mode": "capability-transfer",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_15",
+            "mode": "capability-transfer",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_28",
+            "mode": "capability-transfer",
+            "seed": "task_28",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_45",
+            "mode": "capability-transfer",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_46",
+            "mode": "capability-transfer",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_47",
+            "mode": "capability-transfer",
+            "seed": "task_47",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_01",
+            "mode": "object-transfer",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_02",
+            "mode": "object-transfer",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_03",
+            "mode": "object-transfer",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_05",
+            "mode": "object-transfer",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_06",
+            "mode": "object-transfer",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_08",
+            "mode": "object-transfer",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_09",
+            "mode": "object-transfer",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_15",
+            "mode": "object-transfer",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_28",
+            "mode": "object-transfer",
+            "seed": "task_28",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_45",
+            "mode": "object-transfer",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_46",
+            "mode": "object-transfer",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_47",
+            "mode": "object-transfer",
+            "seed": "task_47",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_01",
+            "mode": "scenario-intent",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_02",
+            "mode": "scenario-intent",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_03",
+            "mode": "scenario-intent",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_05",
+            "mode": "scenario-intent",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_06",
+            "mode": "scenario-intent",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_08",
+            "mode": "scenario-intent",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_09",
+            "mode": "scenario-intent",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_15",
+            "mode": "scenario-intent",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_28",
+            "mode": "scenario-intent",
+            "seed": "task_28",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_45",
+            "mode": "scenario-intent",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_46",
+            "mode": "scenario-intent",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_47",
+            "mode": "scenario-intent",
+            "seed": "task_47",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_01",
+            "mode": "task-to-path",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_02",
+            "mode": "task-to-path",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_03",
+            "mode": "task-to-path",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_05",
+            "mode": "task-to-path",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_06",
+            "mode": "task-to-path",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_08",
+            "mode": "task-to-path",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_09",
+            "mode": "task-to-path",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_15",
+            "mode": "task-to-path",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_28",
+            "mode": "task-to-path",
+            "seed": "task_28",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_45",
+            "mode": "task-to-path",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_46",
+            "mode": "task-to-path",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_47",
+            "mode": "task-to-path",
+            "seed": "task_47",
+            "weight": 100
+          }
+        ],
+        "jobs": [
+          {
+            "opportunity": "capability-to-path/d704cc6893be9ba4cec9",
+            "mode": "capability-to-path",
+            "seed": "d704cc6893be9ba4cec9",
+            "weight": 100,
+            "id": "E01",
+            "status": "settled",
+            "candidate_ids": [
+              "C01",
+              "C02",
+              "C03"
+            ],
+            "results": {
+              "C01": "adopt",
+              "C02": "adopt",
+              "C03": "adopt"
+            },
+            "weight_before": 100,
+            "weight_after": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_02",
+            "mode": "scenario-intent",
+            "seed": "task_02",
+            "weight": 100,
+            "id": "E02",
+            "status": "system_failed",
+            "error": "Unknown task goal seed"
+          },
+          {
+            "opportunity": "task-to-path/task_46",
+            "mode": "task-to-path",
+            "seed": "task_46",
+            "weight": 100,
+            "id": "E03",
+            "status": "settled",
+            "candidate_ids": [
+              "C04"
+            ],
+            "results": {
+              "C04": "capability_failed"
+            },
+            "weight_before": 100,
+            "weight_after": 100
+          },
+          {
+            "opportunity": "object-transfer/task_01",
+            "mode": "object-transfer",
+            "seed": "task_01",
+            "weight": 100,
+            "id": "E04",
+            "status": "system_failed",
+            "error": "Unknown task goal seed"
+          }
+        ],
+        "published": true
+      },
+      "R16": {
+        "random_seed": "R16",
+        "budget": 4,
+        "pool": [
+          {
+            "opportunity": "capability-to-path/00f39573703f31c51ab8",
+            "mode": "capability-to-path",
+            "seed": "00f39573703f31c51ab8",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/1198be8d003b625bdeb6",
+            "mode": "capability-to-path",
+            "seed": "1198be8d003b625bdeb6",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/140b76ee6a9f01315f91",
+            "mode": "capability-to-path",
+            "seed": "140b76ee6a9f01315f91",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/28e833b35f23a72a0346",
+            "mode": "capability-to-path",
+            "seed": "28e833b35f23a72a0346",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/2a1b72bd64896e279e96",
+            "mode": "capability-to-path",
+            "seed": "2a1b72bd64896e279e96",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/2a795aa97f96c9a8a1bc",
+            "mode": "capability-to-path",
+            "seed": "2a795aa97f96c9a8a1bc",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/2f5e213e5d71ab44a806",
+            "mode": "capability-to-path",
+            "seed": "2f5e213e5d71ab44a806",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/3ac77153da21bc810303",
+            "mode": "capability-to-path",
+            "seed": "3ac77153da21bc810303",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/3fe76e1bbe54fbe646ef",
+            "mode": "capability-to-path",
+            "seed": "3fe76e1bbe54fbe646ef",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/43d70b9700a5bfa2ff3f",
+            "mode": "capability-to-path",
+            "seed": "43d70b9700a5bfa2ff3f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/4436e3cbcb2f6a614dec",
+            "mode": "capability-to-path",
+            "seed": "4436e3cbcb2f6a614dec",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/45c88d82070de7f48a72",
+            "mode": "capability-to-path",
+            "seed": "45c88d82070de7f48a72",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/4adb16893ad59ecfe878",
+            "mode": "capability-to-path",
+            "seed": "4adb16893ad59ecfe878",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/5742e876f53b3fafaee9",
+            "mode": "capability-to-path",
+            "seed": "5742e876f53b3fafaee9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/57b9fe292df1dead113e",
+            "mode": "capability-to-path",
+            "seed": "57b9fe292df1dead113e",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/66baa8421c5a01553627",
+            "mode": "capability-to-path",
+            "seed": "66baa8421c5a01553627",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/69f547f484dbb5a1ca45",
+            "mode": "capability-to-path",
+            "seed": "69f547f484dbb5a1ca45",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/6d5b91c84b2f11091110",
+            "mode": "capability-to-path",
+            "seed": "6d5b91c84b2f11091110",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/774877487503dc3a259f",
+            "mode": "capability-to-path",
+            "seed": "774877487503dc3a259f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/7a5732369e961d0d5491",
+            "mode": "capability-to-path",
+            "seed": "7a5732369e961d0d5491",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/a89e9c1475f3bb6cb00f",
+            "mode": "capability-to-path",
+            "seed": "a89e9c1475f3bb6cb00f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/b27bceb0461924e9194b",
+            "mode": "capability-to-path",
+            "seed": "b27bceb0461924e9194b",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/b800c0a4913e8b670b46",
+            "mode": "capability-to-path",
+            "seed": "b800c0a4913e8b670b46",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/bfa032634cf7e7cd7625",
+            "mode": "capability-to-path",
+            "seed": "bfa032634cf7e7cd7625",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/ca60b31560b8b44214ee",
+            "mode": "capability-to-path",
+            "seed": "ca60b31560b8b44214ee",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/cce1cc9609f446ce049f",
+            "mode": "capability-to-path",
+            "seed": "cce1cc9609f446ce049f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/d704cc6893be9ba4cec9",
+            "mode": "capability-to-path",
+            "seed": "d704cc6893be9ba4cec9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/d998baf8b05a39baac06",
+            "mode": "capability-to-path",
+            "seed": "d998baf8b05a39baac06",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/def40da3e7dfbfc023d9",
+            "mode": "capability-to-path",
+            "seed": "def40da3e7dfbfc023d9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/e01699e2aac2255ad3fb",
+            "mode": "capability-to-path",
+            "seed": "e01699e2aac2255ad3fb",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/e0da6c6a643ac1b284cd",
+            "mode": "capability-to-path",
+            "seed": "e0da6c6a643ac1b284cd",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/e78827156873063a9791",
+            "mode": "capability-to-path",
+            "seed": "e78827156873063a9791",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/ee9516be9760f11436f1",
+            "mode": "capability-to-path",
+            "seed": "ee9516be9760f11436f1",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/f2f5c02a82f46f463be8",
+            "mode": "capability-to-path",
+            "seed": "f2f5c02a82f46f463be8",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/fe01a4d4504629817c23",
+            "mode": "capability-to-path",
+            "seed": "fe01a4d4504629817c23",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-path/fe6345237e18f182f345",
+            "mode": "capability-to-path",
+            "seed": "fe6345237e18f182f345",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/00f39573703f31c51ab8",
+            "mode": "capability-to-task",
+            "seed": "00f39573703f31c51ab8",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/1198be8d003b625bdeb6",
+            "mode": "capability-to-task",
+            "seed": "1198be8d003b625bdeb6",
+            "weight": 50
+          },
+          {
+            "opportunity": "capability-to-task/140b76ee6a9f01315f91",
+            "mode": "capability-to-task",
+            "seed": "140b76ee6a9f01315f91",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/28e833b35f23a72a0346",
+            "mode": "capability-to-task",
+            "seed": "28e833b35f23a72a0346",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/2a1b72bd64896e279e96",
+            "mode": "capability-to-task",
+            "seed": "2a1b72bd64896e279e96",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/2a795aa97f96c9a8a1bc",
+            "mode": "capability-to-task",
+            "seed": "2a795aa97f96c9a8a1bc",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/2f5e213e5d71ab44a806",
+            "mode": "capability-to-task",
+            "seed": "2f5e213e5d71ab44a806",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/3ac77153da21bc810303",
+            "mode": "capability-to-task",
+            "seed": "3ac77153da21bc810303",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/3fe76e1bbe54fbe646ef",
+            "mode": "capability-to-task",
+            "seed": "3fe76e1bbe54fbe646ef",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/43d70b9700a5bfa2ff3f",
+            "mode": "capability-to-task",
+            "seed": "43d70b9700a5bfa2ff3f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/4436e3cbcb2f6a614dec",
+            "mode": "capability-to-task",
+            "seed": "4436e3cbcb2f6a614dec",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/45c88d82070de7f48a72",
+            "mode": "capability-to-task",
+            "seed": "45c88d82070de7f48a72",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/4adb16893ad59ecfe878",
+            "mode": "capability-to-task",
+            "seed": "4adb16893ad59ecfe878",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/5742e876f53b3fafaee9",
+            "mode": "capability-to-task",
+            "seed": "5742e876f53b3fafaee9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/57b9fe292df1dead113e",
+            "mode": "capability-to-task",
+            "seed": "57b9fe292df1dead113e",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/66baa8421c5a01553627",
+            "mode": "capability-to-task",
+            "seed": "66baa8421c5a01553627",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/69f547f484dbb5a1ca45",
+            "mode": "capability-to-task",
+            "seed": "69f547f484dbb5a1ca45",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/6d5b91c84b2f11091110",
+            "mode": "capability-to-task",
+            "seed": "6d5b91c84b2f11091110",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/774877487503dc3a259f",
+            "mode": "capability-to-task",
+            "seed": "774877487503dc3a259f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/7a5732369e961d0d5491",
+            "mode": "capability-to-task",
+            "seed": "7a5732369e961d0d5491",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/a89e9c1475f3bb6cb00f",
+            "mode": "capability-to-task",
+            "seed": "a89e9c1475f3bb6cb00f",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/b27bceb0461924e9194b",
+            "mode": "capability-to-task",
+            "seed": "b27bceb0461924e9194b",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/b800c0a4913e8b670b46",
+            "mode": "capability-to-task",
+            "seed": "b800c0a4913e8b670b46",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/bfa032634cf7e7cd7625",
+            "mode": "capability-to-task",
+            "seed": "bfa032634cf7e7cd7625",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/ca60b31560b8b44214ee",
+            "mode": "capability-to-task",
+            "seed": "ca60b31560b8b44214ee",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/d704cc6893be9ba4cec9",
+            "mode": "capability-to-task",
+            "seed": "d704cc6893be9ba4cec9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/d998baf8b05a39baac06",
+            "mode": "capability-to-task",
+            "seed": "d998baf8b05a39baac06",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/def40da3e7dfbfc023d9",
+            "mode": "capability-to-task",
+            "seed": "def40da3e7dfbfc023d9",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/e01699e2aac2255ad3fb",
+            "mode": "capability-to-task",
+            "seed": "e01699e2aac2255ad3fb",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/e0da6c6a643ac1b284cd",
+            "mode": "capability-to-task",
+            "seed": "e0da6c6a643ac1b284cd",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/e78827156873063a9791",
+            "mode": "capability-to-task",
+            "seed": "e78827156873063a9791",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/ee9516be9760f11436f1",
+            "mode": "capability-to-task",
+            "seed": "ee9516be9760f11436f1",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/f2f5c02a82f46f463be8",
+            "mode": "capability-to-task",
+            "seed": "f2f5c02a82f46f463be8",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/fe01a4d4504629817c23",
+            "mode": "capability-to-task",
+            "seed": "fe01a4d4504629817c23",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-to-task/fe6345237e18f182f345",
+            "mode": "capability-to-task",
+            "seed": "fe6345237e18f182f345",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_01",
+            "mode": "capability-transfer",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_02",
+            "mode": "capability-transfer",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_03",
+            "mode": "capability-transfer",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_05",
+            "mode": "capability-transfer",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_06",
+            "mode": "capability-transfer",
+            "seed": "task_06",
+            "weight": 95
+          },
+          {
+            "opportunity": "capability-transfer/task_08",
+            "mode": "capability-transfer",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_09",
+            "mode": "capability-transfer",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_12",
+            "mode": "capability-transfer",
+            "seed": "task_12",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_15",
+            "mode": "capability-transfer",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_28",
+            "mode": "capability-transfer",
+            "seed": "task_28",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_31",
+            "mode": "capability-transfer",
+            "seed": "task_31",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_32",
+            "mode": "capability-transfer",
+            "seed": "task_32",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_45",
+            "mode": "capability-transfer",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_46",
+            "mode": "capability-transfer",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "capability-transfer/task_47",
+            "mode": "capability-transfer",
+            "seed": "task_47",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_01",
+            "mode": "object-transfer",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_02",
+            "mode": "object-transfer",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_03",
+            "mode": "object-transfer",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_05",
+            "mode": "object-transfer",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_06",
+            "mode": "object-transfer",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_08",
+            "mode": "object-transfer",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_09",
+            "mode": "object-transfer",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_12",
+            "mode": "object-transfer",
+            "seed": "task_12",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_15",
+            "mode": "object-transfer",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_28",
+            "mode": "object-transfer",
+            "seed": "task_28",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_31",
+            "mode": "object-transfer",
+            "seed": "task_31",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_32",
+            "mode": "object-transfer",
+            "seed": "task_32",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_45",
+            "mode": "object-transfer",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_46",
+            "mode": "object-transfer",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "object-transfer/task_47",
+            "mode": "object-transfer",
+            "seed": "task_47",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_01",
+            "mode": "scenario-intent",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_02",
+            "mode": "scenario-intent",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_03",
+            "mode": "scenario-intent",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_05",
+            "mode": "scenario-intent",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_06",
+            "mode": "scenario-intent",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_08",
+            "mode": "scenario-intent",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_09",
+            "mode": "scenario-intent",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_12",
+            "mode": "scenario-intent",
+            "seed": "task_12",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_15",
+            "mode": "scenario-intent",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_28",
+            "mode": "scenario-intent",
+            "seed": "task_28",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_31",
+            "mode": "scenario-intent",
+            "seed": "task_31",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_32",
+            "mode": "scenario-intent",
+            "seed": "task_32",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_45",
+            "mode": "scenario-intent",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_46",
+            "mode": "scenario-intent",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "scenario-intent/task_47",
+            "mode": "scenario-intent",
+            "seed": "task_47",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_01",
+            "mode": "task-to-path",
+            "seed": "task_01",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_02",
+            "mode": "task-to-path",
+            "seed": "task_02",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_03",
+            "mode": "task-to-path",
+            "seed": "task_03",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_05",
+            "mode": "task-to-path",
+            "seed": "task_05",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_06",
+            "mode": "task-to-path",
+            "seed": "task_06",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_08",
+            "mode": "task-to-path",
+            "seed": "task_08",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_09",
+            "mode": "task-to-path",
+            "seed": "task_09",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_12",
+            "mode": "task-to-path",
+            "seed": "task_12",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_15",
+            "mode": "task-to-path",
+            "seed": "task_15",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_28",
+            "mode": "task-to-path",
+            "seed": "task_28",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_31",
+            "mode": "task-to-path",
+            "seed": "task_31",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_32",
+            "mode": "task-to-path",
+            "seed": "task_32",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_45",
+            "mode": "task-to-path",
+            "seed": "task_45",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_46",
+            "mode": "task-to-path",
+            "seed": "task_46",
+            "weight": 100
+          },
+          {
+            "opportunity": "task-to-path/task_47",
+            "mode": "task-to-path",
+            "seed": "task_47",
+            "weight": 100
+          }
+        ],
+        "jobs": [
+          {
+            "opportunity": "capability-to-task/d998baf8b05a39baac06",
+            "mode": "capability-to-task",
+            "seed": "d998baf8b05a39baac06",
+            "weight": 100,
+            "id": "E01",
+            "status": "waiting",
+            "candidate_ids": [
+              "C01",
+              "C02"
+            ]
+          },
+          {
+            "opportunity": "object-transfer/task_03",
+            "mode": "object-transfer",
+            "seed": "task_03",
+            "weight": 100,
+            "id": "E02",
+            "status": "waiting",
+            "candidate_ids": [
+              "C03",
+              "C04"
+            ]
+          },
+          {
+            "opportunity": "capability-to-path/e0da6c6a643ac1b284cd",
+            "mode": "capability-to-path",
+            "seed": "e0da6c6a643ac1b284cd",
+            "weight": 100,
+            "id": "E03",
+            "status": "waiting",
+            "candidate_ids": [
+              "C05",
+              "C06"
+            ]
+          },
+          {
+            "opportunity": "capability-to-task/e0da6c6a643ac1b284cd",
+            "mode": "capability-to-task",
+            "seed": "e0da6c6a643ac1b284cd",
+            "weight": 100,
+            "id": "E04",
+            "status": "waiting",
+            "candidate_ids": [
+              "C07",
+              "C08",
+              "C09"
+            ]
+          }
+        ],
+        "published": true
+      }
+    },
+    "seen_positive": [
+      "00f39573703f31c51ab8",
+      "1198be8d003b625bdeb6",
+      "140b76ee6a9f01315f91",
+      "28e833b35f23a72a0346",
+      "2a1b72bd64896e279e96",
+      "2a795aa97f96c9a8a1bc",
+      "2f5e213e5d71ab44a806",
+      "3ac77153da21bc810303",
+      "3fe76e1bbe54fbe646ef",
+      "43d70b9700a5bfa2ff3f",
+      "4436e3cbcb2f6a614dec",
+      "45c88d82070de7f48a72",
+      "4adb16893ad59ecfe878",
+      "5742e876f53b3fafaee9",
+      "57b9fe292df1dead113e",
+      "66baa8421c5a01553627",
+      "69f547f484dbb5a1ca45",
+      "6d5b91c84b2f11091110",
+      "774877487503dc3a259f",
+      "7a5732369e961d0d5491",
+      "a89e9c1475f3bb6cb00f",
+      "b27bceb0461924e9194b",
+      "b800c0a4913e8b670b46",
+      "bfa032634cf7e7cd7625",
+      "ca60b31560b8b44214ee",
+      "cce1cc9609f446ce049f",
+      "d704cc6893be9ba4cec9",
+      "d998baf8b05a39baac06",
+      "def40da3e7dfbfc023d9",
+      "e01699e2aac2255ad3fb",
+      "e0da6c6a643ac1b284cd",
+      "e78827156873063a9791",
+      "ee9516be9760f11436f1",
+      "f2f5c02a82f46f463be8",
+      "fe01a4d4504629817c23",
+      "fe6345237e18f182f345"
+    ],
+    "recoveries": [
+      [
+        "2f5e213e5d71ab44a806",
+        "b800c0a4913e8b670b46",
+        "e01699e2aac2255ad3fb",
+        "ee9516be9760f11436f1"
+      ],
+      [
+        "00f39573703f31c51ab8",
+        "140b76ee6a9f01315f91",
+        "7a5732369e961d0d5491",
+        "b27bceb0461924e9194b",
+        "e0da6c6a643ac1b284cd"
+      ]
+    ]
+  },
+  "capability_groups": {
+    "A-fa12f389e50f9f16954f": {
+      "description": "在地图上落针后，可以在搜索框中查看落针位置的十进制经纬度。",
+      "members": [
+        "fa12f389e50f9f16954f"
+      ]
+    },
+    "A-86981e33e0bad726b091": {
+      "description": "在地图上落针后，可以在下方的地点卡片中查看当地时间。",
+      "members": [
+        "86981e33e0bad726b091"
+      ]
+    },
+    "A-7ac3ff253f9a277e1fe9": {
+      "description": "在地图上落针后，可以在下方的地点卡片中查看当地天气。",
+      "members": [
+        "7ac3ff253f9a277e1fe9"
+      ]
+    },
+    "A-507f2ee4913785068156": {
+      "description": "在地图上落针后，可以在地点卡片中查看该地点的简介。",
+      "members": [
+        "507f2ee4913785068156"
+      ]
+    },
+    "A-82cd811a285e8db170b7": {
+      "description": "在地图上落针后，可以在地点卡片中看到该地点的维基百科链接。",
+      "members": [
+        "82cd811a285e8db170b7"
+      ]
+    },
+    "A-304b2d847a54a5c5bd89": {
+      "description": "可以右滑地点的 Photos 标签查看该地点的图片。",
+      "members": [
+        "304b2d847a54a5c5bd89"
+      ]
+    },
+    "A-4a71d14a4048513567b5": {
+      "description": "可以在地图应用中进入导航模式。",
+      "members": [
+        "4a71d14a4048513567b5"
+      ]
+    },
+    "A-0d2a2eb47f33b3458afe": {
+      "description": "在导航模式下选择两个地点后，可以查看乘坐交通工具的路线长度和所需时间。",
+      "members": [
+        "0d2a2eb47f33b3458afe"
+      ]
+    },
+    "A-ccb56c8ed1454f051e91": {
+      "description": "在导航模式下选择两个地点后，可以查看步行路线的长度和所需时间。",
+      "members": [
+        "ccb56c8ed1454f051e91"
+      ]
+    },
+    "A-24d97066edeead4bd163": {
+      "description": "可以在导出为 PDF 时选择文件的保存位置。",
+      "members": [
+        "24d97066edeead4bd163"
+      ]
+    },
+    "A-8ff661b7d5590e0364f9": {
+      "description": "可以在导出为 PDF 时指定保存的文件名。",
+      "members": [
+        "8ff661b7d5590e0364f9"
+      ]
+    },
+    "A-00f39573703f31c51ab8": {
+      "description": "可以将文档导出为 HTML 格式。",
+      "members": [
+        "00f39573703f31c51ab8"
+      ]
+    },
+    "A-232f44e9d090c1c88406": {
+      "description": "可以将文档导出为 Markdown 格式。",
+      "members": [
+        "232f44e9d090c1c88406"
+      ]
+    },
+    "A-9c6f59c67ed9d52ca200": {
+      "description": "可以将文档导出为 ODF 格式。",
+      "members": [
+        "9c6f59c67ed9d52ca200"
+      ]
+    },
+    "A-d0e773a736a3ed5f28ea": {
+      "description": "可以将文档导出为 .doc 格式。",
+      "members": [
+        "d0e773a736a3ed5f28ea"
+      ]
+    },
+    "A-bb0663f117d11c38a480": {
+      "description": "可以将文档导出为 .docx 格式。",
+      "members": [
+        "bb0663f117d11c38a480"
+      ]
+    },
+    "A-0a61b84bdf33119a44b9": {
+      "description": "可以在图片编辑界面中上下镜像图片。",
+      "members": [
+        "0a61b84bdf33119a44b9"
+      ]
+    },
+    "A-f24fce50565eca968499": {
+      "description": "可以在图片编辑界面中左右镜像图片。",
+      "members": [
+        "f24fce50565eca968499"
+      ]
+    },
+    "A-14e11ad56a0e663e8e17": {
+      "description": "可以在图片编辑界面中按固定比例裁剪图片，例如 1:1 或 16:9。",
+      "members": [
+        "14e11ad56a0e663e8e17"
+      ]
+    },
+    "A-788091087f64dc3d9d73": {
+      "description": "可以在图片编辑界面中自由裁剪图片。",
+      "members": [
+        "788091087f64dc3d9d73"
+      ]
+    },
+    "A-403d2b9a4da0ad0665c7": {
+      "description": "可以在图片编辑界面中为图片添加文字标注。",
+      "members": [
+        "403d2b9a4da0ad0665c7"
+      ]
+    },
+    "A-ba5743eb7223d349d909": {
+      "description": "可以在图片编辑界面中对图片进行涂鸦。",
+      "members": [
+        "ba5743eb7223d349d909"
+      ]
+    },
+    "A-e6f576e01e248fb0ff8a": {
+      "description": "可以在相册中查看隐藏的图片。",
+      "members": [
+        "e6f576e01e248fb0ff8a"
+      ]
+    },
+    "A-e5f004aa36c69468900a": {
+      "description": "可以在相册中创建新文件夹。",
+      "members": [
+        "e5f004aa36c69468900a"
+      ]
+    },
+    "A-e6dc927d1dc63f8040e7": {
+      "description": "可以将图片设为锁屏壁纸。",
+      "members": [
+        "e6dc927d1dc63f8040e7"
+      ]
+    },
+    "A-d3f843c7e1886dbdf33e": {
+      "description": "可以将图片设为主页壁纸。",
+      "members": [
+        "d3f843c7e1886dbdf33e"
+      ]
+    },
+    "A-1f0c5ba88eded44ab150": {
+      "description": "可以在相册中重命名图片。",
+      "members": [
+        "1f0c5ba88eded44ab150"
+      ]
+    },
+    "A-20cc41923b35f3565a30": {
+      "description": "可以在相册中隐藏图片。",
+      "members": [
+        "20cc41923b35f3565a30"
+      ]
+    },
+    "A-bdb4d0e6bdeb4ced3e2a": {
+      "description": "可以在相册中复制图片。",
+      "members": [
+        "bdb4d0e6bdeb4ced3e2a"
+      ]
+    },
+    "A-3b26c0950515637cb5b4": {
+      "description": "可以在相册中移动图片。",
+      "members": [
+        "3b26c0950515637cb5b4"
+      ]
+    },
+    "A-8362f7c4cd2c89c6b78b": {
+      "description": "可以在相册中为图片创建快捷方式。",
+      "members": [
+        "8362f7c4cd2c89c6b78b"
+      ]
+    },
+    "A-5cbb049a73dde4a7e140": {
+      "description": "可以在相册中改变图片的方向。",
+      "members": [
+        "5cbb049a73dde4a7e140"
+      ]
+    },
+    "A-726870cf50183a98a763": {
+      "description": "可以通过打印功能将图片输出为 PDF。",
+      "members": [
+        "726870cf50183a98a763"
+      ]
+    },
+    "A-94b82d7a02435858bfd2": {
+      "description": "可以在相册中调整图片的分辨率。",
+      "members": [
+        "94b82d7a02435858bfd2"
+      ]
+    },
+    "A-dd7dc2dd90d2c4bf30c5": {
+      "description": "可以在相册中查看图片占用的字节数。",
+      "members": [
+        "dd7dc2dd90d2c4bf30c5"
+      ]
+    },
+    "A-8195eefe2fb93a21a7e0": {
+      "description": "可以在相册中查看图片的分辨率。",
+      "members": [
+        "8195eefe2fb93a21a7e0"
+      ]
+    },
+    "A-38cc33d19582410a3941": {
+      "description": "可以在相册中查看图片上次修改的日期。",
+      "members": [
+        "38cc33d19582410a3941"
+      ]
+    },
+    "A-51bc3eab90c8264e6930": {
+      "description": "保存文件时可以选择目标目录。",
+      "members": [
+        "51bc3eab90c8264e6930"
+      ]
+    },
+    "A-b49cd902f4f989d223ea": {
+      "description": "保存文件时可以指定文件名。",
+      "members": [
+        "b49cd902f4f989d223ea"
+      ]
+    },
+    "A-4f9822f774645613612d": {
+      "description": "保存文件时可以指定文件扩展名。",
+      "members": [
+        "4f9822f774645613612d"
+      ]
+    },
+    "A-ae45fef91326ea80ca85": {
+      "description": "可以调整图片的色温。",
+      "members": [
+        "ae45fef91326ea80ca85"
+      ]
+    },
+    "A-06dc86532519ff8fe23f": {
+      "description": "可以自由裁剪图片。",
+      "members": [
+        "06dc86532519ff8fe23f"
+      ]
+    },
+    "A-cbaa4ca6c82bb5751259": {
+      "description": "可以旋转图片。",
+      "members": [
+        "cbaa4ca6c82bb5751259"
+      ]
+    },
+    "A-03cc6bc286ef99b32d64": {
+      "description": "可以调整图片的亮度。",
+      "members": [
+        "03cc6bc286ef99b32d64"
+      ]
+    },
+    "A-ca58746c156da9673b49": {
+      "description": "可以调整图片的对比度。",
+      "members": [
+        "ca58746c156da9673b49"
+      ]
+    },
+    "A-76fb884def38276b6b50": {
+      "description": "可以为图片添加滤镜。",
+      "members": [
+        "76fb884def38276b6b50"
+      ]
+    },
+    "A-cbb04f0d99336014cab7": {
+      "description": "可以在图片上添加文字标注。",
+      "members": [
+        "cbb04f0d99336014cab7"
+      ]
+    },
+    "A-a546c33ec6ad20dd7e52": {
+      "description": "可以在图片上添加涂鸦。",
+      "members": [
+        "a546c33ec6ad20dd7e52"
+      ]
+    },
+    "A-de0378b91d82118a8fc7": {
+      "description": "可以调整图片上涂鸦的颜色。",
+      "members": [
+        "de0378b91d82118a8fc7"
+      ]
+    },
+    "A-3f487a77354ee10cc234": {
+      "description": "可以调整图片上涂鸦的线条粗细。",
+      "members": [
+        "3f487a77354ee10cc234"
+      ]
+    },
+    "A-7c9d9cde132bb4c977aa": {
+      "description": "可以查看图片的拍摄日期和时间。",
+      "members": [
+        "7c9d9cde132bb4c977aa"
+      ]
+    },
+    "A-b249ac71dbbc2909b85e": {
+      "description": "可以查看图片的像素宽度和高度。",
+      "members": [
+        "b249ac71dbbc2909b85e"
+      ]
+    },
+    "A-c4e93beecf5c84915b67": {
+      "description": "可以查看图片占用的字节数。",
+      "members": [
+        "c4e93beecf5c84915b67"
+      ]
+    },
+    "A-b800c0a4913e8b670b46": {
+      "description": "可以通过打印功能将图片转换为 PDF。",
+      "members": [
+        "b800c0a4913e8b670b46"
+      ]
+    },
+    "A-0094380546642e3f6553": {
+      "description": "可以在文件管理器中删除图片。",
+      "members": [
+        "0094380546642e3f6553"
+      ]
+    },
+    "A-13b2ede1ba493ef41e0f": {
+      "description": "可以从文件管理器将图片分享到 Messages。",
+      "members": [
+        "13b2ede1ba493ef41e0f"
+      ]
+    },
+    "A-9833b092bb63f35360b9": {
+      "description": "可以从文件管理器将图片分享到 Gmail。",
+      "members": [
+        "9833b092bb63f35360b9"
+      ]
+    },
+    "A-449703714450146afe3e": {
+      "description": "可以通过打印功能将图片导出为 PDF。",
+      "members": [
+        "449703714450146afe3e"
+      ]
+    },
+    "A-7bff018e19f3bd93e2cf": {
+      "description": "可以在文件管理器中更改目录内容的排序方式。",
+      "members": [
+        "7bff018e19f3bd93e2cf"
+      ]
+    },
+    "A-98e417aec87a38985743": {
+      "description": "可以在文件管理器中一次选中所有项目。",
+      "members": [
+        "98e417aec87a38985743"
+      ]
+    },
+    "A-2fa950d52f802e953440": {
+      "description": "可以在文件管理器中将选中的图片复制到指定目录。",
+      "members": [
+        "2fa950d52f802e953440"
+      ]
+    },
+    "A-ef8b69dc56331c27cf26": {
+      "description": "可以在文件管理器中将选中的图片移动到指定目录。",
+      "members": [
+        "ef8b69dc56331c27cf26"
+      ]
+    },
+    "A-e56c89389b45dfdf6f68": {
+      "description": "可以在文件管理器中将选中的图片压缩为 ZIP 文件。",
+      "members": [
+        "e56c89389b45dfdf6f68"
+      ]
+    },
+    "A-0aea192596a8dd55cea4": {
+      "description": "可以在文件管理器中重命名选中的图片。",
+      "members": [
+        "0aea192596a8dd55cea4"
+      ]
+    },
+    "A-065afb02ba3931902878": {
+      "description": "可以在文件管理器中查看选中图片占用的字节数。",
+      "members": [
+        "065afb02ba3931902878"
+      ]
+    },
+    "A-a4345f5c8cf3e43898fe": {
+      "description": "可以在文件管理器中查看选中图片的上次修改时间。",
+      "members": [
+        "a4345f5c8cf3e43898fe"
+      ]
+    },
+    "A-62f7e6a2cd194cf1faee": {
+      "description": "可以在文件管理器中查看选中图片的 URI。",
+      "members": [
+        "62f7e6a2cd194cf1faee"
+      ]
+    },
+    "A-88e3ce85c23418ea7809": {
+      "description": "用 SimpleGallergy 打开文件后，可以编辑该文件。",
+      "members": [
+        "88e3ce85c23418ea7809",
+        "4909d1258b8321840d34"
+      ]
+    },
+    "A-4f2558a44b3479e4d95b": {
+      "description": "用 SimpleGallergy 打开文件后，可以分享该文件。",
+      "members": [
+        "4f2558a44b3479e4d95b",
+        "602bd939d40f0a5fc522"
+      ]
+    },
+    "A-2a795aa97f96c9a8a1bc": {
+      "description": "能按地名搜索城市，并在地图上定位该城市的市名标记。",
+      "members": [
+        "2a795aa97f96c9a8a1bc"
+      ]
+    },
+    "A-e78827156873063a9791": {
+      "description": "能在地图上的指定位置长按并放置图钉。",
+      "members": [
+        "e78827156873063a9791"
+      ]
+    },
+    "A-c072e97a1eeb2c361372": {
+      "description": "能以手动放置的图钉为起点选定另一处地图位置，并读取两点间以公里显示的直线距离。",
+      "members": [
+        "c072e97a1eeb2c361372"
+      ]
+    },
+    "A-6d5b91c84b2f11091110": {
+      "description": "能从搜索框或图钉信息卡读取手动落针位置的完整十进制度经纬度。",
+      "members": [
+        "6d5b91c84b2f11091110"
+      ]
+    },
+    "A-3fe76e1bbe54fbe646ef": {
+      "description": "能新建和编辑纯文本文件，并以 .txt 格式保存到系统文件管理器可访问的位置。",
+      "members": [
+        "3fe76e1bbe54fbe646ef"
+      ]
+    },
+    "A-d704cc6893be9ba4cec9": {
+      "description": "能把可访问的共享目录中的文件复制到 workspace。",
+      "members": [
+        "d704cc6893be9ba4cec9"
+      ]
+    },
+    "A-def40da3e7dfbfc023d9": {
+      "description": "能在系统保存文件选择器中选择 workspace 并在其中创建 PDF 文件。",
+      "members": [
+        "def40da3e7dfbfc023d9"
+      ]
+    },
+    "A-28e833b35f23a72a0346": {
+      "description": "能在系统文件浏览器中定位 workspace 中的指定 PNG 原图。",
+      "members": [
+        "28e833b35f23a72a0346"
+      ]
+    },
+    "A-fe01a4d4504629817c23": {
+      "description": "能通过系统文件浏览器的打开方式将 workspace 中的 PNG 原图交给 Google 相册读取。",
+      "members": [
+        "fe01a4d4504629817c23"
+      ]
+    },
+    "A-43d70b9700a5bfa2ff3f": {
+      "description": "能在 Collabora Office 调起的系统打开文件选择器中选中 workspace 中的 .txt 文件并将其交回 Collabora Office。",
+      "members": [
+        "43d70b9700a5bfa2ff3f"
+      ]
+    },
+    "A-57b9fe292df1dead113e": {
+      "description": "能通过系统文件浏览器将 workspace 中的 PNG 原图交给 Simple Gallery 读取。",
+      "members": [
+        "57b9fe292df1dead113e"
+      ]
+    },
+    "A-2f6f5e875de076b6f52b": {
+      "description": "能新建空白文档并输入一整句英文。",
+      "members": [
+        "2f6f5e875de076b6f52b"
+      ]
+    },
+    "A-a89e9c1475f3bb6cb00f": {
+      "description": "能通过系统文件选择器将当前文档导出为 PDF。",
+      "members": [
+        "a89e9c1475f3bb6cb00f"
+      ]
+    },
+    "A-d998baf8b05a39baac06": {
+      "description": "能调整文档文字的字号和页面缩放，使整句文字及裁剪所需的留白在同一屏内清晰可见。",
+      "members": [
+        "d998baf8b05a39baac06"
+      ]
+    },
+    "A-3ac77153da21bc810303": {
+      "description": "能将通过系统文件选择器传入的 .txt 文件作为纯文本文档打开。",
+      "members": [
+        "3ac77153da21bc810303"
+      ]
+    },
+    "A-f2f5c02a82f46f463be8": {
+      "description": "能将导入的纯文本文档导出为可提取原文的 PDF。",
+      "members": [
+        "f2f5c02a82f46f463be8"
+      ]
+    },
+    "A-69f547f484dbb5a1ca45": {
+      "description": "能打开系统截图，将其裁剪为只保留文字和留白的图片，并以 PNG、JPEG 或 WebP 格式保存到系统文件管理器可访问的位置。",
+      "members": [
+        "69f547f484dbb5a1ca45"
+      ]
+    },
+    "A-774877487503dc3a259f": {
+      "description": "能在图库中找到并打开 workspace 中的指定 PNG 原图。",
+      "members": [
+        "774877487503dc3a259f"
+      ]
+    },
+    "A-2a1b72bd64896e279e96": {
+      "description": "能从图库中打开的图片发起设为壁纸操作，并让系统壁纸预览显示同一张图片。",
+      "members": [
+        "2a1b72bd64896e279e96"
+      ]
+    },
+    "A-ca60b31560b8b44214ee": {
+      "description": "能在调起的系统壁纸预览中将当前图片应用到主屏幕。",
+      "members": [
+        "ca60b31560b8b44214ee"
+      ]
+    },
+    "A-1198be8d003b625bdeb6": {
+      "description": "能对从系统文件浏览器打开的 PNG 原图按指定像素宽高进行整图缩放，不裁掉原图内容。",
+      "members": [
+        "1198be8d003b625bdeb6"
+      ]
+    },
+    "A-bfa032634cf7e7cd7625": {
+      "description": "能将整图缩放后的图片直接保存到原图所在的 workspace 目录。",
+      "members": [
+        "bfa032634cf7e7cd7625"
+      ]
+    },
+    "A-66baa8421c5a01553627": {
+      "description": "能在离线状态下从地址栏打开 data:text/html 页面，并执行页内脚本在 Canvas 上绘制文字。",
+      "members": [
+        "66baa8421c5a01553627"
+      ]
+    },
+    "A-cce1cc9609f446ce049f": {
+      "description": "能在离线 data:text/html 页面中下载 Canvas 生成的 PNG，并以指定文件名保存到系统文件管理器可访问的下载目录。",
+      "members": [
+        "cce1cc9609f446ce049f"
+      ]
+    },
+    "A-4436e3cbcb2f6a614dec": {
+      "description": "能打开 workspace 中的 PNG 原图并将其载入图片编辑器。",
+      "members": [
+        "4436e3cbcb2f6a614dec"
+      ]
+    },
+    "A-4adb16893ad59ecfe878": {
+      "description": "能在裁剪工具中将图片净顺时针旋转 90 度，不裁掉原图内容。",
+      "members": [
+        "4adb16893ad59ecfe878"
+      ]
+    },
+    "A-fe6345237e18f182f345": {
+      "description": "能将旋转后的图片以 PNG、JPG、JPEG 或 WebP 格式保存为系统文件管理器可访问的本地副本。",
+      "members": [
+        "fe6345237e18f182f345"
+      ]
+    },
+    "A-053f24217a0632c2018d": {
+      "description": "能从 Google 相册中打开的 workspace PNG 原图进入显示该图的系统壁纸预览。",
+      "members": [
+        "053f24217a0632c2018d"
+      ]
+    },
+    "A-582100db512c39673bc4": {
+      "description": "能在 Google 相册调起的系统壁纸预览中仅将当前图片应用到锁屏，并保留现有主屏幕壁纸。",
+      "members": [
+        "582100db512c39673bc4"
+      ]
+    },
+    "A-d605a022b55f5000741c": {
+      "description": "能从文件浏览器交给 Google 相册的 PNG 图片视图进入显示该图的系统壁纸预览。",
+      "members": [
+        "d605a022b55f5000741c"
+      ]
+    },
+    "A-45c88d82070de7f48a72": {
+      "description": "能在设备未连接电源时，从电池设置手动立即开启省电模式。",
+      "members": [
+        "45c88d82070de7f48a72"
+      ]
+    },
+    "A-5742e876f53b3fafaee9": {
+      "description": "能通过系统设置搜索找到屏幕自动旋转开关，并将其从关闭改为开启。",
+      "members": [
+        "5742e876f53b3fafaee9"
+      ]
+    },
+    "A-ee9516be9760f11436f1": {
+      "description": "能在离线页面的 320×120 像素透明 Canvas 上绘制深红色圆角底块和居中的白色“样稿”文字。",
+      "members": [
+        "ee9516be9760f11436f1"
+      ]
+    },
+    "A-e01699e2aac2255ad3fb": {
+      "description": "能将带透明区域的 Canvas 编码为保留透明度的 PNG。",
+      "members": [
+        "e01699e2aac2255ad3fb"
+      ]
+    },
+    "A-2f5e213e5d71ab44a806": {
+      "description": "能在系统文件管理器的下载目录中找到并打开 PNG 文件。",
+      "members": [
+        "2f5e213e5d71ab44a806"
+      ]
+    },
+    "A-52af80240a8244aa1c65": {
+      "description": "能将 workspace 中选中的单个 .txt 文件压缩成同目录下的 ZIP，并保留原文件不变。",
+      "members": [
+        "52af80240a8244aa1c65"
+      ]
+    },
+    "A-c1722ecc500fb606a071": {
+      "description": "能从系统文件浏览器交给 Simple Gallery 的 PNG 图片视图发起设为壁纸操作，并让系统壁纸预览显示同一张原图。",
+      "members": [
+        "c1722ecc500fb606a071"
+      ]
+    },
+    "A-b27bceb0461924e9194b": {
+      "description": "能在系统文件管理器中使用「复制到」把选中的文件复制到 workspace/final，并保留原件。",
+      "members": [
+        "b27bceb0461924e9194b"
+      ]
+    },
+    "A-140b76ee6a9f01315f91": {
+      "description": "能在系统文件管理器中删除 workspace 中选中的单个 .txt 文件，而不影响其他文件。",
+      "members": [
+        "140b76ee6a9f01315f91"
+      ]
+    },
+    "A-7a5732369e961d0d5491": {
+      "description": "能通过 PDF 导出时调起的系统文件选择器将生成的 PDF 写入共享的 Downloads 目录。",
+      "members": [
+        "7a5732369e961d0d5491"
+      ]
+    },
+    "A-e0da6c6a643ac1b284cd": {
+      "description": "能在导出 HTML 时将生成的网页文件直接保存到 workspace/final。",
+      "members": [
+        "e0da6c6a643ac1b284cd"
+      ]
+    },
+    "A-33082c84ee5b1f620a20": {
+      "description": "能从 Google 应用唤起可接收指令的 Google 助理。",
+      "members": [
+        "33082c84ee5b1f620a20"
+      ]
+    },
+    "A-3a73c027a6160c6ea63d": {
+      "description": "能在设备未连接电源时，通过 Google 助理的「开启省电模式」指令直接开启系统省电模式。",
+      "members": [
+        "3a73c027a6160c6ea63d"
+      ]
     }
   }
 }

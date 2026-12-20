@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797584564-GZQP2Xl69B1zoOEKMpHh",
+  "object": "chat.completion",
+  "created": 1797584564,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"task_25\",\n      \"apps\": [\"net.gsantner.markor\", \"com.collabora.libreoffice.snapshot\", \"com.google.android.documentsui\"],\n      \"mechanism\": \"在 Markor 中打开 workspace/paragraph.txt，先逐段统计原文单词数并求和，再在末尾另起一行写入 `word count : ` 和实测词数，保存回原文件。随后在 Collabora Office 中通过系统文件选择器打开修改后的 paragraph.txt，将其导出为 workspace/paragraph.pdf。\",\n      \"basis\": \"本轮驱动能力用于在转换前编辑并保存纯文本（R02/H01）。已证实系统选择器能将 workspace 中的 .txt 文件交给 Collabora，Collabora 能将其导出为可提取文字的 PDF，系统保存选择器能在 workspace 中创建 PDF。\",\n      \"check\": \"确认统计只针对追加前的正文，实测总数为 108；检查 workspace/paragraph.pdf 的可提取文本完整保留原文，且最后一行为 `word count : 108`。\",\n      \"unknown\": \"尚未验证 Markor 能否取得现有 workspace/paragraph.txt 的写入权限并原位保存；本轮也未读取原文独立复核词数，108 来自验收条件。\"\n    },\n    {\n      \"seed_id\": \"task_12\",\n      \"apps\": [\"com.google.android.documentsui\"],\n      \"mechanism\": \"在系统文件管理器中进入 workspace/raw，选中 note.txt，使用“移动到”并选择 workspace/final 作为目标。不选中或编辑 final/report.md。\",\n      \"basis\": \"已证实系统文件管理器能访问 workspace 及其文件，并能在共享目录与 workspace 之间复制文件；当前版本的“移动到”操作尚未实测。\",\n      \"check\": \"确认 final/note.txt 与原 raw/note.txt 内容一致，raw/note.txt 已不存在，且 final/report.md 内容不变。\",\n      \"unknown\": \"待验证当前 workspace 存储提供方是否允许在 raw 和 final 之间移动文件。\"\n    },\n    {\n      \"seed_id\": \"task_45\",\n      \"apps\": [\"com.android.chrome\", \"com.google.android.documentsui\"],\n      \"mechanism\": \"在 Chrome 地址栏打开离线 `data:text/html` 页面，通过页面上的下载按钮将 `The Pacific Ocean is the largest Ocean on Earth.` 作为纯文本下载为 `sentence.txt`；然后在系统文件管理器中从下载目录将该文件复制到 workspace。\",\n      \"basis\": \"已证实 Chrome 能在离线数据页面中执行脚本，并能以指定文件名下载页面生成的 PNG；已证实系统文件管理器能将共享目录中的文件复制到 workspace。这条路线改用 Chrome 生成文本，不重复已有的 Markor 路线。\",\n      \"check\": \"确认 workspace 中新增一个真正的 .txt 文件，正文仅为 `The Pacific Ocean is the largest Ocean on Earth.`，大小写和句号一致，允许末尾换行。\",\n      \"unknown\": \"已证实的下载类型是 PNG；尚需验证该版本 Chrome 能否从数据页面按指定文件名下载纯文本，而不是预览文本或改变扩展名。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrJPa57ls8dCFH5qC8j4O5DU4SzssNlgYwDlY2YWK9pfhsIE908-OnDLAC0UNxBePn3ZfUXdXAoVU6V-v_k4fyEJO6f0TWZRQGpq8rmewMXv-vtKCy6uY6t30YzTY187EtTR7SpaDB79UZ5d5niwIg95dB1sQy5nDrm7xeWTmIJLMsOjlNarpt35Qt9ImqxjY4N8rCqxIWLRXlK7jHbKGZ-TUzCmeck_A-94ULbYfiIeZDObntKNsTTis49lLlvXHAynYqKtuvpWhxCRpIWthX4YhniSCvr6Rkb7-7D8lFmmK7zxk49c0HG5RDXUoVu0LMCgXKLw1Xo1Nr9lpGQ3cj5Wj36WIhn2MQUUZufQELZ2xVyLZzw_xmY35uG_NikH7n-mRNB2jrojZRzYkVU9pwVQJrQB1_TIJV865wD-nC8MPt4h4YP8UM_voNfV0J6vyKC9QVXOynwRy6pTKhlcIlzEND4uOGDrSz1BGsfYV05tkQNmfHA47r-efb9rqyH-vqEXGs9ZMhhomGEf2fCDWTXke-5jsqo7nratpbkR1cDgd_7_MQeDNtw-288M5v_CEKsNdxS80OosUPp91U62LFhgdg9peNrJ9PPBfisvkwbQMsu79Vo4dd63Yj2xrXsGNqNqb68BmBFreXnNvGYomH9EQZJ3CqIUivNaYk_mYF1rnFnlESfNuY7HnHB0S-eFDiNxYzLiELjNDDqJBQBQfxW-QHYFB7-NXFIWfvf1frcKre0YSf21Kwotrfa6F6roYIcp1JAUknOuCkKzLBd6EkMT10tiELnp2zHwWfcozrRlI-yI0vQBVckvTZQfvjVbHWFvH1BDEWWW5olZ9KGkW3tcAinMTze5NK1_QBTu0iUSizKnQG3r5MYISnGSf_OIhprZuvbhtqx9ZNAx4OSInInb0Zh-dABVRbmw_gfpEDs2uOSAsLOPa87Z8WDXvmFRpPGI4-9tOPRsR_i_8lViAqSn5xJwURAVG9WPzMtqLafHPoV9nxz5x4Lwp7U6mx4lwabmKmYZmReVE9WyRorYmYYlAq7C4x8p7CPnL93ArQCO9evsfWK9PZrtfJwYVMYzPB2UKha-TWFwcrZ3GaHCdaoLw4gBp8HSPwq8un8rwHfYATvahi5tQiLD-3Sd_jDECvrXAdX4dEkVwXkU-RjhAla3jYM3eb9Veng7Hiy-iTHpkyqjBmNAv-zqqi5lGfvHdthhyBWDZwwc-1CPZ8wommAN1243R6IFXLAPX5BvTTsT50J3MqHmZ_F1M_igNMCeqMa31cNojeMMVJPNOFfW2LuaOzNTquMnrprykOi3KhNIx-hyUGwqMYxMerL-jlqZvZC63nYnzWv6s6BaTh_iqHZLPZri4yb4LWrLtzG3tdg7NjBYWTxR_QzD1oYIQkNrANrMIAyIYcjb-ilFxyoAyJNv-0iSWAh_vt682CDDb41Mw5Is2w1WkSdFN4YJsLhHAV5BKds8QDJgl3HfMhCIyzO5Eb0m7dR8b1KJptGrvju5CdgUF10oOPMvoWqUNapr5LY-e4EfLMMEOR5Gum7IpK-9ENbBuU8k8OpYU4JJg4JWuLZJAdLiu0uBopnZJfsTLOtpTVvwD_bF8Oju2lYOFzNRhyoVfWvCmLpE9Iyd7-hw4VXpkA0QEpA2gh084FIATE6a1KvPLpUUXn50ljPGxDYxbIWcYQMbcfA_xfJIqTPkPVYoXceICWRsyJW-vZh9I0jjQ1ubqhCkDdViBS-pFPAav3I8YYCHOpqT6EOOxPIYP0oDQB1kP-J_BWCHYKu3U6macxNYLg7Rq6enKvkny7jmhU_UZnrw5tAktr_twp94tVJxoGzMjRM54P5ybfRII-YY-WJzp00rfHtgafRZXGIEZSnyZ9nDea4gwFr8AsQOxQBaRynNKdP0BbDOnS7qzmkEZ_xLcR-e7wzEkjyeuZFmNyxP8avnRCYMj2FF9seiPOlMX-x9dLVuRUdJN3a7esayA70xmxRqAcVXL2kaO5czvN3cMQ1-Cqi6zz7iPChA4-ozqW9ZNTxqBn1rkYIrUHvBNANnWzCYk7LBvOdo9N9rAJw-RVFM1RxKJ58f4Ns2hkiDISyIjXUTmJ7f8IiJUJM5m0Zu2Ky9Ybg_8arCpnGoOCLJWEJ6aZblAC0_hZiW2OUjnmoSXrNlkdzsZ5GEgBwIlVscq_yypN_m4OLm0QWmJ4Sqw6wpRguybDyhdN2Xhn0-jhuos6QqX2QNsGc_nC8Un5fk26lV-1-jAh49Om9MV7B-YMgr3SF4W9q3v8evnhub7iOYeOQXLn2BdKv-1C9Jan-M4EzxME8D9tEzNUEqN9pyrZyo9n_VaaystVEC_JinfmlikY_S9yYHtjbq2o6QDqu0ZvUj1LAux3uCx_di7oCamFaa8Lh5sb20BsvWO8ACVAhTJJEoufSHQovIH49JMQQnUHYoXh69w3uLdyvMxuVxbwuAeSiq0rn5VkLgugZ7C7UBkIdblbNPz58qG7o16A6zF30N_dSVdeDz0RVP1A-ZqIYGrObcWb8lH3bxqH5SLJLORx3AuebXD_hxkrlj4BLfKBd5EdoAHRELBnFCOYUsOoLQc7l4FVyI6jufbVc23WVJYWMIjvVW-hnX4b7FTDUfwTNv5k0vgzulAIp0-G2esYA7-O2d9G4pHJ-SEmBbH0sUa272qRK0E6PzSr6dZW3Hb3KCPcK4gK93Bn_cojB6XK4s4CSTQeXP1xRjlBb9x_FiprOVuP4M0L9l0oNVTWLw2G7t5vLt_-SSxrtKZ5QTeQ7vaLE5GDpB2PvqWtt94cG_ky1MmxJF0bDDjVLJt82KtzOkUh5sv8_QvGP05qodGVDb4reIbb5EOtIrBXLQh9CQDcDwSMMmb-b1jZ1QpY6d-WDatzXnMPibWVLd2VEbgf5uF2tVrOdavYLrZEb17IlAxEFyVq7frvT4Il8ORN7DY3FLgAfUq-ewvjqZa320X-aKOQtTvK2Jl2OD5EXAnb9Xhw_ZqPVWxBR4u2K6VyWCTvV-7zEAXu7aZNOTmjEo0s0oDwWktJ2L9OOQnGS3FJxa23EMGKyX0FrJMkgbPZRkUK6TyvQVekMJ5Z4wR7LNFW20O0A12Y_ZRZx6so6LSAIM0Wa45WK1c440DXlukeFhV98ORmCPHBGQMQ4llu32st8QC-AM1zNxMR5l6uez2hwig_7J4LLuxRbR62Lnn9GPXSYshB5C_TTc_NaAvuV4vqI5Gk7dMUwqlhkpDcBZ_IQeBVJHEdTkhJ3DbLFb2QCgZZVKVLHlUORVy5gqsE1LcDmWrv3FfGPchAvTgFKnx7DzKnynXcDiKQvJN_n-QVNez7img537X6X4LBjGQJwUJ6XET5orn7h1nkkQYWi-E-PKKpMrwFGVwHukksSI6pzhl4HntTGNhHsHxL1tw7GgonvNiJF-_E1KUZOtkwQhbD-uf_l6PLyl0t7F9tdwx9GIXrBluRhfDfW4E1fA8ci92OqNlpzFy9vFxkEy8zWDLL9LWQNFANQjHVMNmm6QhtZp5NGf-YpL_dbI7sMbOuxBCTC0Sf-qBOMKOj0SPuVdINJ8RlXT3EZiM_Gtqzoeo6--hoxtV3911aKPQU8R3CYXP4ls_PmjOKYH_QS1R4r3S1m7B9moXmMyHzBILB6tcczLQcMjYlGdfmeYyzLxg1IroxKjGFcEhOXBWeS8oCcW_tpHrPeL7fFJ0XeL1-y6mizOlH30kGz-y_rhiGUG__on-cE53NTajCX2uMh73IqS2H2iccmTGKdjKH4tnoLOgH-Vg0vfzgC3nS_rrWt-OsbIY65O9nIYko3n27uoQ_SezH41YnsUtVdNYzFCnoJOJ7BNzVd3Aclm_u3Jt1_sL1GHi1azqTx3SLxUl0ekFC38c5TYa2GfQju81UJHrgvESaHaXBjhD6U6VOVVa_gbC-JQzwN_eQfEac18eGHP1beTScWGc6B7E7e71HpCiI5O8RIx_MKinKnNjeyKbWqugRiwyHEDSDWn3hleBgd_aRqSR8PH8sEXIndzxEizw1Gs8eyorD9O3PeqiHcX_R--pnrfCkNyLoibhJLTPaeT4cV6eqg8zjBoIkf0KpFCmLPLA0QxevOvUrXzK3M1QuCxECBIWumEdZqfXi0_1BBxpbL7Mjzl4Zrx-URIr8eRpMifPT12smOgWYNUu2iYJqAnHxw1hainPQVEP1Cz4MQFfcwxz_cpdOwH8WqruLEQ40KU5OcG4RcceoZHE0uHP7H39sRMD6fMJyEr6OpFj0AFnkuwZyfe_1vREPs1j_3DE6tLH6OfhsSWMD2K9_GA2X69hWLOeF2tgialx1fMRCZEOt0YiyjpWsZe-XSdAgg-ELpFa1bOOwMHj2ZyuxNJ7RCvroDiGscAbpjBIg6Eg_Iq1cjvkR94eqblRbQlSu4psxGKMlNy4E65wvd0AK8i9-5lPnKqDytHy8eWvcl1GeMaZY_XWvC7l-zy1HhVW3oFrv0EdD8Rn_z17bYwXH_lEGqBj56oIvW5ewGmOKy_0hHjrR7MDc1dvK15G8LEfC983DmIBhI93GWBN8Yo4nG7PTyQAaTsoCuoAJ77KLbASamZ9jryD49S7DW6ScJU4zfBkzqUd15iEaov44fUhCPFi3o8uWF2iM7Yf6F7J9HJvndsProqOI0kjDckHggl5udDCaqQ7mL-tHWF74JmGwivth59nnmrS0irHB8JB19YCn2EqNiNfVSGjTBO99SAnNz7QTQ7unwMS0VPp2uxUWctvnqQlKSio2sSN-vl9HQomAPXodjroBX5fi0JUrW6EeMcZWzexB-cleEmxCitlK5rXLeJ8rtD7F3A-Ql1iPLnGBpzfPCQqxM9r9aF_PvZKLUtB11elWfr1zTjdGgg0L4Mz1GP98BKmIPhxmvMmWQEpuKETBUmNqXJJm0ZpX61Ql1NF_BcS5HNDpJPazcRpMWI8wLwdcr2MNUFueCOecZj2qXHtGtfCl3S9ddpT41vKoOyhum91TXjIuCyY2w9t9EJwmD0Y24v_-i0fBSVHHU4xMPFuS6VSUiD-HJcogJ1ZdFFVjw8QZ7IL8xzOGlcTxxhFl5qAyVI4Hq-eS6BiAWGuc8J_mWVC0Osnr-7Lt7TB6es35eRe0Ngryg1RaPOFn_Y-wgKmEOA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0cd05b95b69579a0016b24f6b5393c87d2bb96d4411ba0151f",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3748,
+    "completion_tokens": 905,
+    "total_tokens": 4653,
+    "cost": 0.0094305,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 3745,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0094305,
+      "upstream_inference_prompt_cost": 0.0003805,
+      "upstream_inference_completions_cost": 0.00905
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 178,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

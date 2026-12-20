@@ -1,0 +1,58 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_12",
+    "apps": [
+      "com.google.android.documentsui"
+    ],
+    "goal": "将workspace/raw中的note.txt归档到workspace/final中.",
+    "mechanism": "在系统文件管理器中选中 workspace/raw/note.txt，使用「复制到」将它复制到 workspace/final。确认目标副本可读后，只删除 raw 中的原件，不操作 final/report.md。",
+    "basis": "已确认 DocumentsUI 能把共享目录中的文件复制到 workspace；这里用复制生成目标副本，再删除源文件，完成归档。",
+    "check": "确认 final/note.txt 与 fixture/raw/note.txt 字节一致，raw/note.txt 不再存在，且 final/report.md 与其原始参考文件字节一致。",
+    "unknown": "仍需确认复制目标选择器允许选中 workspace/final 子目录，以及 workspace/raw 中的 TXT 文件有删除权限。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "d704cc6893be9ba4cec9"
+    }
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_31",
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace/raw 中的 note.txt 转换为 PDF，并将生成的 PDF 归档到 workspace/final 中，保留原始 TXT 文件",
+    "mechanism": "在 Collabora Office 中通过系统文件选择器打开 workspace/raw/note.txt，按纯文本导入，不保存对源文件的修改。将文档导出为 PDF，先保存到共享的 Downloads，再用 DocumentsUI 将生成的 PDF 复制到 workspace/final。",
+    "basis": "已确认 Collabora 能将导入的纯文本导出为可提取原文的 PDF。驱动能力用于把共享下载目录中的导出文件复制到 workspace，完成最终归档。",
+    "check": "确认 raw/note.txt 与原始参考文件字节一致；确认 final 中有本次生成的 .pdf，且提取出的文本符合 fixture/raw/note.txt。",
+    "unknown": "仍需确认此环境的导出选择器可写入 Downloads，以及 DocumentsUI 可将 workspace/final 选为复制目标。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "d704cc6893be9ba4cec9"
+    }
+  },
+  {
+    "id": "C03",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_32",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot"
+    ],
+    "goal": "将 workspace/raw 中的 page_content.txt 转换为能够正常渲染的 HTML 文件，并将生成的网页文件保存到 workspace/final",
+    "mechanism": "先在 DocumentsUI 中把 workspace/raw/page_content.txt 复制到 workspace 根目录作为临时工作副本。用 Collabora Office 的系统文件选择器打开该副本，按纯文本导入；若提供 HTML 导出，则将其保存为 workspace/final/page_content.html。确认输出后，用 DocumentsUI 删除临时工作副本。",
+    "basis": "驱动能力用于在 workspace 根目录创建供 Collabora 打开的工作副本；该位置的 TXT 交接和纯文本导入已经确认。HTML 导出仅有 R05/H05 的未验证线索。",
+    "check": "确认 final 中存在本次生成的 .html 或 .htm 文件，能正常渲染，呈现内容符合 fixture/raw/page_content.txt，且 HTML 验收结果为 error=0。",
+    "unknown": "需验证该版本是否为导入的 TXT 提供 HTML 导出、是否允许保存到 workspace/final，以及生成的 HTML 是否满足指定验收。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "d704cc6893be9ba4cec9"
+    }
+  }
+]

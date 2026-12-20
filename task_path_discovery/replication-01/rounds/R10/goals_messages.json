@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "你负责生成单阶段任务目标。每条写 goal、initial_state、success_criteria、rationale。\n保留输入 seed_id（能力种子使用 null）。目标、初态和验收条件保持应用无关，\n不得指定品牌、包名、应用私有位置或操作步骤。返回 {\"tasks\":[...]}，整轮最多三条。\n没有合理任务时返回空列表。\n保留核心操作效果，迁移到另一类对象。解释迁移后的需求为何成立。"
+  },
+  {
+    "role": "user",
+    "content": "{\"seeds\": [{\"task_id\": \"task_03\", \"goal\": \"将workspace中的图片202211111111.png顺时针旋转90度并保存在原目录.\", \"initial_state\": {\"workspace_某应用\": [\"202211111111.png\"]}, \"success_conditions\": {\"all\": [{\"id\": \"task_03_1\", \"type\": \"image\", \"extensions\": [\".png\", \".jpg\", \".jpeg\", \".webp\"], \"changed\": true, \"operation\": \"mae\", \"reference\": \"standard/STD.png\"}]}}]}"
+  }
+]

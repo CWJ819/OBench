@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797583617-2ZGKuNEWWTsNFk4YTgrZ",
+  "object": "chat.completion",
+  "created": 1797583617,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": \"task_03\",\n      \"goal\": \"将工作区中单页平面图文档的页面顺时针旋转 90 度，并将文档保存在原目录。\",\n      \"initial_state\": {\n        \"workspace\": [\"平面图.pdf\"],\n        \"document_state\": \"文档仅有一页，图框、标题和图例均完整可见。\"\n      },\n      \"success_criteria\": [\n        \"原目录中的平面图.pdf 仍为单页文档，关闭后重新打开，页面显示方向较初态顺时针旋转了 90 度。\",\n        \"图框、标题和图例完整保留，无裁切或镜像。\"\n      ],\n      \"rationale\": \"将旋转对象从位图迁移到文档页面。平面图横置时，需要校正整页方向以便阅读，同时保留原目录中的文档，避免已有引用失效。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 236,
+    "completion_tokens": 226,
+    "total_tokens": 462,
+    "cost": 0.002732,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002732,
+      "upstream_inference_prompt_cost": 0.000472,
+      "upstream_inference_completions_cost": 0.00226
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

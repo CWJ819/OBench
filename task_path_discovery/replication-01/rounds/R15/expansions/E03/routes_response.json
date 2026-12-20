@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797612400-tVqxZDw78HJHZX8cKvNH",
+  "object": "chat.completion",
+  "created": 1797612400,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"task_46\",\n      \"apps\": [\"com.google.android.googlequicksearchbox\"],\n      \"mechanism\": \"在 Google 应用中唤起 Google 助理，发出「开启省电模式」指令，由助理直接切换设备的省电模式，不进入电池设置手动开启。\",\n      \"basis\": \"Google 助理可作为设备控制入口；若该指令受支持，这条路线会直接切换系统状态，与已有的设置页路线不同。\",\n      \"check\": \"保持设备未连接电源，核对系统省电状态已从关闭变为开启。仅收到助理回复、打开设置页或配置自动开启条件均不算成功。\",\n      \"unknown\": \"尚未验证该版本 Google 应用在此设备上能否唤起助理，以及助理是否会直接执行该指令，而不是返回搜索结果或打开设置页。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrJWN0gqb1DlpetRHoKEgPZPLBm1p8HrLT_wfHSDn2rxejzphdpAlXRI4QTZHP9RXxbMS6pA9IJlbBURAQur0C0VVeu-EjFwT5gXahMYlYtN5ZWS1MWBtU_c3rPTusaGGLcdhhS4N2N4NvUfkTlMCIbmV-3ZOujVnUwnn9Ql2zBGfE21Rt-UgQOZ7YtoW_NXpeKROQBb5-NsSj1Pri1TXsfx1whFqGbd9AkIfjRksAGT5QGzkWmIJPzNns1ro4shU9OYA6zW_GlCBAIziwFLnIfbmhTSxsEywUP9VJKbvZXFklYcdd0PO9jI72PICfmhqgZ3hmS7fYhBkTFcB0T03FdB9bzkW6csShYmhESjsflQjmAO7toWVvNxFYcJAOAoBhrNga0Fl_8pEPTlBtUxBDlsf3L2LLUr68lXqYgEer2r4JGenBDNf8dVAv62AfLr4M2k2Rmty-lgnWOWID-sYOzeeGyOm9e7sjc8C8RoNFF8KBlDSYgU8EPmV-lIilBzbMeTa-9Q_i5rGnJwVfTkWbO5KbiXq4PINYzfeTWJO-n3_VC8pTpf6riZDB9Cn8K9lzQKtRwFtSzgGyz_KYfp5NW_GUcalbW8_CR_eSJMjbeHcz-BsG4H_rN5W3UhpwGxs1slzMOjSUxhjWSKIpQxRUDQihkuRXjDL0mQy6bw4RPWzy9tMeJoApp9bf99DDKf3owtbY0EAvyeW4Tm2S35JPaQaYJL6pC3CAyzJrE6TnaIvbaFKxsEzle1DnXmzx2wDWMpugdXS5Lwua3zAtBoy3UMsbizijITOVeYtcq4uCMEHfabn7KOpUiiUa7EoQTuRdhplsmaIj5cZfxIqMndwLXFI8Qr2ZWp7ZrOI6hVlKoBAGsA-jmV1a-iby-oC8B-hdgsWd1kICh6AsOkaoc_AmeXgl_wc6OwwAzzmPHo7_mRlS7iXbqOknI8ZdcVu-GMldM4capyDd13SzC8xZl6TkHvuEmXfjq7vULAZOgpfj_1eUFe_cRcQM8wWVI3pEI66UX2dR_jfDqgOCyS_KE9ybWpRGcs4slH_3FGTdXAomK7f4VRplbGRz_Y62dG-2I1vP-rUxGLYa6SKxtg4HtNdwBmAoPvQ_XlS6ylu3cUWB7UYVeTr1tZR945DTgSrV7Wb83xBFZBimKsXqpzjvyDVWcc8uYNfmifn3wbmH5COub9CT1WGc50e80DiezBb5uaERQ2wKpPYfJkcW6RtQovMuUX3bK2OZ8G1M991MXby6UJAD0mdnvGJYaFWWEAwBq1EY5YjjGgUxpFBVUBIQYa9t2h8p6QeNMClD6Knz7IoZhPUfmVnn2Zge_PKYGNPpzZdJLDdJpGwOliHHA34QfSx7PmekhPUjFRrzLWa8ie_D0DoS2YrKFAhgkrt93AGSMnznwve_yNpok04F2BZigX-Vl-I01lRYjgsvoLK1MFq9X0jETFuFbf8llibH8SYy7Ry3-qW0tryLbFInQFHas5NFZGXfCveRXUeFUbFY4DSOTOip8Rb6DOJR2XFQ78oBXw_91cCimWJtQhUWm7Yus2Dd1Qcjm01r54CWsd_DYFjtZJtdgG3ZrBDNP0QKUtRVheFYx_Ab0s1mUfg6g_8UjjoDx0Ih6hBHrvjtFQVM0O17N6oAo4ZYzLiy15ypYajDlPJ92vKdlrpyGRjXhOeZXdg8kdbiLZOc7msBFVMEzZwV6QTtFUVh56mMnIKtotzzgAxOzUI5POlhA09uIBXByK0eIH_kblGxQnwNYRQsxRRMlrixHpeoJEkcTXbuCngC53wSdWJyYGBaSAyLdDS277TGi4qLkQwGXW-Eh16llDbHWVSd8dMiUVid-o5y9z_UQT0KjmIk-4wKkW_iiKoEHDCS50lCG8Q106mhdyo9qAeMQKZplReeJzxkuWfpfQwfw3U4V_Eis73EKPWqievrRDsxGiIETwVY1xm9xFDkzR-yAXkYi1bUYm2Uc-aUp91Kq65bmb_APXI2CKOK3kTEa4H-QB5oj5tp_9PrCXTj0VQlykex6pAvjw4C3Pep3X9yFANMLuG9nNZZzjWLCnph6mioVec9O8KNEqY1WPE-HgQJOqIfT3dvGybl9_xefBccgShxlRDnjmFvcdEPoSWXBF8rYHBnRwrGn_nk8bjZA_xpfVNFZNynn9LYecOSk9i2ckVroKLie6lxPT4_BYWz5napGZJUwLAlr5uzdAGODShgH3d-JHfRJXjCW3f5DQ4Cwn4VuaKx458wamzhJUZ-9tUcmgNDeuiEkH9Ygeiw_ds2cse_bBKI5PlxiM5Em-NDxpu199vh2bAjTMqkx0br3uTTB7q8Q3UOAr7nXVdDvwbb8GmPIqW_Hp9O8s9mrBP-x-PfajW8n9AFBbetScRIpyvseWifN8H4zMMQr3N5jzfmkkgdnqB_eJy4arALkIfejdaebVDfjeXCRiTpFRS97mt4qakUax-CiQArnQ5FqMCN-WrinmZe2K4Gb3vZ3G-e5WAdQes5b5S1v6lJRZl8_Q9tCfFkAUmrrqFz16wgKatIEgAT2IB9RA4jIzPh9eJORa0znZoFSkWJnzFALh-_Pzsx4_U5xOfrSGH2vSOlH3TnV3Uuix4YCEGjWMPsXJtVYKWpOKj-C_Y834VW_hbPbeaobnsyLVV_K8t5b3Dddm-OcGx-zSFgX1wFuHqNXq45kiQ-HJO3cMO_qVgCN8HkAsU0WDAHS1CjOo_sdp92QLGG0M6sLslfYq84q-MTbeFpa5oxglWbxG_aI9L8yOlL4GXLT3I8vlDd5t8MKFnItqE0Puz86pp9EfgNvXJT8bIhSoL8i8gNb34AaK9rxYx1_FEdp-OMeEeicCFazkXj2tArB-bQ557dpKKYSNZFYIvEFcZXRwo7xuuvH30AQtCbwtLzPNl_IGSMiW4R78sIQ8AIe_Gf23bDsGL-ev0-C9H0QSNM4RUqY5UNkEirBtiKG5cs5s3x0uzjrBnUvUbcL2IAZg492tH3eZzamudexhfM0g1ivaNkocIBHomKDTfr1fuBT1U2unTq7sBb_X4fW_E0lIG3UAwSXK0rE7_yyJGMK20V6sEFG_NTiMnn4qNU37sG-M12ovTzoN9uGYoNe5qeMmA5QFE4GgP2aJEk-ZjOi5EADvCpVgt-wzoylteOmeOzHcBTlgXn4rpjixknoG9JL42fh1EJAWpOj6rRtTb2_Cgo3OQjqp2ExihdpMVIyfctEJC0ydYehgem1zinMiCl9o1hYOnoxHieXZsQuthzwgNj2D62nAmGsgXEWELDS67eyfKepNJgYG7r7GKv_r65Cs6enhXFw0rdYEZUfEEoudesuG4PlLl6EkrnAaK0DcSl4mHnnZBcdeDkdVO2uOKkKcvzpMsLpfNVIsqVDRG3AElrm2rz2ipOrwHaMx4PYOjT1l3EoR4fD_KYZWC-8cMjGcgK78eO8HDZ3KiFG6n2zHgsApZLdw454HGf_zIF3rRcQaX7OXdX-XIjduLNGfh37xWXpwVxiNAsJgxYz2RaxNXyPALhF_8hsOJre5JSE5_QMX9_GydekkQaOiFHCXnqwwloXAJf_8df81K36FoYNV-OyTpLYpXFe6R_HW4Lf7RjgBh6x1NXH0BBw6ArtO_Cs5A1VxrB22usYXpLhryhPNXZlB_leDTUrHsvSyLbrSkn4l4tHWdVQny3RCczOmvPYkiTXdIFYx6gHrl-zH1y403ydmzAWzoaWT4gXWhA_7KjmcC1YjAcPhhOjMCFitSWm-7YYpi1K2KLFOBARHKpkM4HMj0BnE0VOHzdbo4Nd-DfXNArV6VP_35wg3QeOzW8vndq8Pv3kOFTNmIIef6ohEsktVO9DDCBHJyXqUqDUFJ-qWB-8otzEgqhR4RPWQpzFnodR_Xr_PXsPhxOyfPSS_t__O0Hxltr_GoSRQU4NZq_fR6hqKLqZfTrlSDO-KFjp_4Jgtw_2C6cm3gzHxU7pZJWoUrLIS4dZusJu6LAhpmJsMG1tn6MHL1SvXQOtgfEYdb-4qkMM93img5Mv66Dk-M4U7sv30e-ePAeJ7KUUila3zMjoH0qLn-L5_7bccyslQulAB0RrWa3iI4nHX-z-7zYDQ2Mg02h5uLae4eS-m4L6St5T7UqyDAInXTKPpQTjph6_xoTtWljAKnvQLguYW-WNSHZgVYHAAqO7iis4JxHYUynlrmUj7-bbaz5-X5hMAy2d35ghwTGoeF-sHP-_C9toW8-Xj5Ikwd0v7dAf3u2GBSxNJtOGnMAhjv3rDdQtao-3l4D-7SrEA0cmOf5NVae4ijE.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_041cf4e7f50517d6016b2563717f7487d1a6da0aac701af4e7",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7540,
+    "completion_tokens": 327,
+    "total_tokens": 7867,
+    "cost": 0.0221185,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7537,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0221185,
+      "upstream_inference_prompt_cost": 0.0188485,
+      "upstream_inference_completions_cost": 0.00327
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 109,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

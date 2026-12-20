@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797597886-vgOeNkB8IS9qQxXw0zK7",
+  "object": "chat.completion",
+  "created": 1797597886,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": null,\n      \"goal\": \"为活动报名页制作一张 960 × 540 像素的横幅副本，保留海报边缘的日期和地点。\",\n      \"initial_state\": \"本地有一张 1920 × 1080 像素的 PNG 活动海报，日期和地点靠近画面边缘，尚无符合报名页尺寸要求的副本。\",\n      \"success_criteria\": \"同一目录中有一张可打开的 960 × 540 像素 PNG 副本。原画面四边均完整保留，日期和地点未被截断，原文件未被覆盖。\",\n      \"rationale\": \"目标尺寸与原图比例一致，可通过整图缩放满足上传规格，无需牺牲边缘信息。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"为移动端产品列表制作一张 320 × 320 像素的商品缩略图，完整展示商品和配件。\",\n      \"initial_state\": \"本地有一张 1280 × 1280 像素的 PNG 商品展示图，商品主体位于中央，配件分布在画面角落，尚无缩略图。\",\n      \"success_criteria\": \"同一目录中有一张可打开的 320 × 320 像素 PNG 副本。商品主体和每件配件均完整可见，画面未被裁切或拉伸，原文件保持不变。\",\n      \"rationale\": \"整图缩放可满足列表的固定尺寸，同时避免把角落里的配件排除在外。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"为访客指南准备一张 600 × 800 像素的楼层示意图，保留所有出口标记和底部图例。\",\n      \"initial_state\": \"本地有一张 1200 × 1600 像素的 PNG 楼层示意图，出口标记分布在图的四周，图例紧贴底边，尚无适合指南版面的副本。\",\n      \"success_criteria\": \"同一目录中有一张可打开的 600 × 800 像素 PNG 副本。所有出口标记和底部图例均完整保留，原图四边未被裁切，原文件保持不变。\",\n      \"rationale\": \"按相同比例缩小整图，可适配固定版面，并保留读图所需的标记和图例。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1848,
+    "completion_tokens": 589,
+    "total_tokens": 2437,
+    "cost": 0.0105085,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1845,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0105085,
+      "upstream_inference_prompt_cost": 0.0046185,
+      "upstream_inference_completions_cost": 0.00589
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

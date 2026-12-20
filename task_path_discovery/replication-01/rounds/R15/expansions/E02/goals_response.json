@@ -1,0 +1,55 @@
+{
+  "id": "gen-1797612385-2Jp4Id2h3aENQKo7emnm",
+  "object": "chat.completion",
+  "created": 1797612385,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": \"task_02\",\n      \"goal\": \"为海洋地理课制作一页可打印的英文随堂测验，让学生回忆地球上最大的海洋是哪一个。\",\n      \"initial_state\": \"已确定考查知识点为“太平洋是地球上最大的海洋”，尚无学生用测验文件。\",\n      \"success_criteria\": [\n        \"工作区中有一份单页 PDF，题目为“Which is the largest ocean on Earth?”。\",\n        \"题目下方留有可手写作答的空白，页面上不出现答案。\",\n        \"题干是可选中、可复制的文字，不只是图片。\"\n      ],\n      \"rationale\": \"原种子保存的是供阅读的知识卡；这项任务交付的是不泄露答案、可直接发给学生的测验。\"\n    },\n    {\n      \"seed_id\": \"task_02\",\n      \"goal\": \"为太平洋地理课准备一条可复用的地图定位记录，供学生用十进制度经纬度找到檀香山。\",\n      \"initial_state\": \"课堂已选定檀香山作为太平洋岛屿城市的示例，工作区中尚无该地点的坐标记录。\",\n      \"success_criteria\": [\n        \"工作区中有一份纯文本文件，包含地点名称“檀香山（Honolulu）”和一组明确标注纬度、经度的十进制度坐标。\",\n        \"坐标指向夏威夷瓦胡岛上的檀香山市区，经度以负值明确表示西经。\"\n      ],\n      \"rationale\": \"学生需要的是能输入地图并找到具体地点的坐标，而不是另一份关于太平洋面积排名的说明。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"为课件审阅准备一个可复用的透明“样稿”角标，叠放在页面上时不遮挡角标外的内容。\",\n      \"initial_state\": \"有待审阅的课件页面，尚无独立的透明“样稿”角标素材。\",\n      \"success_criteria\": [\n        \"工作区中有一张 320×120 像素的 PNG 图片。\",\n        \"图片中有深红色圆角底块，白色“样稿”二字在底块内居中。\",\n        \"底块外的区域透明，叠放后可透出下方页面。\"\n      ],\n      \"rationale\": \"这是用于标记审阅状态的独立叠加素材；透明区域使同一个角标可以放在不同背景的课件页面上。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrJWNl_u5_DHKfWZ5OKkAxGS64_eZd8Raxtj8mNLNDytgSUX4B18JO1jAJvzhsUo1ja7xpse5M4OGOqF3tuE3M8KIoGKu8ANC29blCilG3Q6Xnv6ZtYdRdQr-iKOpZYkxLZtrDSSWTXs63e8CHOcOtcdP87WFv9tLCII_WyQU0yKuG2_p6o5euoLtHJ5NmBdAf4WnvKjHFUu_mb-4Jh5GozPhrQXWQBBJGsR1ez3Z6mylxPxHdaErlz3VZZM5FsJxYjNfcPmPli3zsIKKkIhc0PUIpzkDPSinnjIgmqoths7vzqXDHb8ID5zKBArjX5GZRg6NaWAogVi31I7eMJBX4-FTpQz-VCZWD7yHZ7YcZnoD4VCsWI9QLWIrEASJYoQusSQuzy5uPPSF8ecdT9hEMiUEEYZS-u8eIL3cq9-WA7ifmOq3B-0KDe2iEhKZioqZ2CXY7TBgX13gj6Cpbw7XFyMkacA_ySPc5yC0ApCzM9SChgQweutFf6ekKL9qewA39m-hRBd2PYCQ5kt4TEni3gAgQEHRTXZDruA-_ICVNMexFk1z6idJhmqJZFAX_xiac4GQeo1MkF7oWguA6BJ9hHxuYJPhvTh-JRMOUSBZqvSKgLIqv4aYmP0hypWM78YPKIv6sJsWHeYdnqk9yQrltWSNLa5iF9WKJSnNklQFtB6dXFQyfp2RH1AxhaEx9-pYux8FWZhTVtx6JfmAYwMxD4EGqnCOGPUlNQIAvkC2Wd6C-qyrXhrBtjFoUxsnKVQ2G7XvKjT-_cMcYx7iYcIGhQY2JvCnNYF0HfsHWQUa5yV0OuMfcm37VOLrmkBqVWXzNEsLt_RLCNMozQeufWmI30f54gSR_BuTUvvRGK0OVU3q5p_00jiOt3H0HVmF_aMxCFSq38CX0MxJcUH2oHJpoW17yXyCPUMPymqOYjdDBYa1G-uca_r9wr8hZcWma4G1hBTkVgYMFxffLShjWgFmCf8VER5JymyDZ4Xsm-oS6GsSlx5Ylf9IlBf9tlKe53swR0WbXwGrarVYSfH-63nARt3WU44ZRfhd4zNyfRukT371Y0Ak6owUZXd3DqASIyG6GCuhwn48YTwmrKOcsCw84W1NdheQcG2L932WN79hHzaEwEun2S-zroDyvKf3i-HnUw4pp1f9pPwmEtZCDECRsi6vm3FSvWZGd2-aQX2UhHl9hVbaB5wgkywKDmAqlDjHVUya5imXpfAHRrTgugLHSUA_9WNbIvbYcybhWLx9uNliklGeq3XMgxgbxG0OdCcjuMTXI7CDckQE_plMtWVk_st7WfbzAfbusEA-lOIKfXWs3WsvCsY-oU1fXyF6aG4enCryGyflX_b1IRHOBVic2oyIPRmEJ7TFqQdoDTyu3Z1UhvaYoUgQyLFnmGiwMK3KVzHBjINiCqp4TIBv8sySyznWtyR6cRad7Fy7xibenmMzlz6BAU6QGRVjbppB2vrbf12Zy2v-D5iwDRCM6KXU_DiaeHQ6Y749P-DK4ImGAJWXRa15RsCAAUVpn6_gDqM3l_xKJ3QEizoU1FmxmtpVrrU_4EqRLhMUMtph3_IJfgLDweHDu4_Xd16N2DDEnyBthxszKwoWIJXvEGNcCPJhvjAz-T3sJUKvGKkJcPNjpq3Rx8OIQG0KTLiageo1yQXu1tdYVskAeQPcFqujOlcKfmeflkNJKRt6xuLjv_or5S1jxkUa8tIxlpk-37h553vnkYFXsNKlXIM5S0rD_hxon4aaXPaMFhnJGssiN2ubvbqEucyY9GgyghtX-H4pPLhIMTBvLkEyxsNUHb14dbWa-liPbo9xvwYUQJtSp3P9DDI2j0mUh5Flf4U5wMT2Ej3GekYIczQFBsQSAAZSqTBy0BTGOb_zYI2xo5yu7-zCcu9MAH6CYsJNEf4saNZ-8k0vp5K3ciW-cqTlrIMrcx_B9zbb513yyLGHIHtb32xT-P3yyxPNNtuKZLKoInYhYa-bwxlPkk2aYXYW52oEAaFLezbDFqbWi_s4m56xhu2rHgcdmpeowljatDsyY2B1pGPIJNzMkstfK8ljh4mYrhRZSDoapr4PtkPoGtoph6bt-z6n-nDtRnJSakuVEcRrb1trllas1TMBzx57zj_zWkNV32ftnOivVdszp1nQx3IJVynW7q_lfvq2GDEFHMO66vMnqcemYiHrFabqYuebWt9EcM_x1KnxbMKfLN7LLgWoilvl2uhwe7BLfwiKMTsg5ZWVggIjpmjZdYIVIwKUGBoK47-vWC8vkEWyx5vHyOMivq-AIQNod8HnQpYzOmWd30qGUZihG_905Fa5KkfrhvAjw-gcJociPwauwmhYpj1NzYvzLEt9HRE1XqhMYOGq4GPxpPbZtmnftnXYDC7LemwrTa6geqUgE5wBcEP2Sz-Putm8wjDbNbToG2Itwa6SgUxtq4nHU5VZVCENmrwZFxfHKsi-tOudZVsS_Vws_c4bhXs8qhhZxdPyNLPalcUxZeqGtmfH5Jt9cbFmNeFN-HWNhLJNTNhU0SbKJNNYEBfGIbb9ZgLkltbr4RBKSC89NSdhxHWd0q0F5RcEhYVUfSRHOWfg5TeV89mmZAE-VjZeREP_8MaWhbdudmU0b-co3W8U7uiiRuZ1LO9sC_n3PH1P6R0XfFwyjlW59EWjddZLfkoj3Kj787DqDr_6FZmn9RWk2HVV84NIYSzQz5fWpzMb5xLWdDLtY1c_XwseSP8HEFsyG_yTNrduYfUPLrndYA1rM5NWe-lGVtkpzyuQfII_g6MOyePf5RtKd0Ki_Qw3pG3f7Zvg3kHOqvoWKPO7at-n0tBaMtq0ebykuP-ERQqfZRiFR12rAVywPA4NyqeqL6_yH4DpWrjseV89IpLYcWW0qvbYAWODswNddi-dZYAPW66YRLaHT-ISkCvE-iBgw8gtm6oBigu3UADbhNYE04CO7A8_WpCbZ8aXP8v-s0Q811cJ4ceQnMvh0203SspQ-h8veXj86Y_HCe_NdDaDQm6edROByUWuTyseZ71u6JL5KGm1B3L-e-eFrxeOi3TiHOoOTWDgMKN1ickAXy5vdv9sIa9wxjG59IwFdtewAPXIXFJEgz-Yf8i4yGnJgVqfGTVjIL7Yh2jPNAzW8dq7W51hdCpQptQwmyqOdRSFqkratYw4TUGWgtIYaI0HtCOBMP3ahvXhurBUwqI2_mq3WGayGMWZsFhdLfqEju40YOQl_qR0KMP1IOIbOYWwSGfHIQgOQIszL3ir-3RoIcEmUJBSCJmbvuMZtcuxC8oEOgFTb5aVVYzNM9t3x8qIQkSHqmLzmog0T6w5Ezo5piwgmF29HedC9ZBP77xVgEhP-M6lAQckKSO3lSSxt_aSTi8GeI9ZVRIrppKQKpYHAWTjhJLjmb5PaIS-eo0aJca640DMP-3h9EgC1PTo_EIuUzw1gkvw0j0YJaWMn01bu2O_eKInVsXT-clcUBqQiMTn1YrS3UbbixBeXHGZkgeC1dUIXw1nB2q93KIDn1nT2b_NdamxRatS0cRi36XxOowUEgOLm7Nzlz3xgiqA3LWZ79ks0hqMvVCBiy8um_nDUShiYYJdCVxY08GoilDn4paRDzrzMRPmdzJ-l6-Egqbuax7r7Xzemq-BgHzIFCkgNgwwCTzgm8pT2enQuDhAXW5leyZgN8PRER1cuKKERm9o27Jz0eF3F0yCxgSCZwY0hj2mMMEOpZy47I1YVk3gseg7Cx4uTSYUj9VYBAeISRYIUx06mx_kQTZubHe0K9p9gaJQo-hGUmIoYscuI0H2nqZcuwnG9B8Ewr4IhjAKzrL0Qu6eFUs939A3gMu1FKrixHMvITTpBsiE8.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_051b0b97f51a7a55016b256362967487d1bd5fbff8ac257443",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2080,
+    "completion_tokens": 689,
+    "total_tokens": 2769,
+    "cost": 0.0120885,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2077,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0120885,
+      "upstream_inference_prompt_cost": 0.0051985,
+      "upstream_inference_completions_cost": 0.00689
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 76,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797597920-kg10BKAqdAPm0rDFh3QS",
+  "object": "chat.completion",
+  "created": 1797597920,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": \"task_06\",\n      \"goal\": \"将图片 202211111111.png 转换为单页 PDF，便于将整张图片作为文档归档。\",\n      \"initial_state\": {\n        \"可访问的本地文件\": [\"202211111111.png\"],\n        \"尚不存在的输出文件\": [\"202211111111.pdf\"]\n      },\n      \"success_criteria\": [\n        \"生成可正常打开的 202211111111.pdf，且仅有一页。\",\n        \"页面完整呈现原图，四边未被裁切，宽高比保持不变。\",\n        \"原 PNG 文件未被修改。\"\n      ],\n      \"rationale\": \"保留同一张 PNG 图片，将用途从设置壁纸改为文档归档。原图读取和文档 PDF 导出已有验证，但图片转换为 PDF 的具体路径仍需另行搜索。\"\n    },\n    {\n      \"seed_id\": \"task_06\",\n      \"goal\": \"为图片 202211111111.png 制作带有“归档样张”文字标注的副本。\",\n      \"initial_state\": {\n        \"可访问的本地文件\": [\"202211111111.png\"],\n        \"原图状态\": \"未添加“归档样张”标注\"\n      },\n      \"success_criteria\": [\n        \"存在可正常打开的独立图片副本 202211111111_annotated.png。\",\n        \"副本保留原图的完整画面，且画面中清晰可见“归档样张”字样。\",\n        \"原 PNG 文件未被修改。\"\n      ],\n      \"rationale\": \"文字标注可以说明图片用途，是独立于壁纸设置的操作。图片读取和编辑副本保存已有验证，但为现有图片添加文字的路径仍需另行搜索。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1899,
+    "completion_tokens": 417,
+    "total_tokens": 2316,
+    "cost": 0.008916,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1896,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.008916,
+      "upstream_inference_prompt_cost": 0.004746,
+      "upstream_inference_completions_cost": 0.00417
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

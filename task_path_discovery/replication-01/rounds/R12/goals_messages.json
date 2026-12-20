@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "你负责生成单阶段任务目标。每条写 goal、initial_state、success_criteria、rationale。\n保留输入 seed_id（能力种子使用 null）。目标、初态和验收条件保持应用无关，\n不得指定品牌、包名、应用私有位置或操作步骤。返回 {\"tasks\":[...]}，整轮最多三条。\n没有合理任务时返回空列表。\n从给定能力描述联想能够独立成立的用户需求。能力可以是核心功能或前提。"
+  },
+  {
+    "role": "user",
+    "content": "{\"seed_id\": null, \"capability\": \"能新建和编辑纯文本文件，并以 .txt 格式保存到系统文件管理器可访问的位置。\"}"
+  }
+]

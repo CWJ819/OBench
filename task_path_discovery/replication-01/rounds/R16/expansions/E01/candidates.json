@@ -1,0 +1,46 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "把出门提醒设为主屏幕壁纸，让用户解锁后不用打开文档就能看到提醒。",
+    "mechanism": "在 Collabora Office 打开已有提醒文档，调整字号和页面缩放，让“出门前请带钥匙和门禁卡”及四周留白清晰地显示在同一屏，再截取系统截图。从 Simple Gallery 自身的图库中打开截图，裁掉编辑界面并保留留白，另存为图片。再从图库中打开成品，发起设为壁纸，参考当前主屏幕图标布局调整文字位置，在系统预览中仅应用到主屏幕。",
+    "basis": "驱动能力 R02/H06 用于在截图前一次呈现完整文字和裁剪所需的留白；R02/H07 已确认 Simple Gallery 能裁剪并保存系统截图，R04/H05–H06 已确认从图库发起壁纸预览并应用到主屏幕。",
+    "check": "返回主屏幕，确认整句提醒清晰可读，未被屏幕边缘裁掉或被图标遮住，且文字四周均有可见留白；若位置不合适，调整图片中留白的分布后重新应用。",
+    "unknown": "已有文档的格式未说明，需确认 Collabora 能打开并调整其排版；主屏幕图标分布及系统对壁纸的实际缩放和裁切需在应用后核实。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "d998baf8b05a39baac06"
+    },
+    "initial_state": "设备上有一份写着“出门前请带钥匙和门禁卡”的文档；当前主屏幕壁纸不含这条提醒。",
+    "success_criteria": "主屏幕已应用包含该提醒的壁纸。返回主屏幕后，整句文字清晰可读，没有被屏幕边缘裁掉或被图标遮住，文字四周有可见留白。",
+    "rationale": "用户需要的是日常可见的提醒，而不是一张需要主动打开的图片。完整文字和周围留白为避开主屏幕图标提供空间。"
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "为社区活动的签到桌准备一份可直接打印的单页 PDF 提示牌。",
+    "mechanism": "在 Collabora Office 打开已有文档，将“请先签到，再领取活动资料”放大为适合打印的字号，并用页面缩放检查完整提示语和四周留白。通过文档的 PDF 导出功能生成文件，不使用截图；在系统保存选择器中保存到 workspace，随后从文件管理器打开成品并查看打印预览。",
+    "basis": "驱动能力 R02/H06 用于设置实际字号并在屏幕上检查文字和留白；页面缩放只影响编辑视图，不代替字号调整。R02/H04–H05 已确认文档可经系统保存选择器导出为 PDF 并写入 workspace。",
+    "check": "确认 PDF 可打开且恰好一页，页面只有完整提示语及周围留白，不含编辑界面元素；在打印预览中确认文字清晰、字号足够大，且没有超出可打印区域。",
+    "unknown": "已有文档的格式和纸张设置未说明；需确认 Collabora 能编辑该文档、当前环境能从成品 PDF 进入打印预览，并按预览所选纸张核实可打印边界。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "d998baf8b05a39baac06"
+    },
+    "initial_state": "已有一份普通字号的文档，正文是“请先签到，再领取活动资料”，尚无可打印的提示牌。",
+    "success_criteria": "生成一份可打开的单页 PDF。页面只显示完整提示语及周围留白，不含编辑界面元素；打印预览中，提示语为清晰的大字，且没有超出可打印区域。",
+    "rationale": "签到桌上的提示需要让来访者一眼读懂。交付物是排版已经确定、可以交给他人直接打印的单页文件。"
+  }
+]
