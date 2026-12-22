@@ -14,12 +14,12 @@ import shlex
 import subprocess
 
 from plan import HERE, ROOT, build_context, candidates_from, read_json, request_candidates
-import capability_groups
 import scheduler
 
 PACKAGE = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+")
 ID = re.compile(r"[A-Za-z0-9_-]+")
 SCOPE = ("app", "operation", "input", "output", "conditions")
+TASK_REJECT_REASONS = ("unclear", "near_variant", "unnatural", "impossible", "out_of_scope")
 TASK_VARIATION_GUIDANCE = """只扩展出有独立用户需求的新任务：新增的操作、对象或约束必须源于实际使用场景，并实质改变用户想得到的结果。若去掉差异后，用户的目的和有用的交付结果仍然相同，就跳过该候选。"""
 DISCOVERY_PROMPT = """根据种子和可用应用，独立扩展新任务和旧任务的替代路径。
 只提可操作的候选，不判定任务或路径成功，不生成 mask。
@@ -32,13 +32,23 @@ goal、mechanism、basis、check、unknown 均为非空字符串，check 用自�
 goal、initial_state、success_criteria 只写用户目标、任务初态与可验收结果，
 不指定应用、包名、应用私有位置或操作步骤。具体应用与操作只写入所提路线及其验证说明。
 用自然语言说明各条路线需要的软件能力，随后由独立环节决定哪些能力需要实测。""" + "\n" + TASK_VARIATION_GUIDANCE
-PLAN_PROMPT = """为已经生成的候选找必要的应用能力前提，从提供的能力事实中选匹配的记录。
+PLAN_PROMPT = """为已经生成的候选找必要的应用能力前提，优先复用提供的能力事实和待验证线索。
 返回 {"requirements":[...]}。每项包含 candidate_id、app（安装包名）、capability、
 question、check、fact_id（已验证记录 ID 或 null）、lead_id（待验证记录 ID 或 null）。
-capability 是一句能让人听懂、可以验证的自然语言描述。仅在文件格式、入口或保存位置
-会影响结果时才在同一句话中保留这些条件。不要拆成对象、操作和输出。
-共享前提使用同一能力描述。若引用已有的能或不能，使用该条的 ID，并复制它的 capability 原文。
-若待验证线索与本次前提的应用、操作及约束一致，填写 lead_id 并复制其 capability 原文。仍须生成工单。
+
+capability 写应用一般能完成的、可跨任务复用的能力，不写只属于当前任务的实例。
+把源文件名、具体子目录、数量、像素尺寸等本次参数放进 question 和 check；
+只有真正限制能力是否成立的条件（输入输出格式、离线要求、权限等）才保留在 capability 中。
+不要为了抽象而扩大已验证范围：只确认过“复制到 workspace”，不等于确认了“复制到任意目录”。
+
+已有能或不能的 fact_id 覆盖本次的一般能力和适用范围时，直接填该 ID；不要因为具体目录、
+文件名或措辞不同，就把同一能力另建一条。引用 fact_id 时，capability 仍必须是一般能力描述，
+但不必复制旧记录原文；程序以 fact_id 对应记录为准，本次实例细节写在 question/check。
+待验证线索覆盖本次需求时，直接填 lead_id 并沿用该线索的 capability 原文，仍须生成共享工单。
+如果只是相似、不能确定已有记录是否覆盖，就令 fact_id 和 lead_id 为 null，提出新的能力验证，
+不要硬引用，也不要假设它已经成立。fact_id 和 lead_id 只能来自输入提供的记录，且应用必须相同。
+共享的未知前提使用同一条 capability 描述和同一个 ID。
+
 候选路线上的各应用分工要明确，能力通过不能证明整条路线通过。
 不把看到入口当成跑通，不将应用清单或文档当成实测。"""
 FEEDBACK_PROMPT = """解析一个能力工单的人工反馈。返回
@@ -53,6 +63,24 @@ task_id 填现有等价任务 ID 或 null。按目标、初态和验收条件判
 1:1 与 16:9 不等价；明确要求保留原图、指定副本名称等约束若现有题未要求，也不等价。
 仅更换应用或实现机制不产生新任务。不要把任意的素材文件名变化当成新任务。若信息不足以确定等价，返回 null 并说明原因。
 程序将排除匹配成功的候选，请只返回高置信度的等价匹配。"""
+
+TASK_MATCH_PROMPT = """候选任务目标已经生成，路径还没有搜索。先只判断每个目标与已有任务、
+本轮更早保留的目标之间是什么关系，再决定是否进入路径搜索。
+不要判断能不能实现，不要考虑应用能力、可用应用或可能的路线。
+
+返回 {"decisions":[{"goal_id":"G01","relation":"duplicate|near_variant|new|uncertain",
+"matched_task_id":null,"matched_goal_id":null,"reason":"..."}]}。每个 goal_id 恰好一条。
+
+- duplicate：目标、初态和成功结果实质相同，只是措辞或无关紧要的表述不同。
+- near_variant：去掉不必要的细节后，用户想要的结果还是同一个任务模板。像素尺寸、颜色、文件名、
+  保存目录、输出格式、是否保留原文件、多一个可选约束等，常只是模板内的细节变化。不要因为字面上
+  不完全相同就放行。
+- new：对象、操作、期望结果或必要约束有实质变化，用户会把它当作一件不同的需求。
+- uncertain：不能有把握地区分上述情况。
+
+duplicate 和 near_variant 必须指出 matched_task_id 或 matched_goal_id 恰好一个：
+前者来自 catalog，后者来自本次 goals 中更早编号的目标。new 和 uncertain 的这两个字段都为 null。
+new 也要写清楚为什么不是仅增加或更换细节。只返回判断，不修订候选。"""
 
 
 def store(path, value):
@@ -142,14 +170,12 @@ def database(project):
             if entries and all(PACKAGE.fullmatch(key) for key in entries):
                 data[group] = {key: {"app": app, **item}
                                for app, records in entries.items() for key, item in records.items()}
-        capability_groups.sync(data, capability_text)
+        data.pop("capability_groups", None)
         yield data
-        capability_groups.sync(data, capability_text)
         if "scheduler" in data:
             scheduler.reconcile(data, project)
-            verified_tasks = {row["task_id"] for row in data["paths"].values()
-                              if row["status"] == "verified" and task_exists(data, row["task_id"])}
-            scheduler.sync_opportunities(data["scheduler"], verified_tasks, scheduler.positive_ids(data))
+            scheduler.sync_opportunities(data["scheduler"], seed_task_ids(data),
+                                         scheduler.positive_ids(data))
         store(path, {**data, **{group: by_app(data[group]) for group in ("capabilities", "leads")}})
 
 
@@ -203,6 +229,18 @@ TASK_DIRECTIONS = {
     "scenario-intent": "从种子推断合理使用场景，提出同一场景中的独立需求。允许改变对象和操作。",
     "capability-to-task": "从给定能力描述联想能够独立成立的用户需求。能力可以是核心功能或前提。",
 }
+CAPABILITY_TO_TASK_STYLE = """以下只是已有任务的表达风格示例，不是本轮要生成的任务；只模仿它们的简洁程度和粒度，不要照抄对象、素材或约束：
+- 请告诉我 workspace 中图片 202211111111.png 的拍摄日期和时间，精确到分钟，并用 JSON 格式回答。
+- 请告诉我 workspace 目录下的文件 note.txt 中的总单词数是多少，用 JSON 格式回答。
+- 将 workspace 目录下的文件 note.txt 中的内容以 .pdf 的格式导出到原目录。
+- 将 workspace 中的 jan.csv 和 feb.csv 中的内容按顺序合并为 sum.csv 并保存到原目录。
+- 开启暗色模式。
+
+能力种子模式的具体风格要求：
+- 优先写成普通用户会直接提出的一两句简洁请求，讲清目标、必要输入和结果即可。
+- "源于实际使用场景"不要求编造人物、职业、赛事、课程、拍摄计划或项目背景；只写理解或验收这个需求所必需的最少事实。
+- 不要为了显得完整、新颖或可验收，额外增加复杂的时间表、统计规则、多步流程或交付物。
+- 如果一种需求只能靠编写这些非必要细节才成立，或只是把示例换个说法，就少提或返回空列表，不要为凑满三条扩写故事。"""
 EXPAND_MODES = ("baseline", *TASK_DIRECTIONS, "capability-to-path", "task-to-path")
 GOAL_PROMPT = """你负责生成单阶段任务目标。每条写 goal、initial_state、success_criteria、rationale。
 任务种子必须逐字复制 seeds 中对应的 task_id 到 seed_id。只有能力种子使用 null。目标、初态和验收条件保持应用无关，
@@ -212,10 +250,20 @@ ROUTE_PROMPT = """你负责搜索完整的 Android 实现路径。只使用清�
 检视已有路径，避免相同应用序列或仅追加无关应用。不要改动输入目标、初态或验收条件。
 unverified_leads 是待验证线索，可以据此提议路线，但需注明未知前提。允许找不到合理路径。
 对新任务，返回 {"routes":[{"goal_id":"G01","apps":[...],"mechanism":"...",
-"basis":"...","check":"...","unknown":"..."}]}，每个 goal_id 最多一条完整路径。
+"basis":"...","check":"...","unknown":"..."}]}；同一个 goal_id 可以有多条不同的完整路径。
 对已有任务，使用 seed_id 替代 goal_id。seed_id 必须逐字复制 target_tasks 中的 task_id，
 例如 task_06，不能填写 verified_paths 中的 path_id。整轮最多三条。
-如果提供了驱动本次搜索的能力，解释它在完整路径中的作用，并将该能力所属应用列入 apps。"""
+如果提供了驱动本次搜索的能力，解释它在完整路径中的作用，并将该能力所属应用列入 apps。
+
+routes 整轮最多三条。对同一个目标，如果确实存在两条或三条在应用集合或关键能力链上实质不同的
+完整路径，请在同一次返回的 routes 中尽可能一次全部列出（最多三条），不要每轮只给一条；
+若确实只有一条可信路径，就只列这一条。不要靠改顺序、重复往返或增加无关步骤凑数量。
+每个目标可以有一条或多条 routes，也可以在没有可信完整路径时放一条 no_path，但同一个目标不能
+同时出现在两边。没有可信路径时，不要为了凑路线而添加无关应用；把它放进 no_path，并写明原因。返回：
+{"routes":[...],"no_path":[{"goal_id":"G02","reason":"...",
+"blocking_requirements":["应用包名和待验证的前提；如果没有可具体指出的前提，写空列表"]}]}。
+对已有任务，no_path 的条目也使用 seed_id 代替 goal_id。blocking_requirements 只是待验证假设，
+不是已经证实的能力结论。全部没有合适路径时 routes 为空列表。"""
 TARGET_PROMPT = """从任务索引中选择具体能力有望支持的已有任务。中间交接也可以相关。
 只返回 {"task_ids":[...]}，最多三个。没有合理目标时返回空列表。"""
 
@@ -234,34 +282,82 @@ def task_context(db, task_id, paths):
             "success_conditions": task["success_criteria"], "verified_paths": paths}
 
 
+def seed_task_ids(db):
+    """Every task in the bank or adopted task store can seed exploration."""
+    return ({path.parent.name for path in (ROOT / "tasks").glob("task_*/config.json")}
+            | set(db["tasks"]))
+
+
 def select_task_seeds(args, db, verified):
     selected = [f"task_{int(value):02}" if value.isdecimal() else checked_id(value)
                 for value in args.task]
     if len(selected) != len(set(selected)):
         raise ValueError("Duplicate seed ID")
     if not selected:
-        eligible = [task_id for task_id in verified if task_exists(db, task_id)]
+        eligible = sorted(seed_task_ids(db))
         if not eligible:
-            raise ValueError("No task with a confirmed route is available as a seed")
+            raise ValueError("No accepted task is available as a seed")
         previous = (read_json(prior) for prior in (args.project / "rounds").glob("*/context.json"))
         uses = Counter(seed["task_id"] for round_context in previous
                        if round_context.get("mode") != "capability-to-path"
                        for seed in round_context["seeds"])
         selected = sorted(eligible, key=lambda task_id: (uses[task_id], task_id))[:args.seed_count]
     for task_id in selected:
-        if not task_exists(db, task_id) or task_id not in verified:
-            raise ValueError(f"Seed {task_id} has no confirmed route")
+        if task_id not in seed_task_ids(db):
+            raise ValueError(f"Unknown task seed: {task_id}")
     print(f"种子任务 {', '.join(selected)}")
-    return [task_context(db, task_id, verified[task_id]) for task_id in selected]
+    return [task_context(db, task_id, verified.get(task_id, [])) for task_id in selected]
+
+
+GOAL_APP_ALIASES = (
+    "Google 相册", "Google Photos", "Google 地图", "Google Maps", "Google 助理",
+    "Google 文件极客", "Google 文件", "Google Drive", "Google Docs", "Google Sheets",
+    "Chrome", "Simple Gallery", "SimpleGallergy", "Pocket Paint", "Joplin", "Markor",
+    "Collabora Office", "OsmAnd", "Gmail",
+)
+
+
+def goal_identity_names(apps):
+    """Names that must not be visible to the task-goal call."""
+    names = {value for app in apps for value in (app.get("package"), app.get("name")) if value}
+    names.update(GOAL_APP_ALIASES)
+    return names
+
+
+def identity_pattern(name):
+    escaped = re.escape(name)
+    if name and name[0].isascii() and (name[0].isalnum() or name[0] == "_"):
+        escaped = r"(?<![A-Za-z0-9_])" + escaped
+    if name and name[-1].isascii() and (name[-1].isalnum() or name[-1] == "_"):
+        escaped += r"(?![A-Za-z0-9_])"
+    return escaped
 
 
 def anonymous_text(text, apps):
-    # Remove known names and package identifiers without changing the persisted facts.
-    identities = {value for app in apps for value in (app["package"], app["name"]) if value}
-    identities.update({"Google 相册", "Google Photos", "Chrome", "Simple Gallery", "Pocket Paint",
-                       "Joplin", "Markor", "Collabora Office", "OsmAnd", "Google Maps", "Files"})
-    pattern = "|".join(re.escape(name) for name in sorted(identities, key=lambda name: (-len(name), name)))
+    """Replace app identities in the ephemeral goal-generation view only."""
+    identities = goal_identity_names(apps)
+    pattern = "|".join(identity_pattern(name)
+                       for name in sorted(identities, key=lambda name: (-len(name), name)))
     return re.sub(pattern, "某应用", text, flags=re.IGNORECASE)
+
+
+def anonymous_goal_value(value, apps):
+    if isinstance(value, str):
+        return anonymous_text(value, apps)
+    if isinstance(value, list):
+        return [anonymous_goal_value(item, apps) for item in value]
+    if isinstance(value, dict):
+        return {key: anonymous_goal_value(item, apps) for key, item in value.items()}
+    return value
+
+
+def assert_anonymous_goal_input(payload, apps):
+    """Fail closed if a known app identity still reaches task-goal generation."""
+    rendered = json.dumps(payload, ensure_ascii=False)
+    leaked = sorted(name for name in goal_identity_names(apps)
+                    if re.search(identity_pattern(name), rendered, flags=re.IGNORECASE))
+    if leaked:
+        raise ValueError("App identity leaked into task-goal input: " + ", ".join(leaked))
 
 
 def goal_seeds(seeds, apps):
@@ -274,11 +370,16 @@ def goal_seeds(seeds, apps):
 
 def generate_goals(args, folder, context, capability, knowledge):
     if capability:
-        inputs = {"seed_id": None, "capability": capability["capability"]}
+        inputs = {"seed_id": None,
+                  "capability": anonymous_text(capability["capability"], context["apps"])}
     else:
         inputs = {"seeds": goal_seeds(context["seeds"], context["apps"])}
-    inputs.update(knowledge)
-    raw = ask(folder, "goals", f"{GOAL_PROMPT}\n{TASK_DIRECTIONS[args.mode]}", inputs, args.response)
+    inputs.update(anonymous_goal_value(knowledge, context["apps"]))
+    assert_anonymous_goal_input(inputs, context["apps"])
+    prompt = f"{GOAL_PROMPT}\n{TASK_DIRECTIONS[args.mode]}"
+    if args.mode == "capability-to-task":
+        prompt += "\n\n" + CAPABILITY_TO_TASK_STYLE
+    raw = ask(folder, "goals", prompt, inputs, args.response)
     goals = raw["tasks"]
     if not isinstance(goals, list) or len(goals) > 3:
         raise ValueError("Expected at most three task goals")
@@ -297,9 +398,94 @@ def generate_goals(args, folder, context, capability, knowledge):
     return result
 
 
+def task_catalog(db):
+    """Compact, path-free task index used by task-level matching."""
+    catalog = []
+    for path in sorted((ROOT / "tasks").glob("task_*/config.json")):
+        task = read_json(path)
+        workspace = path.parent / "workspace"
+        files = sorted(item.relative_to(workspace).as_posix()
+                       for item in workspace.rglob("*") if item.is_file())
+        catalog.append({
+            "task_id": task["task_id"], "goal": task["goal"],
+            "initial_state": {"workspace_files": files},
+            "success_criteria": task["success"], "source": "task_bank",
+        })
+    for task in db["tasks"].values():
+        catalog.append({
+            "task_id": task["task_id"], "goal": task["goal"],
+            "initial_state": task["initial_state"],
+            "success_criteria": task["success_criteria"], "source": "adopted",
+        })
+    return catalog
+
+
+def validate_task_screen(raw, goals, catalog):
+    """Validate the pre-path task relation labels and verify their references."""
+    if not isinstance(raw, dict) or not isinstance(raw.get("decisions"), list):
+        raise ValueError("Expected a task-screen decisions array")
+    goal_ids = list(goals)
+    goal_index = {goal_id: index for index, goal_id in enumerate(goal_ids)}
+    catalog_ids = {row["task_id"] for row in catalog}
+    decisions = raw["decisions"]
+    seen = set()
+    for item in decisions:
+        goal_id = item.get("goal_id")
+        if goal_id not in goals or goal_id in seen:
+            raise ValueError(f"Expected exactly one task-screen decision per goal: {goal_id!r}")
+        seen.add(goal_id)
+        relation = item.get("relation")
+        if relation not in {"duplicate", "near_variant", "new", "uncertain"}:
+            raise ValueError(f"Unknown task relation for {goal_id}: {relation!r}")
+        nonempty(item, "reason")
+        matched_task = item.get("matched_task_id")
+        matched_goal = item.get("matched_goal_id")
+        if matched_task is not None and matched_task not in catalog_ids:
+            raise ValueError(f"Unknown matched task for {goal_id}: {matched_task!r}")
+        if matched_goal is not None:
+            if matched_goal not in goal_index or goal_index[matched_goal] >= goal_index[goal_id]:
+                raise ValueError(f"Matched goal must be an earlier goal in this batch: {matched_goal!r}")
+        if relation in {"duplicate", "near_variant"}:
+            if (matched_task is None) == (matched_goal is None):
+                raise ValueError(f"{relation} needs exactly one matched task or earlier goal")
+        elif matched_task is not None or matched_goal is not None:
+            raise ValueError(f"{relation} must not claim a duplicate reference")
+    if seen != set(goal_ids):
+        raise ValueError("Task screen must return one decision for every generated goal")
+    return decisions
+
+
+def screen_goals(args, folder, goals, catalog):
+    """Run the relation-only gate after task generation and before route search."""
+    payload = {
+        "goals": {goal_id: {key: goal[key] for key in
+                            ("goal", "initial_state", "success_criteria")}
+                  for goal_id, goal in goals.items()},
+        "catalog": catalog,
+    }
+    raw = ask(folder, "task_match", TASK_MATCH_PROMPT, payload,
+              getattr(args, "task_match_response", None))
+    return validate_task_screen(raw, goals, catalog)
+
+
+def route_targets(route, goals, seeds, path_owners):
+    """Normalize a route's target, accepting path IDs for task-to-path replies."""
+    if goals:
+        goal_id = route.get("goal_id")
+        if goal_id not in goals:
+            raise ValueError(f"Unknown generated goal target: {goal_id!r}")
+        return goal_id, goals[goal_id], "task_expansion"
+    seed_id = route.get("seed_id")
+    if seed_id not in seeds:
+        seed_id = path_owners.get(seed_id, seed_id)
+    if seed_id not in seeds:
+        raise ValueError(f"Unknown route target task {seed_id!r}; expected one of {', '.join(seeds)}")
+    return seed_id, {"goal": seeds[seed_id]["goal"], "seed_id": seed_id}, "path_expansion"
+
+
 def generate_routes(args, folder, context, goals, capability, facts, leads):
     if not (goals or context["seeds"]):
-        return []
+        return [], []
     grounded = {"available_apps": context["apps"],
                 "confirmed_capabilities": by_app(facts),
                 "unverified_leads": by_app(leads)}
@@ -310,39 +496,68 @@ def generate_routes(args, folder, context, goals, capability, facts, leads):
     else:
         grounded["target_tasks"] = context["seeds"]
     replay = args.routes_response if goals or args.mode == "capability-to-path" else args.response
-    routes = ask(folder, "routes", ROUTE_PROMPT, grounded, replay)["routes"]
+    raw = ask(folder, "routes", ROUTE_PROMPT, grounded, replay)
+    routes = raw.get("routes", [])
     if not isinstance(routes, list) or len(routes) > 3:
         raise ValueError("Expected at most three candidate routes")
+    declined = raw.get("no_path", [])
+    if not isinstance(declined, list):
+        raise ValueError("Expected no_path to be a list")
     results = []
-    used_goals = set()
+    outcomes = []
+    seen_routes = set()
+    declined_targets = set()
     seeds = {seed["task_id"]: seed for seed in context["seeds"]}
+    targets = set(goals) if goals else set(seeds)
     path_owners = {path["path_id"]: seed["task_id"] for seed in seeds.values()
                    for path in seed["verified_paths"]}
+
     for route in routes:
-        if goals:
-            goal_id = route["goal_id"]
-            if goal_id not in goals or goal_id in used_goals:
-                raise ValueError("Each generated goal can have at most one route")
-            used_goals.add(goal_id)
-            task = goals[goal_id]
-            kind = "task_expansion"
-        else:
-            seed_id = route["seed_id"]
-            if seed_id not in seeds:
-                seed_id = path_owners.get(seed_id, seed_id)
-            if seed_id not in seeds:
-                raise ValueError(f"Unknown route target task {seed_id!r}; expected one of {', '.join(seeds)}")
-            task = {"goal": seeds[seed_id]["goal"], "seed_id": seed_id}
-            kind = "path_expansion"
+        target, task, kind = route_targets(route, goals, seeds, path_owners)
         fields = {key: route[key] for key in ("apps", "mechanism", "basis", "check", "unknown")}
         if args.mode == "capability-to-path" and capability["app"] not in fields["apps"]:
-            print(f"跳过 {seed_id} 的候选路径：未使用来源能力所属应用 {capability['app']}。")
+            outcomes.append({
+                "target_type": "goal" if goals else "task", "target_id": target,
+                "status": "source_app_not_used",
+                "reason": f"路线未使用来源能力所属应用 {capability['app']}",
+            })
+            print(f"跳过 {target} 的候选路径：未使用来源能力所属应用 {capability['app']}。")
             continue
-        results.append({**task, **fields, "type": kind})
-    return results
+        seen_routes.add(target)
+        outcomes.append({"target_type": "goal" if goals else "task", "target_id": target,
+                         "status": "route_proposed"})
+        candidate = {**task, **fields, "type": kind}
+        if goals:
+            candidate["goal_id"] = target
+        results.append(candidate)
+
+    for item in declined:
+        target, _, _ = route_targets(item, goals, seeds, path_owners)
+        if target in seen_routes or target in declined_targets:
+            raise ValueError("A target cannot have both routes and no_path, or more than one no_path entry")
+        declined_targets.add(target)
+        nonempty(item, "reason")
+        blockers = item.get("blocking_requirements", [])
+        if not isinstance(blockers, list) or any(not isinstance(entry, str) or not entry.strip()
+                                                 for entry in blockers):
+            raise ValueError("blocking_requirements must be a list of non-empty strings")
+        outcomes.append({
+            "target_type": "goal" if goals else "task", "target_id": target,
+            "status": "no_path", "reason": item["reason"], "blocking_requirements": blockers,
+        })
+
+    # Older replay responses did not have an explicit no_path list.  Preserve them,
+    # but make the fact that no path was supplied visible instead of silently losing it.
+    reported = {item["target_id"] for item in outcomes}
+    for target in sorted(targets - reported):
+        outcomes.append({
+            "target_type": "goal" if goals else "task", "target_id": target,
+            "status": "not_proposed", "reason": "模型没有为这个目标提出路径，也没有给出拒绝原因。",
+        })
+    return results, sorted(outcomes, key=lambda item: (item["target_id"], item["status"]))
 
 
-def expand(args):
+def _expand(args, draft_tasks=()):
     if args.seed_count < 1:
         raise ValueError("--seed-count must be positive")
     uses_capability = args.mode.startswith("capability-to-")
@@ -371,7 +586,15 @@ def expand(args):
                  if capability_text(item)["app"] in available}
         leads = {key: item for key, item in db["leads"].items()
                  if key not in facts and capability_text(item)["app"] in available}
-        goal_knowledge = capability_groups.goal_context(db["capability_groups"], facts, leads)
+        goal_knowledge = {
+            "verified_capabilities": [
+                capability_text(item)["capability"]
+                for item in facts.values() if item.get("verdict") == "yes"
+            ],
+            "unverified_capability_hints": [
+                capability_text(item)["capability"] for item in leads.values()
+            ],
+        }
         if uses_capability:
             item = facts.get(args.capability)
             if not item or item["verdict"] != "yes":
@@ -388,11 +611,42 @@ def expand(args):
                        for task_id in sorted(target_ids)}
     folder.mkdir(parents=True, exist_ok=True)
     context["mode"] = args.mode
+    decisions = []
+    route_outcomes = []
+    kept_drafts = []
+    goals = {}
     if args.mode == "baseline":
         originals = ask(folder, "expand", DISCOVERY_PROMPT, context, args.response)["candidates"]
     elif args.mode in TASK_DIRECTIONS:
         goals = generate_goals(args, folder, context, capability, goal_knowledge)
-        originals = generate_routes(args, folder, context, goals, capability, facts, leads) if goals else []
+        with database(args.project) as db:
+            catalog = task_catalog(db)
+        catalog.extend(draft_tasks)
+        decisions = screen_goals(args, folder, goals, catalog) if goals else []
+        decision_by_goal = {item["goal_id"]: item for item in decisions}
+        goals_doc = []
+        for goal_id, goal in goals.items():
+            goals_doc.append({"goal_id": goal_id, **goal,
+                              "task_match": decision_by_goal[goal_id]})
+        store(folder / "goals.json", goals_doc)
+        store(folder / "task_matches.json", decisions)
+        kept = {goal_id: goal for goal_id, goal in goals.items()
+                if decision_by_goal[goal_id]["relation"] in {"new", "uncertain"}}
+        originals, route_outcomes = (generate_routes(
+            args, folder, context, kept, capability, facts, leads) if kept else ([], []))
+        outcome_by_target = {item["target_id"]: item for item in route_outcomes}
+        for goal in goals_doc:
+            goal["route_outcome"] = outcome_by_target.get(
+                goal["goal_id"], {"status": "stopped_before_path",
+                                  "reason": goal["task_match"]["relation"]})
+        store(folder / "goals.json", goals_doc)
+        store(folder / "route_outcomes.json", route_outcomes)
+        for goal_id, goal in kept.items():
+            kept_drafts.append({
+                "task_id": f"draft/{args.round}/{folder.name}/{goal_id}",
+                "goal": goal["goal"], "initial_state": goal["initial_state"],
+                "success_criteria": goal["success_criteria"], "source": "this_round",
+            })
     else:
         if args.mode == "capability-to-path":
             index = [{key: target[key] for key in ("task_id", "goal", "success_conditions")}
@@ -403,7 +657,9 @@ def expand(args):
                     or any(task_id not in targets for task_id in selected)):
                 raise ValueError("Expected up to three distinct existing task IDs")
             context["seeds"] = [targets[task_id] for task_id in selected]
-        originals = generate_routes(args, folder, context, {}, capability, facts, leads)
+        originals, route_outcomes = generate_routes(
+            args, folder, context, {}, capability, facts, leads)
+        store(folder / "route_outcomes.json", route_outcomes)
     for item in originals:
         if isinstance(item.get("check"), (dict, list)) and item["check"]:
             item["check"] = json.dumps(item["check"], ensure_ascii=False)
@@ -421,17 +677,41 @@ def expand(args):
             candidate.update({key: original[key] for key in ("initial_state", "success_criteria")})
             if "rationale" in original:
                 candidate["rationale"] = original["rationale"]
+            if original.get("goal_id"):
+                candidate["goal_id"] = original["goal_id"]
+                candidate["task_match"] = next(
+                    item for item in decisions if item["goal_id"] == original["goal_id"])
     if capability:
         context["capability_id"] = args.capability
     store(folder / "context.json", context)
     store(folder / "candidates.json", candidates)
     print(folder / "candidates.json")
+    return kept_drafts
+
+
+def expand(args):
+    _expand(args)
+
+
+def schedule_budgets(args):
+    total = getattr(args, "budget", None)
+    task = getattr(args, "task_budget", None)
+    path = getattr(args, "path_budget", None)
+    if total is not None and (task is not None or path is not None):
+        raise ValueError("Use either legacy --budget or --task-budget/--path-budget, not both")
+    if total is not None:
+        if total < 1:
+            raise ValueError("--budget must be positive")
+        return {"task": (total + 1) // 2, "path": total // 2}
+    budgets = {"task": 2 if task is None else task, "path": 2 if path is None else path}
+    if any(value < 0 for value in budgets.values()) or sum(budgets.values()) < 1:
+        raise ValueError("Channel budgets must be non-negative and at least one must be positive")
+    return budgets
 
 
 def schedule(args):
     """Preview or execute one weighted, multi-expansion round."""
-    if args.budget < 1:
-        raise ValueError("--budget must be positive")
+    budgets = schedule_budgets(args)
     round_id = checked_id(args.round)
     folder = args.project / "rounds" / round_id
     inventory = build_context(None, args.inventory, (), seed_records=[], allow_empty=True)["apps"]
@@ -445,17 +725,19 @@ def schedule(args):
         if batch is None:
             if (folder / "candidates.json").exists():
                 raise ValueError("This round already has manually generated candidates")
-            tasks = {path["task_id"] for path in db["paths"].values()
-                     if path["status"] == "verified" and task_exists(db, path["task_id"])}
+            tasks = seed_task_ids(db)
             capabilities = {key for key in scheduler.positive_ids(db)
                             if capability_text(db["capabilities"][key])["app"] in available}
             legal = scheduler.sync_opportunities(state, tasks, capabilities)
-            batch = scheduler.draw(state, legal, args.budget, args.random_seed or round_id)
+            batch = scheduler.draw(state, legal, budgets, args.random_seed or round_id)
             if args.run and batch["jobs"]:
                 state["batches"][round_id] = batch
-    print(f"{round_id} · 随机种子 {batch['random_seed']} · 选中 {len(batch['jobs'])} 个组合")
+    selected = batch.get("budgets", {"task": "?", "path": "?"})
+    print(f"{round_id} · 随机种子 {batch['random_seed']} · 选中 {len(batch['jobs'])} 个组合"
+          f" · 任务预算 {selected['task']} · 路径预算 {selected['path']}")
     for job in batch["jobs"]:
-        print(f"{job['id']}  {job['mode']}  {job['seed']}  权重 {job['weight'] / 100:.2f}")
+        channel = job.get("channel", scheduler.output_channel(job["mode"]))
+        print(f"{job['id']}  [{channel}]  {job['mode']}  {job['seed']}  权重 {job['weight'] / 100:.2f}")
     if not args.run or not batch["jobs"]:
         return
     folder.mkdir(parents=True, exist_ok=True)
@@ -475,34 +757,58 @@ def schedule(args):
 def execute_batch(args, folder, batch, inventory):
     attempts = []
     failures = {}
+    draft_tasks = []
+    all_task_matches = []
+    all_route_outcomes = []
+    early_relations = {}
     for job in batch["jobs"]:
         output = folder / "expansions" / job["id"]
         mode = job["mode"]
         capability = job["seed"] if mode in scheduler.CAPABILITY_MODES else None
         if not (output / "candidates.json").exists():
             try:
-                expand(argparse.Namespace(
+                _expand(argparse.Namespace(
                     project=args.project, round=args.round, mode=mode, capability=capability,
                     task=[] if capability else [job["seed"]], seed_count=1, inventory=args.inventory,
-                    response=None, routes_response=None, output_dir=output,
-                ))
+                    response=None, routes_response=None, task_match_response=None, output_dir=output,
+                ), draft_tasks=tuple(draft_tasks))
             except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
                 failures[job["id"]] = str(exc)
                 print(f"{job['id']} 扩展失败：{exc}")
                 continue
+        for goal in read_json(output / "goals.json") if (output / "goals.json").exists() else []:
+            if goal["task_match"]["relation"] in {"new", "uncertain"}:
+                draft_tasks.append({
+                    "task_id": f"draft/{args.round}/{folder.name}/{goal['goal_id']}",
+                    "goal": goal["goal"], "initial_state": goal["initial_state"],
+                    "success_criteria": goal["success_criteria"], "source": "this_round",
+                })
+        for key, destination in (("task_matches.json", all_task_matches),
+                                 ("route_outcomes.json", all_route_outcomes)):
+            if (output / key).exists():
+                destination.extend({**item, "expansion_id": job["id"]}
+                                   for item in read_json(output / key))
+        early_relations[job["id"]] = {
+            item["goal_id"]: item["relation"]
+            for item in (read_json(output / "task_matches.json")
+                         if (output / "task_matches.json").exists() else [])
+        }
         attempts.append((job["id"], read_json(output / "context.json"),
                          read_json(output / "candidates.json")))
 
     seeds, candidates, assignments = scheduler.merge_attempts(attempts)
     store(folder / "context.json", {"mode": "scheduled", "apps": inventory, "seeds": seeds})
     store(folder / "candidates.json", candidates)
+    store(folder / "task_matches.json", all_task_matches)
+    store(folder / "route_outcomes.json", all_route_outcomes)
     with database(args.project) as db:
         stored = db["scheduler"]["batches"][args.round]
         for job in stored["jobs"]:
             if job["id"] in failures:
                 job.update(status="system_failed", error=failures[job["id"]])
             else:
-                job.update(status="waiting", candidate_ids=assignments[job["id"]])
+                job.update(status="waiting", candidate_ids=assignments[job["id"]],
+                           early_task_relations=early_relations.get(job["id"], {}))
         stored["published"] = True
     print(folder / "candidates.json")
     if failures:
@@ -516,6 +822,25 @@ def matched_candidates(folder):
     if not path.exists():
         return set()
     return {item["candidate_id"] for item in read_json(path) if item["task_id"] is not None}
+
+
+def attach_candidate_details(matches, candidates):
+    by_id = {candidate["id"]: candidate for candidate in candidates}
+    enriched = []
+    for match in matches:
+        candidate_id = match["candidate_id"]
+        candidate = by_id.get(candidate_id)
+        if candidate is None:
+            raise ValueError(f"Match refers to unknown candidate {candidate_id!r}")
+        row = {
+            "candidate_id": candidate_id,
+            "goal": candidate["goal"],
+            "mechanism": candidate["mechanism"],
+        }
+        row.update({key: value for key, value in match.items()
+                    if key not in {"candidate_id", "goal", "mechanism"}})
+        enriched.append(row)
+    return enriched
 
 
 TICKET_FEEDBACK = "### 人工反馈"
@@ -624,8 +949,15 @@ def plan(args):
         key = fact_id or lead_id
         if key:
             records = facts if fact_id else leads
-            if key not in records or capability_text(records[key]) != spec:
-                raise ValueError("Referenced capability must have the same app and wording")
+            if key not in records:
+                raise ValueError(f"Unknown referenced capability: {key!r}")
+            record_spec = capability_text(records[key])
+            if record_spec["app"] != app:
+                raise ValueError("Referenced capability must have the same app")
+            # The model chooses the capability ID; wording is not identity.
+            # Keep the existing canonical sentence (and use it for a lead's
+            # shared ticket) instead of letting a paraphrase rewrite the record.
+            spec = record_spec
         else:
             key = next((record_id for record_id, record in {**leads, **facts}.items()
                         if capability_text(record) == spec), capability_id(spec))
@@ -729,22 +1061,42 @@ def ticket_verdict(feedback):
     return None, status[0].strip()
 
 
-def rejected_leads(folder, leads, feedback):
-    if not feedback.strip() or feedback.strip().casefold() in {"都保留", "全部保留", "保留全部", "all"}:
-        return set()
-    # Common replies such as “删掉 L02 和 L04” need no model call.
-    simple = re.sub(r"L\d+", "", feedback, flags=re.I)
-    simple = re.sub(r"删掉|删除|去掉|移除|不要|和|及|、|，|,|。|\s", "", simple)
-    if not simple:
-        rejected = set(re.findall(r"L\d+", feedback.upper()))
-    else:
-        response = ask(folder, "lead_filter",
-            '根据用户意见，只返回要丢弃的条目 ID。输出 {"drop":["L01"]}。有歧义则少删。',
-            {"leads": leads, "feedback": feedback})
-        rejected = set(response["drop"])
-    if not rejected <= {lead["id"] for lead in leads}:
-        raise ValueError("Feedback refers to a lead outside this batch")
-    return rejected
+LEAD_CHOICES = {"1": "yes", "2": "no", "3": "pending", "4": "discard"}
+
+
+def apply_lead_choice(db, key, spec, choice, sources):
+    """Apply the human's four-way decision to one extracted observation."""
+    if choice == "discard":
+        return
+    old = db["capabilities"].get(key)
+    if choice in {"yes", "no"}:
+        if old and old.get("verdict") not in (None, choice):
+            raise ValueError(f"Conflicting capability conclusion for {key}")
+        pending = db["leads"].pop(key, {})
+        record = {**(old or {}), **spec, "verdict": choice}
+        values = list(record.get("sources", []))
+        for source in sources:
+            if source["decision"] not in values:
+                values.append(source["decision"])
+        record["sources"] = sorted(values)
+        observations = list((old or {}).get("observations", []))
+        for source in pending.get("sources", []) + sources:
+            if source not in observations:
+                observations.append(source)
+        if observations:
+            record["observations"] = observations
+        db["capabilities"][key] = record
+        return
+    if old:
+        observations = old.setdefault("observations", [])
+        for source in sources:
+            if source not in observations:
+                observations.append(source)
+        return
+    lead = db["leads"].setdefault(key, {**spec, "sources": []})
+    for source in sources:
+        if source not in lead["sources"]:
+            lead["sources"].append(source)
 
 
 def ingest(args):
@@ -796,9 +1148,6 @@ def ingest(args):
                 }
                 if pending.get("sources"):
                     db["capabilities"][key]["observations"] = pending["sources"]
-        known = {capability_id(capability_text(item)): key for group in ("leads", "capabilities")
-                 for key, item in db[group].items()}
-
     leads = {}
     for item in extracted:
         spec = capability_text(item)
@@ -817,65 +1166,30 @@ def ingest(args):
     if not leads:
         print("没有新的待定能力。")
         return
-    kept = rejected = 0
-    new_rows = [row for key, row in leads.items() if key not in known]
-    discarded = rejected_leads(folder, new_rows, args.lead_feedback) if args.lead_feedback and new_rows else set()
+    confirmed = kept = rejected = 0
     for key, row in leads.items():
         spec = {field: value for field, value in row.items() if field != "id"}
-        if key in known:
-            with database(args.project) as db:
-                capability_groups.add_observation(db, known[key], spec, None, capability_text)
-            continue
-        if row["id"] in discarded:
+        print(f"{row['id']}  {row['app']}  {row['capability']}")
+        for source in row["sources"]:
+            print(f"     来源 {source['decision']}，引用片段：{source['quote']}")
+        try:
+            while (answer := input(
+                    "1 已验证能 / 2 已验证不能 / 3 仅观察、待验证 / 4 丢弃：").strip()) not in LEAD_CHOICES:
+                print("请输入 1、2、3 或 4。")
+        except (EOFError, KeyboardInterrupt):
+            print("\n已停止，尚未确认的条目不会入库。")
+            break
+        choice = LEAD_CHOICES[answer]
+        if choice == "discard":
             rejected += 1
             continue
-        group_id = None
-        if args.lead_feedback is None:
-            try:
-                keep, group_id = choose_capability_group(args.project, row)
-            except (EOFError, KeyboardInterrupt):
-                print("\n已停止，尚未确认的条目不会入库。")
-                break
-            if not keep:
-                rejected += 1
-                continue
         with database(args.project) as db:
-            capability_groups.add_observation(db, key, spec, group_id, capability_text)
-        kept += 1
-    print(f"保留待定能力 {kept} 条，丢弃 {rejected} 条。")
-
-
-def choose_capability_group(project, row):
-    print(f"{row['id']}  {row['app']}  {row['capability']}")
-    for source in row["sources"]:
-        print(f"     来源 {source['decision']}，引用片段：{source['quote']}")
-    with database(project) as db:
-        groups, facts, leads = (db[key] for key in ("capability_groups", "capabilities", "leads"))
-    query = row["capability"]
-    records = {**leads, **facts}
-    labels = {"verified": "已验证", "unverified": "待验证", "negative": "已有否定结论"}
-    while True:
-        matches = capability_groups.search(query, groups, records, capability_text)
-        if not matches:
-            print("没有检索到相近条目。")
-        for index, key in enumerate(matches, 1):
-            group = groups[key]
-            label = labels[capability_groups.group_status(group, facts, leads)]
-            owners = sorted({capability_text(records[member])["app"] for member in group["members"]
-                             if member in records})
-            print(f"  {index}. {group['description']}（{label}，{key}）")
-            print(f"     已关联应用 {'、'.join(owners)}")
-        answer = input("编号归并 / y 新建 / n 丢弃 / /关键词 搜索 ").strip()
-        if answer.lower() in {"y", "n"}:
-            return answer.lower() == "y", None
-        if answer in groups:
-            return True, answer
-        if answer in {str(number) for number in range(1, len(matches) + 1)}:
-            return True, matches[int(answer) - 1]
-        if answer.startswith("/") and answer[1:].strip():
-            query = answer[1:].strip()
+            apply_lead_choice(db, key, spec, choice, row["sources"])
+        if choice == "pending":
+            kept += 1
         else:
-            print("请输入列表编号、能力组编号、y、n 或 /关键词。")
+            confirmed += 1
+    print(f"直接确认能力 {confirmed} 条，保留待定能力 {kept} 条，丢弃 {rejected} 条。")
 
 
 def review(args):
@@ -930,23 +1244,25 @@ def review(args):
 def match(args):
     folder = round_path(args)
     output = folder / "matches.json"
-    candidates = [item for item in read_json(folder / "candidates.json")
-                  if item["status"] != "rejected"]
+    all_candidates = read_json(folder / "candidates.json")
+    candidates = [item for item in all_candidates if item["status"] != "rejected"]
     task_candidates = [item for item in candidates if item["type"] == "task_expansion"]
     existing = read_json(output) if output.exists() else []
     previous_tasks = [item for item in existing if item.get("type") != "path_expansion"]
     with database(args.project) as db:
-        adopted = list(db["tasks"].values())
         verified = {(path["task_id"], tuple(path["apps"])) for path in db["paths"].values()
                     if path["status"] == "verified"}
-    if output.exists() and args.response is None:
+        catalog = task_catalog(db)
+    screened = (folder / "task_matches.json").exists()
+    if screened:
+        # New task goals were already matched before route generation.  This
+        # command now only does the post-route path match.
+        if args.response is not None:
+            raise ValueError("Task matching already finished before route generation; --response is not used here")
+        task_matches = []
+    elif output.exists() and args.response is None:
         task_matches = previous_tasks
     else:
-        catalog = []
-        for path in sorted((ROOT / "tasks").glob("task_*/config.json")):
-            task = read_json(path)
-            catalog.append({key: task[key] for key in ("task_id", "goal", "success")})
-        catalog.extend(adopted)
         task_matches = []
         if task_candidates:
             raw = ask(folder, "match", MATCH_PROMPT,
@@ -968,7 +1284,7 @@ def match(args):
             path_matches.append({"candidate_id": item["id"], "type": "path_expansion",
                                  "task_id": item["seed_id"],
                                  "reason": "与种子的已验证路径具有相同的应用包名序列。"})
-    store(output, task_matches + path_matches)
+    store(output, attach_candidate_details(task_matches + path_matches, all_candidates))
     duplicates = matched_candidates(folder)
     prune_plan(folder, duplicates)
     if (folder / "schedule.json").exists():
@@ -985,16 +1301,26 @@ def report(args):
     with database(args.project) as db:
         decisions = {name: row for name, row in db["decisions"].items()
                      if name.startswith(folder.name + "/")}
+        task_decisions = {name: row for name, row in db.get("task_decisions", {}).items()
+                          if name.startswith(folder.name + "/")}
         paths = [row for row in db["paths"].values() if row["source_round"] == folder.name]
         tasks = [row for row in db["tasks"].values() if row["source_round"] == folder.name]
+    task_matches = read_json(folder / "task_matches.json") if (folder / "task_matches.json").exists() else []
+    route_outcomes = read_json(folder / "route_outcomes.json") if (folder / "route_outcomes.json").exists() else []
     output = {"round": folder.name,
               "candidates": {kind: sum(c["type"] == kind for c in candidates)
                              for kind in ("task_expansion", "path_expansion")},
+              "task_match": dict(Counter(item["relation"] for item in task_matches)),
+              "route_outcomes": dict(Counter(item["status"] for item in route_outcomes)),
+              "task_reject_reasons": dict(Counter(
+                  item["reason"] for item in task_decisions.values() if item.get("reason"))),
               "tickets": len(tickets),
               "yes": sum(row["verdict"] == "yes" for row in decisions.values()),
               "no": sum(row["verdict"] == "no" for row in decisions.values()),
               "verified_paths": [row["path_id"] for row in paths if row["status"] == "verified"],
-              "adopted_tasks": [row["task_id"] for row in tasks]}
+              "adopted_tasks": [row["task_id"] for row in tasks],
+              "adopted_tasks_without_path": [
+                  row["task_id"] for row in tasks if row.get("path_status") == "no_verified_path"]}
     output["pending"] = output["tickets"] - output["yes"] - output["no"]
     store(folder / "report.json", output)
     print(json.dumps(output, ensure_ascii=False, indent=2))
@@ -1049,7 +1375,23 @@ def progress(args):
     print(f"等待能力验证 {list(statuses.values()).count('pending')} 条。")
     for candidate in candidates:
         cid = candidate["id"]
-        if statuses.get(cid) != "ready" or cid in reviewed:
+        status = statuses.get(cid)
+        if cid in reviewed:
+            continue
+        if status != "ready":
+            if (status == "blocked" and candidate["type"] == "task_expansion"
+                    and candidate.get("status") != "rejected"):
+                print(f"\n{cid} · 新任务候选 · 当前路径缺少可行能力，任务目标仍可保留")
+                print("任务目标", candidate["goal"])
+                print("初态", json.dumps(candidate["initial_state"], ensure_ascii=False))
+                print("验收条件", candidate["success_criteria"]
+                      if isinstance(candidate["success_criteria"], str)
+                      else json.dumps(candidate["success_criteria"], ensure_ascii=False))
+                if args.verify:
+                    while (answer := input("保留为无路径正式任务？[a=保留 / s=跳过] ").strip().lower()) not in {"a", "s"}:
+                        print("请输入 a 或 s；要拒绝任务请单独运行 reject 并填写原因。")
+                    if answer == "a":
+                        adopt_without_path_record(args.project, folder, candidate)
             continue
         seed = seeds.get(candidate["seed_id"])
         existing_task = candidate["type"] == "path_expansion"
@@ -1133,6 +1475,23 @@ def adopt_verified_record(project, folder, candidate, record):
         return True
 
 
+def adopt_without_path_record(project, folder, candidate):
+    while True:
+        requested = input("正式任务编号（留空暂缓采纳） ").strip()
+        if not requested:
+            return False
+        if not ID.fullmatch(requested):
+            print("任务编号只能包含英文字母、数字、下划线和连字符。")
+            continue
+        with database(project) as db:
+            if requested in db["tasks"] or task_exists(db, requested):
+                print(f"任务编号 {requested} 已使用。")
+                continue
+            adopt_candidate(db, folder, candidate, requested, allow_no_path=True)
+        print(f"已采纳 {requested}；当前没有已验证路径，等待补路径。")
+        return True
+
+
 def task_exists(db, task_id):
     return task_id in db["tasks"] or (
         re.fullmatch(r"task_\d+", task_id) and (ROOT / "tasks" / task_id / "config.json").is_file())
@@ -1176,7 +1535,7 @@ def record_path(args):
     print(identifier)
 
 
-def adopt_candidate(db, folder, candidate, task_id):
+def adopt_candidate(db, folder, candidate, task_id, *, allow_no_path=False):
     cid = candidate["id"]
     if candidate["type"] != "task_expansion":
         raise ValueError("Only new task candidates can be adopted")
@@ -1189,27 +1548,40 @@ def adopt_candidate(db, folder, candidate, task_id):
     decisions = db.setdefault("task_decisions", {})
     if decision_id in decisions:
         raise ValueError("Candidate already has a task decision")
-    require_unblocked(folder, cid, db)
+    if candidate.get("status") == "rejected":
+        raise ValueError("A rejected candidate cannot be adopted")
+    if not allow_no_path:
+        require_unblocked(folder, cid, db)
     paths = [path for path in db["paths"].values()
              if path["source_round"] == folder.name and path["candidate_id"] == cid
              and path["task_id"] in (cid, task_id)
              and path["status"] == "verified"
              and path["initial_state"] == task["initial_state"]
              and path["success_criteria"] == task["success_criteria"]]
-    if not paths:
+    if paths and allow_no_path:
+        raise ValueError("Verified paths already exist; adopt normally without --without-path")
+    if not paths and not allow_no_path:
         raise ValueError("Record an end-to-end verified path with the adopted initial state and criteria")
     if task_exists(db, task_id):
         raise ValueError("Task ID already exists; use record-path to add to an existing task")
     if any(t["source_round"] == folder.name and t["candidate_id"] == cid
            for t in db["tasks"].values()):
         raise ValueError("Candidate already adopted")
-    db["tasks"][task_id] = {
+    task_record = {
         **task, "task_id": task_id,
         "source_round": folder.name, "candidate_id": cid,
     }
+    if allow_no_path:
+        task_record["path_status"] = "no_verified_path"
+        decisions[decision_id] = {
+            "decision": "accept", "task_id": task_id,
+            "path_status": "no_verified_path",
+        }
+    else:
+        decisions[decision_id] = {"decision": "accept", "task_id": task_id}
+    db["tasks"][task_id] = task_record
     for path in paths:
         path["task_id"] = task_id
-    decisions[decision_id] = {"decision": "accept", "task_id": task_id}
 
 
 def adopt(args):
@@ -1217,7 +1589,8 @@ def adopt(args):
     candidate = candidate_from(folder, args.candidate)
     task_id = checked_id(args.task_id)
     with database(args.project) as db:
-        adopt_candidate(db, folder, candidate, task_id)
+        adopt_candidate(db, folder, candidate, task_id,
+                        allow_no_path=getattr(args, "without_path", False))
     print(task_id)
 
 
@@ -1235,6 +1608,18 @@ def reject(args):
             raise ValueError("Candidate already has a task decision")
         verified_evidence = getattr(args, "verified_evidence", None)
         decisions[decision_id] = {"decision": "reject", **(previous or {})}
+        reason = getattr(args, "reason", None)
+        reason_note = getattr(args, "reason_note", None)
+        if reason is not None:
+            if reason not in TASK_REJECT_REASONS:
+                raise ValueError(f"Unknown reject reason: {reason!r}")
+            decisions[decision_id]["reason"] = reason
+            decisions[decision_id]["stage"] = (
+                "after_plan" if (folder / "requirements.json").exists() else "before_plan")
+        if reason_note is not None:
+            if not reason_note.strip():
+                raise ValueError("--reason-note must not be empty")
+            decisions[decision_id]["reason_note"] = reason_note.strip()
         if candidate["type"] == "task_expansion":
             for path_id, path in list(db["paths"].items()):
                 if (path["source_round"] == folder.name and path["candidate_id"] == args.candidate
@@ -1296,7 +1681,11 @@ def export(args):
     print(args.output)
 
 
-ROUND_FILES = {"candidates": "candidates.json", "matches": "matches.json", "tickets": "tickets.md"}
+ROUND_FILES = {
+    "candidates": "candidates.json", "goals": "goals.json",
+    "task-matches": "task_matches.json", "route-outcomes": "route_outcomes.json",
+    "matches": "matches.json", "tickets": "tickets.md",
+}
 
 
 def open_round_file(args):
@@ -1325,11 +1714,18 @@ def main():
             command.add_argument("--mode", choices=EXPAND_MODES, default="baseline")
             command.add_argument("--capability", help="Verified capability ID for a capability-driven mode")
             command.add_argument("--routes-response", type=Path, help="Replay the separate route-search response")
+            command.add_argument("--task-match-response", type=Path,
+                                 help="Replay the pre-route task relation decisions")
             command.add_argument("--task", action="append", default=[], help="Override automatic selection with a task ID; repeat to add seeds")
             command.add_argument("--seed-count", type=int, default=1, help="Maximum number of seeds to select automatically")
             command.add_argument("--inventory", type=Path, default=ROOT / "task_discovery/data/inventory.json")
         if operation is schedule:
-            command.add_argument("--budget", type=int, default=4, help="Maximum number of expansion combinations")
+            command.add_argument("--budget", type=int,
+                                 help="Legacy total budget, split evenly between task and path output")
+            command.add_argument("--task-budget", type=int,
+                                 help="Maximum new task-generation opportunities this round (default 2)")
+            command.add_argument("--path-budget", type=int,
+                                 help="Maximum path-generation opportunities this round (default 2)")
             command.add_argument("--random-seed", help="Sampling seed (defaults to the round ID)")
             command.add_argument("--run", action="store_true", help="Execute the sampled batch")
             command.add_argument("--inventory", type=Path, default=ROOT / "task_discovery/data/inventory.json")
@@ -1339,15 +1735,20 @@ def main():
             command.add_argument("--docs", type=Path)
         if operation is ingest:
             command.add_argument("ticket", nargs="?", help="Legacy single-ticket mode")
-            command.add_argument("--lead-feedback", help="One reply for the entire lead list")
         if operation is review:
             command.add_argument("proposal", type=Path)
             command.add_argument("decision", choices=("accept", "yes", "no", "pending"))
             command.add_argument("--quote")
         if operation in (record_path, adopt, reject):
             command.add_argument("candidate")
+        if operation is reject:
+            command.add_argument("--reason", choices=TASK_REJECT_REASONS,
+                                 help="Optional analysis label for a human rejection at any stage")
+            command.add_argument("--reason-note", help="Optional detail for the rejection label")
         if operation is adopt:
             command.add_argument("task_id")
+            command.add_argument("--without-path", action="store_true",
+                                 help="Accept the task goal without a verified path; it remains a seed awaiting paths")
         if operation is record_path:
             command.add_argument("record", type=Path)
             command.add_argument("path_id")

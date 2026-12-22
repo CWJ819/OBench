@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797939406-zjM3cLJD3m4pxMWNm7co",
+  "object": "chat.completion",
+  "created": 1797939406,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"task_16\",\n      \"apps\": [\"com.simplemobiletools.gallery.pro\"],\n      \"mechanism\": \"直接在 Simple Gallery 中进入 workspace，打开 202211111111.png，在图片详情中读取拍摄日期和时间。不要使用文件名或上次修改时间推断拍摄时间。将时间按 24 小时制保留到分钟，仅输出包含 datetime 字段的 JSON。\",\n      \"basis\": \"R04/H04 确认可在图库内直接找到并打开 workspace 中的 PNG；R33/H01 确认可在原图详情中读取拍摄日期、小时和分钟。此路径不依赖 Google 相册或系统文件浏览器。\",\n      \"check\": \"核对详情对应的文件名为 202211111111.png，且读数来自拍摄时间字段；验收输出为 {\\\"datetime\\\":\\\"2022/01/23/12/34\\\"}。\",\n      \"unknown\": \"应用能力已确认；此路径尚未对该文件完成端到端验收。\"\n    }\n  ],\n  \"no_path\": []\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 16010,
+    "completion_tokens": 251,
+    "total_tokens": 16261,
+    "cost": 0.0425335,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 16007,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 16007
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0425335,
+      "upstream_inference_prompt_cost": 0.0400235,
+      "upstream_inference_completions_cost": 0.00251
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

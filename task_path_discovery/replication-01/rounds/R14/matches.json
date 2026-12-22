@@ -1,41 +1,57 @@
 [
   {
     "candidate_id": "C01",
+    "goal": "在离线状态下制作一张写有“会议进行中，请轻声”的横版提示牌，并保存为 meeting-sign.png。",
+    "mechanism": "在离线 Chrome 中通过地址栏打开自包含的 data:text/html 页面。创建实际像素尺寸为 1200×600 的 Canvas，填满白色，再用黑色粗体绘制“会议进行中，请轻声”。用 measureText 测量文字宽度和字形边界，调整字号并让整行文字水平、垂直居中。点击页内下载按钮，用 Canvas 生成 PNG 并以 meeting-sign.png 保存到下载目录；随后在系统文件管理器中打开该文件。",
     "task_id": null,
     "reason": "task_02 也将文字制成图片，但不要求离线制作、1200×600 像素、白底黑字居中或以指定 PNG 文件名保存到下载目录；task_34 的验收目标是设置壁纸。"
   },
   {
     "candidate_id": "C02",
+    "goal": "在离线状态下制作一张可叠加到其他图片上的“样稿”角标，并保存为 draft-label.png。",
+    "mechanism": "在离线 Chrome 的自包含 data:text/html 页面中创建实际像素尺寸为 320×120 的透明 Canvas，不填充整幅画布。用路径绘制并填充深红色圆角矩形，例如使用 #8B0000 和 24 像素圆角，再在底块中央绘制白色“样稿”。点击页内下载按钮，将 Canvas 直接编码为保留透明度的 PNG，以 draft-label.png 保存到下载目录；随后在系统文件管理器中打开该文件。",
     "task_id": null,
     "reason": "题库没有等价的透明角标任务；候选要求生成 320×120 的 PNG，带深红圆角底块、居中的白字和透明四角。"
   },
   {
     "candidate_id": "C03",
+    "goal": "将现有纯文本文件转换为文字可选取的 PDF，并保留原文件。",
+    "mechanism": "在 Collabora Office 中通过系统文件选择器打开 workspace 中现有的 .txt，不编辑原文。使用“导出为 PDF”，在系统保存选择器中选中 workspace，以新文件名保存 PDF；不对原 .txt 执行保存或覆盖。",
     "task_id": null,
     "reason": "task_09 同为纯文本转 PDF，但未明确验收原 TXT 保持不变；task_31 虽要求保留原件，却要求从 raw 读取并将 PDF 保存到 final，而非在 workspace 根目录新增 PDF。"
   },
   {
     "candidate_id": "C04",
+    "goal": "将现有纯文本文件移入 workspace 中的“归档”子目录。",
+    "mechanism": "在系统文件管理器中打开 workspace 根目录，仅选中目标 .txt，从菜单选择“移动到”，进入已存在的“归档”子目录并确认移动。",
     "task_id": null,
     "reason": "task_12 也要求移动 TXT，但其初态和目录结构不同：从 raw 移入已有 report.md 的 final，并验收该报告不变；候选从 workspace 根目录移入预先存在的空子目录。"
   },
   {
     "candidate_id": "C05",
+    "goal": "将现有纯文本文件打包成 ZIP 归档，以便传输并保留原件。",
+    "mechanism": "在系统文件管理器中打开 workspace，仅选中现有 .txt，使用菜单中的“压缩”生成 ZIP，保存到 workspace，不移动或删除原 .txt。",
     "task_id": null,
     "reason": "题库没有将现有 TXT 打包为仅含该文件的可解压 ZIP、同时保留原 TXT 的任务。"
   },
   {
     "candidate_id": "C06",
+    "goal": "为活动报名页制作一张 960 × 540 像素的横幅副本，保留海报边缘的日期和地点。",
+    "mechanism": "在系统文件浏览器中找到 1920 × 1080 的海报 PNG，通过「打开方式」交给 Simple Gallery。进入编辑器的调整分辨率功能，将整图缩为 960 × 540，不使用裁剪工具。将结果以不同文件名另存为 PNG，保存到原图所在目录，不覆盖原图。",
     "task_id": null,
     "reason": "task_15 同样把长宽减半，但未要求保留原图并另存为 PNG 副本；本候选还明确要求从 1920×1080 缩至 960×540，完整保留海报四边及边缘信息。"
   },
   {
     "candidate_id": "C09",
+    "goal": "将图片 202211111111.png 转换为单页 PDF，便于将整张图片作为文档归档。",
+    "mechanism": "在 Simple Gallery 中打开 202211111111.png，从图片菜单进入打印，选择“另存为 PDF”。在打印预览中使用“适合页面”而不是“填满页面”，允许留白，确认整张原图只占一页且四边都可见。通过系统保存选择器将文件命名为 202211111111.pdf，不对原图执行编辑或保存。",
     "task_id": null,
     "reason": "task_20 同为图片转 PDF，但没有明确要求单页、指定输出文件名、保持宽高比并完整保留四边，以及原 PNG 不变。"
   },
   {
     "candidate_id": "C10",
+    "goal": "为图片 202211111111.png 制作带有“归档样张”文字标注的副本。",
+    "mechanism": "在 Chrome 地址栏打开离线 data:text/html 页面，用页面的文件选择控件调起系统选择器，选取 202211111111.png。按原图像素宽高创建 Canvas，把原图以原尺寸完整绘入，再在画面内叠加带对比底色的“归档样张”文字。将 Canvas 编码为 PNG，通过页面下载按钮另存为 202211111111_annotated.png；只读取原图，不覆盖它。",
     "task_id": null,
     "reason": "task_07 同为图片文字标注，但要求红色英文文字；本候选要求清晰的中文“归档样张”，并明确验收指定名称的独立 PNG 副本及原图不变。"
   }

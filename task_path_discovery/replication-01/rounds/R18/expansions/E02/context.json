@@ -1,0 +1,274 @@
+{
+  "seeds": [
+    {
+      "task_id": "task_09",
+      "goal": "请将workspace目录下的文件note.txt中的内容以.pdf的格式导出在原目录.",
+      "initial_state": {
+        "workspace_files": [
+          "note.txt"
+        ]
+      },
+      "success_conditions": {
+        "all": [
+          {
+            "id": "task_09_1",
+            "type": "pdf_text",
+            "extensions": [
+              ".pdf"
+            ],
+            "reference": "fixture/note.txt",
+            "changed": true
+          }
+        ]
+      },
+      "verified_paths": [
+        {
+          "path_id": "seed-task_09-01",
+          "task_id": "task_09",
+          "apps": [
+            "net.gsantner.markor"
+          ],
+          "mechanism": "在 Markor 打开 workspace 中的 note.txt，通过打印入口选择保存为 PDF，再在系统保存界面选回 workspace。",
+          "initial_state": {
+            "workspace_files": [
+              "note.txt"
+            ]
+          },
+          "success_criteria": {
+            "all": [
+              {
+                "id": "task_09_1",
+                "type": "pdf_text",
+                "extensions": [
+                  ".pdf"
+                ],
+                "reference": "fixture/note.txt",
+                "changed": true
+              }
+            ]
+          },
+          "status": "verified",
+          "evidence": "用户确认该路径实测成功。",
+          "source_round": null,
+          "candidate_id": null
+        },
+        {
+          "task_id": "task_09",
+          "apps": [
+            "com.collabora.libreoffice.snapshot",
+            "com.google.android.documentsui",
+            "com.collabora.libreoffice.snapshot",
+            "com.google.android.documentsui"
+          ],
+          "mechanism": "在 Collabora Office 中调用系统文件选择器，打开 workspace 中的 note.txt；按纯文本导入后，使用应用的 PDF 导出功能，在系统保存界面选择 workspace，而不是走打印流程。",
+          "evidence": "j",
+          "initial_state": {
+            "workspace_files": [
+              "note.txt"
+            ]
+          },
+          "success_criteria": {
+            "all": [
+              {
+                "id": "task_09_1",
+                "type": "pdf_text",
+                "extensions": [
+                  ".pdf"
+                ],
+                "reference": "fixture/note.txt",
+                "changed": true
+              }
+            ]
+          },
+          "status": "verified",
+          "path_id": "R05-C05",
+          "source_round": "R05",
+          "candidate_id": "C05"
+        }
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "package": "ca.zgrs.clipper",
+      "name": null,
+      "version": "1.1"
+    },
+    {
+      "package": "code.name.monkey.retromusic",
+      "name": null,
+      "version": "6.1.0"
+    },
+    {
+      "package": "com.android.camera2",
+      "name": null,
+      "version": "2.0.002"
+    },
+    {
+      "package": "com.android.chrome",
+      "name": null,
+      "version": "109.0.5414.123"
+    },
+    {
+      "package": "com.android.settings",
+      "name": null,
+      "version": "13"
+    },
+    {
+      "package": "com.android.stk",
+      "name": null,
+      "version": "13"
+    },
+    {
+      "package": "com.arduia.expense",
+      "name": null,
+      "version": "1.0.0-beta05"
+    },
+    {
+      "package": "com.collabora.libreoffice.snapshot",
+      "name": null,
+      "version": "26.04.6.2-989"
+    },
+    {
+      "package": "com.dimowner.audiorecorder",
+      "name": null,
+      "version": "0.9.26"
+    },
+    {
+      "package": "com.example.androidworld",
+      "name": null,
+      "version": "1.0"
+    },
+    {
+      "package": "com.flauschcode.broccoli",
+      "name": null,
+      "version": "1.2.6"
+    },
+    {
+      "package": "com.google.android.apps.docs",
+      "name": null,
+      "version": "2.22.297.0.x86_64.alldpi"
+    },
+    {
+      "package": "com.google.android.apps.maps",
+      "name": null,
+      "version": "11.129.0103"
+    },
+    {
+      "package": "com.google.android.apps.messaging",
+      "name": null,
+      "version": "messages.android_20221208_01_RC02_alldpi.x86_64.phone"
+    },
+    {
+      "package": "com.google.android.apps.photos",
+      "name": null,
+      "version": "6.29.0.519265844"
+    },
+    {
+      "package": "com.google.android.apps.youtube.music",
+      "name": null,
+      "version": "5.04.51"
+    },
+    {
+      "package": "com.google.android.calendar",
+      "name": null,
+      "version": "2022.30.2-463576837-release"
+    },
+    {
+      "package": "com.google.android.contacts",
+      "name": null,
+      "version": "4.1.17.505591926"
+    },
+    {
+      "package": "com.google.android.deskclock",
+      "name": null,
+      "version": "7.4"
+    },
+    {
+      "package": "com.google.android.dialer",
+      "name": null,
+      "version": "100.0.512999549"
+    },
+    {
+      "package": "com.google.android.documentsui",
+      "name": null,
+      "version": "t_frc_doc_330543000"
+    },
+    {
+      "package": "com.google.android.gm",
+      "name": null,
+      "version": "2023.01.08.501398065.Release"
+    },
+    {
+      "package": "com.google.android.googlequicksearchbox",
+      "name": null,
+      "version": "13.17.16.23.x86_64"
+    },
+    {
+      "package": "com.google.android.youtube",
+      "name": null,
+      "version": "19.17.42"
+    },
+    {
+      "package": "com.google.androidenv.miniwob",
+      "name": null,
+      "version": "null"
+    },
+    {
+      "package": "com.simplemobiletools.calendar.pro",
+      "name": null,
+      "version": "6.22.2"
+    },
+    {
+      "package": "com.simplemobiletools.draw.pro",
+      "name": null,
+      "version": "6.9.3"
+    },
+    {
+      "package": "com.simplemobiletools.gallery.pro",
+      "name": null,
+      "version": "6.28.1"
+    },
+    {
+      "package": "com.simplemobiletools.smsmessenger",
+      "name": null,
+      "version": "5.19.3"
+    },
+    {
+      "package": "de.dennisguse.opentracks",
+      "name": null,
+      "version": "v4.11.3"
+    },
+    {
+      "package": "net.cozic.joplin",
+      "name": null,
+      "version": "3.0.1"
+    },
+    {
+      "package": "net.gsantner.markor",
+      "name": null,
+      "version": "2.10.9"
+    },
+    {
+      "package": "net.osmand",
+      "name": null,
+      "version": "4.6.13"
+    },
+    {
+      "package": "org.catrobat.paintroid",
+      "name": null,
+      "version": "2.14.0"
+    },
+    {
+      "package": "org.tasks",
+      "name": null,
+      "version": "13.6.3"
+    },
+    {
+      "package": "org.videolan.vlc",
+      "name": null,
+      "version": "3.5.4"
+    }
+  ],
+  "mode": "object-transfer"
+}

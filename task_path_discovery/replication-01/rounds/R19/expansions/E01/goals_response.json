@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797906130-3bIP7aJYuq6boOTTbyKR",
+  "object": "chat.completion",
+  "created": 1797906130,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": null,\n      \"goal\": \"为房屋交接报告选出能证明钥匙交还前室内状况的最后一张照片。\",\n      \"initial_state\": \"有数张同一房间的照片，拍摄于钥匙交还当天的不同时间。已知钥匙交还的日期和时间，照片均保留拍摄时间，且与交还记录使用同一当地时间。\",\n      \"success_criteria\": \"报告素材清单中注明所选照片的文件名和拍摄日期、时间。所选照片的拍摄时间早于钥匙交还时间，且在满足该条件的照片中最接近交还时间。\",\n      \"rationale\": \"交接报告需要的是交还前最后一次有照片记录的室内状况，而不是整个目录里最新的照片。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"从两场相邻比赛的混合照片中，整理出第二场比赛的可交付照片集。\",\n      \"initial_state\": \"同一场地连续举办了两场比赛，两场照片混在一起，无法仅凭画面可靠区分场次。已知第二场比赛的实际开始和结束时间，照片拍摄时间与赛程记录使用同一当地时间。\",\n      \"success_criteria\": \"交付照片集包含所有在第二场比赛开始时刻及之后、结束时刻之前拍摄的照片，不包含其他照片；混合原件保持不变。\",\n      \"rationale\": \"按第二场比赛的实际时间范围整理，可直接交付该场次的完整照片集，又不会夹入前一场的照片。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"核对延时摄影素材是否存在漏拍，并提供可用于剪辑的断档清单。\",\n      \"initial_state\": \"一组延时摄影原片保留了精确到秒的拍摄时间。拍摄计划为从已知起点到已知终点每隔 60 秒拍摄一张，现有照片均落在预定拍摄时刻，但部分照片缺失。\",\n      \"success_criteria\": \"断档清单列出每段连续漏拍的首个和末个预定拍摄日期、时间，以及该段的缺失张数；覆盖拍摄计划起点和终点处的漏拍，不将已有照片计为缺失。\",\n      \"rationale\": \"剪辑人员需要知道缺帧发生在哪里、持续多久；仅按时间排列现有照片无法说明素材中断的位置。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2465,
+    "completion_tokens": 585,
+    "total_tokens": 3050,
+    "cost": 0.012011,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2462,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2462
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.012011,
+      "upstream_inference_prompt_cost": 0.006161,
+      "upstream_inference_completions_cost": 0.00585
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

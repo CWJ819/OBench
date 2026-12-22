@@ -1,0 +1,21 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.google.android.documentsui",
+      "org.catrobat.paintroid"
+    ],
+    "goal": "将workspace中的图片202211111111.png顺时针旋转90度并保存在原目录.",
+    "mechanism": "在系统文件选择器中选取 workspace/202211111111.png，用 Paintroid 将其作为整张画布打开。使用画布变换工具将整图顺时针旋转 90°，使画布宽高互换，不裁剪、不缩放，再导出为 PNG 副本。若只能导出到共享目录，则用系统文件管理器将副本移回原 workspace 目录。",
+    "basis": "这条路线使用 Paintroid 的画布变换，而不是已验证的 Simple Gallery 或 Google Photos 编辑链。DocumentsUI 已确认能定位 workspace 中的 PNG 并将共享目录中的文件复制到 workspace；Paintroid 的具体操作仍待验证。",
+    "check": "在原 workspace 目录中确认产物为已变化的 PNG，画布宽高与原图互换且内容净顺时针旋转 90°，并按 task_03_1 对照 standard/STD.png 进行 MAE 验收。",
+    "unknown": "需验证 Paintroid 2.14.0 能通过系统选择器将该 PNG 作为整张画布导入，能进行不裁剪、不缩放的整图顺时针 90° 旋转，并能将 PNG 副本导出到 workspace 或 DocumentsUI 可访问的共享目录。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_03"
+    }
+  }
+]

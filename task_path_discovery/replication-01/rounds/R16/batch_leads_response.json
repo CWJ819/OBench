@@ -1,0 +1,46 @@
+{
+  "id": "gen-1797854615-CmF0StJFadqPrOdUZ15b",
+  "object": "chat.completion",
+  "created": 1797854615,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"leads\": [\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"可以在 Collabora 中调整文字颜色。\",\n      \"quote\": \"调整文字的颜色\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"可以在 Collabora 中调整文字的高光颜色。\",\n      \"quote\": \"高光颜色\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"可以在 Collabora 中为文字添加下划线。\",\n      \"quote\": \"添加下划线\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"可以在 Collabora 中将文字改为斜体。\",\n      \"quote\": \"改为斜体\"\n    },\n    {\n      \"ticket_id\": \"H01\",\n      \"app\": \"com.collabora.libreoffice.snapshot\",\n      \"capability\": \"可以在 Collabora 中加粗文字。\",\n      \"quote\": \"加粗体\"\n    },\n    {\n      \"ticket_id\": \"H10\",\n      \"app\": \"net.gsantner.markor\",\n      \"capability\": \"可以在 Markor 中将 TXT 文件以 PDF 格式分享。\",\n      \"quote\": \"pdf\"\n    },\n    {\n      \"ticket_id\": \"H10\",\n      \"app\": \"net.gsantner.markor\",\n      \"capability\": \"可以在 Markor 中将 TXT 文件以 HTML 格式分享。\",\n      \"quote\": \"html\"\n    },\n    {\n      \"ticket_id\": \"H10\",\n      \"app\": \"net.gsantner.markor\",\n      \"capability\": \"可以在 Markor 中将 TXT 文件以 HTML 纯文本形式分享。\",\n      \"quote\": \"html as plain text\"\n    },\n    {\n      \"ticket_id\": \"H10\",\n      \"app\": \"net.gsantner.markor\",\n      \"capability\": \"可以在 Markor 中将 TXT 文件以图片形式分享。\",\n      \"quote\": \"图片\"\n    },\n    {\n      \"ticket_id\": \"H10\",\n      \"app\": \"net.gsantner.markor\",\n      \"capability\": \"可以在 Markor 中将 TXT 文件以截屏形式分享。\",\n      \"quote\": \"截屏\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 333,
+    "completion_tokens": 543,
+    "total_tokens": 876,
+    "cost": 0.006096,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.006096,
+      "upstream_inference_prompt_cost": 0.000666,
+      "upstream_inference_completions_cost": 0.00543
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

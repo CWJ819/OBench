@@ -1,0 +1,205 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "com.google.android.apps.maps"
+    ],
+    "goal": "为第一次到阿克拉的旅客估算从科托卡国际机场到独立广场的驾车时间，方便安排抵达当天的行程。",
+    "mechanism": "在 Google 地图中分别定位科托卡国际机场的旅客航站楼和阿克拉独立广场，确认起点是航站楼而非机场中心点。选择驾车路线，不替旅客设定出发时间。选取一条推荐路线，展开行车步骤，从同一条路线读取主要道路、总里程和预计用时。",
+    "basis": "已验证 Google 地图可按地名搜索并定位；导航模式可显示交通路线里程和用时是待验证线索。本路线使用驾车规划，不依赖已验证失败的直线测距功能。",
+    "check": "核对路线确实连接指定两端，且主要道路、总里程和用时都来自同一条路线。注明来源为 Google 地图，并根据界面标注说明用时是否计入实时路况；若计入，记录带时区的查询时间。将结果表述为未指定出发时间时的参考估算，而非抵达时的保证。",
+    "unknown": "待验证当前网络和地图数据是否支持这两个地点的驾车规划，以及该版本是否显示主要道路和实时路况依据。若地图列出多个符合描述的旅客航站楼且无法辨别所指，不能自行替换为其中一个。",
+    "origin": {
+      "mode": "scenario-intent",
+      "task_id": "task_01",
+      "expansion_id": "E01"
+    },
+    "initial_state": "已知起点为科托卡国际机场的旅客航站楼，终点为阿克拉独立广场；未指定出发时间，也没有现成路线。",
+    "success_criteria": [
+      "给出一条连接指定起终点的驾车路线，注明主要道路、总里程和预计用时。",
+      "注明路线数据来源，并说明用时是否考虑实时路况；如考虑实时路况，注明查询时间。"
+    ],
+    "rationale": "城市坐标只能说明阿克拉在哪里，不能回答抵达机场后应给进城预留多久。",
+    "goal_id": "G01",
+    "task_match": {
+      "goal_id": "G01",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "已有阿克拉相关任务查询的是城市经纬度；本目标要求确定两个指定地点之间的驾车路线，并给出道路、里程和预计用时，不是更换坐标查询地点或输出格式。"
+    },
+    "origins": [
+      {
+        "mode": "scenario-intent",
+        "task_id": "task_01",
+        "expansion_id": "E01"
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "com.android.chrome"
+    ],
+    "goal": "确认阿克拉时间 2026 年 9 月 15 日下午 3 点对应的北京时间，方便两地参会者安排会议。",
+    "mechanism": "在 Chrome 中打开离线 data:text/html 页面，用 JavaScript 的 Intl.DateTimeFormat 分别按 Africa/Accra 和 Asia/Shanghai 格式化同一时刻。用阿克拉格式化结果核对所输入的 UTC 时刻确实对应当地 2026 年 9 月 15 日 15:00，再读取北京的日期、时间和两地的 UTC 偏移。",
+    "basis": "已验证该版本 Chrome 可在离线 data:text/html 页面执行页内 JavaScript。使用两个明确指定的 IANA 时区处理会议日期，不依赖设备当前时区或当天的世界时钟。",
+    "check": "页面应显示阿克拉 2026 年 9 月 15 日 15:00（UTC+0）和北京 2026 年 9 月 15 日 23:00（UTC+8）；交付时同时写明北京时间及当日两地偏移。",
+    "unknown": "待验证此 Chrome 构建中的 Intl.DateTimeFormat 能识别两个 IANA 时区，并能用 timeZoneName: 'longOffset' 显示偏移。",
+    "origin": {
+      "mode": "scenario-intent",
+      "task_id": "task_01",
+      "expansion_id": "E01"
+    },
+    "initial_state": "主办方只提供了阿克拉当地的会议日期和开始时间，尚未换算为北京时间。",
+    "success_criteria": [
+      "给出北京时间 2026 年 9 月 15 日 23:00。",
+      "注明会议当日阿克拉为 UTC+0、北京为 UTC+8，以便参会者核对换算。"
+    ],
+    "rationale": "跨地协调需要的是可直接写入日历的当地时间，而不是城市的地理坐标。",
+    "goal_id": "G02",
+    "task_match": {
+      "goal_id": "G02",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "本目标要按会议当日的时区偏移，将已知的阿克拉当地时间换算为北京时间；这不同于读取照片拍摄时间，也不是为驾车估时更换时间参数。"
+    },
+    "origins": [
+      {
+        "mode": "scenario-intent",
+        "task_id": "task_01",
+        "expansion_id": "E01"
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "com.google.android.apps.maps",
+      "com.android.chrome"
+    ],
+    "goal": "为在阿克拉游览加纳国家博物馆的旅客确认常规开放安排和成人门票价格。",
+    "mechanism": "先在 Google 地图中核对阿克拉加纳国家博物馆的名称、地址和地点营业时段，并查看是否有馆方链接。再用 Chrome 查找馆方或加纳博物馆与古迹委员会发布的访客信息、票价和节假日公告，按地址确认资料对应同一馆址，并用馆方资料核对地图营业时段。若资料冲突，注明差异，优先采用明确适用于当前且由馆方发布的资料。",
+    "basis": "已验证 Google 地图支持地名搜索；这一步用于确认馆址并交叉核对时间。Chrome 用于查阅并记录可引用的公开来源，现有能力记录未核实该馆具体时段或票价。",
+    "check": "列出有来源支持的常规开放日、各日时段和闭馆日；仅在找到明确公告时单列节假日例外。对核实的现行成人票价注明币种，并按来源所列游客类别分别报告；无法证实现行价格时标为“未确认”，不把历史价格当作现价。为开放安排和票价分别注明来源及查询日期。",
+    "unknown": "待验证联网后能否在地图中找到正确馆址，以及能否找到足以确认常规开放日、时段和闭馆日的公开资料。现行成人票价、游客分类及节假日例外是否已公开也未知。",
+    "origin": {
+      "mode": "scenario-intent",
+      "task_id": "task_01",
+      "expansion_id": "E01"
+    },
+    "initial_state": "旅客已选定加纳国家博物馆，但尚未确定参观日期，也没有开放时间或票价信息。",
+    "success_criteria": [
+      "列出有来源支持的常规开放日、每日开放时段和闭馆日；如有明确的节假日例外，单独说明。",
+      "给出有来源支持的成人票价及币种；如游客类别对应不同价格，分别列明。若无法核实当前票价，明确标记为未确认，不把历史票价当作现价。",
+      "注明信息来源和查询日期。"
+    ],
+    "rationale": "旅客知道博物馆所在城市后，仍需判断哪天能参观以及应预留多少门票预算。",
+    "goal_id": "G03",
+    "task_match": {
+      "goal_id": "G03",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "本目标要核实指定博物馆的常规开放安排和现行成人票价。虽然同样涉及阿克拉，但并非在坐标查询、驾车路线或时区换算任务中更换地点，而是要查证不同类型的参观信息。"
+    },
+    "origins": [
+      {
+        "mode": "scenario-intent",
+        "task_id": "task_01",
+        "expansion_id": "E01"
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_16",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.google.android.apps.photos"
+    ],
+    "goal": "请告诉我workspace中的图片202211111111.png的拍摄日期和时间, 精确到分钟, 并用格式'{\"datetime\":str }'回答, 其中datetime表示为yyyy/mm/dd/hh/mm.",
+    "mechanism": "在系统文件浏览器中找到 workspace/202211111111.png，通过「打开方式」交给 Google 相册。上滑打开详情，读取照片日期和时间，按 24 小时制转换为 yyyy/mm/dd/hh/mm，精确到分钟。",
+    "basis": "本轮驱动能力已确认系统文件浏览器可将 workspace 中的 PNG 原图交给 Google 相册；R04/H02 提供了相册可查看拍摄日期和时间的线索。",
+    "check": "确认详情对应原图，且日期时间不是文件修改时间或导入时间。核对读数与验收值一致后，只返回 {\"datetime\":\"2022/01/23/12/34\"}。",
+    "unknown": "待验证从系统文件浏览器打开该 PNG 后，相册详情是否显示精确到分钟的实际拍摄时间，而非回退到文件时间。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "fe01a4d4504629817c23",
+      "expansion_id": "E03"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-path",
+        "capability_id": "fe01a4d4504629817c23",
+        "expansion_id": "E03"
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_19",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.google.android.apps.photos"
+    ],
+    "goal": "请帮我查看workspace中的图片202211111111.png的具体像素宽度和高度. 用'{\"width\": int, \"height\": int}'格式回答.",
+    "mechanism": "在系统文件浏览器中找到 workspace/202211111111.png，通过「打开方式」交给 Google 相册。上滑打开详情，读取原图的像素宽度和高度，不进入编辑器。",
+    "basis": "本轮驱动能力用于将指定 PNG 原图直接交给 Google 相册；R04/H02 提供了相册可查看图片像素宽度和高度的线索。",
+    "check": "从原图详情核对宽为 1017 像素、高为 1440 像素，按宽、高顺序只返回 {\"width\":1017,\"height\":1440}。",
+    "unknown": "待验证该版本的 Google 相册是否在外部打开的 PNG 详情中显示原始像素尺寸。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "fe01a4d4504629817c23",
+      "expansion_id": "E03"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-path",
+        "capability_id": "fe01a4d4504629817c23",
+        "expansion_id": "E03"
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_31",
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace/raw 中的 note.txt 转换为 PDF，并将生成的 PDF 归档到 workspace/final 中，保留原始 TXT 文件",
+    "mechanism": "在 Chrome 中打开离线 data:text/html 页面，通过页面的文件输入框调起 DocumentsUI，选取 workspace/raw/note.txt。页面只读源文件，将解码后的原文作为纯文本排版，保留换行并允许长行折行，不将正文解释为 HTML。使用 Chrome 的打印功能选择「另存为 PDF」，在系统保存选择器中进入 workspace/final（如不存在则创建），保存为 note.pdf。",
+    "basis": "已确认 Chrome 能离线执行 data:text/html 页内脚本，DocumentsUI 能在系统保存选择器中向 workspace 写入 PDF。此路线由 Chrome 排版并打印，不使用已验证路径中的 Collabora 导出或 Downloads 中转。",
+    "check": "确认 workspace/raw/note.txt 与初始文件逐字节一致；确认 workspace/final 中存在新生成的 .pdf 文件，且从 PDF 提取的文本符合原 TXT 的验收要求。",
+    "unknown": "待验证此版本 Chrome 的离线页面能否通过系统文件选择器读取 workspace/raw/note.txt、能否按源文件编码正确解码，以及该页面能否进入 Android 打印流程并生成可提取原文的 PDF。若 final 不存在，还需确认打印保存选择器允许创建它。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_31",
+      "expansion_id": "E04"
+    },
+    "origins": [
+      {
+        "mode": "task-to-path",
+        "task_id": "task_31",
+        "expansion_id": "E04"
+      }
+    ]
+  }
+]

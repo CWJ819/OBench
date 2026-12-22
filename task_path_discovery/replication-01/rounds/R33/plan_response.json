@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797939308-JsFRiyRLTP2WlOgcBgp1",
+  "object": "chat.completion",
+  "created": 1797939308,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"requirements\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"能在图库内直接定位并打开 workspace 中的指定 PNG 原图，无需通过系统文件浏览器传入。\",\n      \"question\": \"能否直接在 Simple Gallery 内找到并打开 workspace/202211111111.png？\",\n      \"check\": \"从 Simple Gallery 的图库进入 workspace，打开图片，并核对当前图片的文件名为 202211111111.png。\",\n      \"fact_id\": \"774877487503dc3a259f\",\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"能在图库内直接打开的 PNG 原图详情中，读取拍摄时间元数据，并明确显示拍摄日期、小时和分钟。\",\n      \"question\": \"Simple Gallery 6.28.1 能否在 workspace/202211111111.png 的详情中显示明确的拍摄日期和时间，且可读到分钟？\",\n      \"check\": \"打开该原图的属性或详情，记录明确标为「拍摄日期」或「原始拍摄时间」的字段和值。核对该值换算为 24 小时制后是否为 2022/01/23/12/34。仅有详情入口、最后修改时间、来源不明的日期，或拍摄时间未显示到分钟，均不通过；不得用文件名推断。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 16235,
+    "completion_tokens": 361,
+    "total_tokens": 16596,
+    "cost": 0.044196,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 16232,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 16232
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.044196,
+      "upstream_inference_prompt_cost": 0.040586,
+      "upstream_inference_completions_cost": 0.00361
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

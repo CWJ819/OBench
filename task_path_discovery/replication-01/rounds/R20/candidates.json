@@ -1,0 +1,20 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "net.osmand"
+    ],
+    "goal": "请查询加纳的首都Accra的经纬度坐标, 并用'{\"longitude\": float, \"latitude\": float}'格式回答, 采用十进制角度.",
+    "mechanism": "在 OsmAnd 中搜索 Accra，选择位于 Ghana 的城市结果，而非同名商家或景点。打开城市结果的地图位置详情，读取十进制度经纬度；若当前使用度分秒，在坐标格式设置中切换为十进制度。最后仅以包含 longitude 和 latitude 两个数值字段的 JSON 回答。",
+    "basis": "OsmAnd 的地点搜索和地图位置详情提供了一条独立于已验证的 Chrome 与 Google 地图路线的查询路径；无需 workspace 文件。",
+    "check": "确认所选结果是加纳首都 Accra，且经度在 [-0.3, 0.0]、纬度在 [5.5, 5.7]，均含边界。确认 JSON 中经纬度字段未互换，且值为数字。",
+    "unknown": "尚未验证当前安装版本能否直接搜到 Accra；若本机没有覆盖 Accra 的地图数据，需确认能否在 OsmAnd 内下载该地区地图。还需验证城市位置详情能否读取十进制度坐标。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_01"
+    }
+  }
+]

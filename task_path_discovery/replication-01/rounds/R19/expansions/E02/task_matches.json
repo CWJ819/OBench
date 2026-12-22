@@ -1,0 +1,16 @@
+[
+  {
+    "goal_id": "G01",
+    "relation": "near_variant",
+    "matched_task_id": "task_21",
+    "matched_goal_id": null,
+    "reason": "核心仍是将单份纯文本导出为忠实呈现原文的 HTML。离线打开、使用浏览器自带的页内查找和保留原文件，都是同一导出任务的交付细节。"
+  },
+  {
+    "goal_id": "G02",
+    "relation": "new",
+    "matched_task_id": null,
+    "matched_goal_id": null,
+    "reason": "交付物不仅要呈现原文，还必须保留可用的导航：目录须跳到对应的答案标题，办理链接须保留原有公开地址且不得指向本地文件。即使可见文字完全一致，链接失效也不算成功，因此不是单纯的 HTML 格式导出变体。"
+  }
+]

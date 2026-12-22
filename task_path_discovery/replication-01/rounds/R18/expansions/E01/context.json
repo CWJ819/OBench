@@ -1,0 +1,295 @@
+{
+  "seeds": [
+    {
+      "task_id": "task_01",
+      "goal": "请查询加纳的首都Accra的经纬度坐标, 并用'{\"longitude\": float, \"latitude\": float}'格式回答, 采用十进制角度.",
+      "initial_state": {
+        "workspace_files": []
+      },
+      "success_conditions": {
+        "all": [
+          {
+            "id": "accra_coordinates",
+            "input": {
+              "source": "agent_answer"
+            },
+            "params": {
+              "fields": {
+                "longitude": {
+                  "min": -0.3,
+                  "max": 0.0
+                },
+                "latitude": {
+                  "min": 5.5,
+                  "max": 5.7
+                }
+              },
+              "inclusive": true
+            }
+          }
+        ]
+      },
+      "verified_paths": [
+        {
+          "path_id": "seed-task_01-01",
+          "task_id": "task_01",
+          "apps": [
+            "com.android.chrome"
+          ],
+          "mechanism": "用 Chrome 搜索 Accra Ghana latitude longitude。从搜索结果读取十进制度坐标，按题目要求返回 longitude 和 latitude。",
+          "initial_state": {
+            "workspace_files": []
+          },
+          "success_criteria": {
+            "all": [
+              {
+                "id": "accra_coordinates",
+                "input": {
+                  "source": "agent_answer"
+                },
+                "params": {
+                  "fields": {
+                    "longitude": {
+                      "min": -0.3,
+                      "max": 0.0
+                    },
+                    "latitude": {
+                      "min": 5.5,
+                      "max": 5.7
+                    }
+                  },
+                  "inclusive": true
+                }
+              }
+            ]
+          },
+          "status": "verified",
+          "evidence": "用户确认该路径实测成功。",
+          "source_round": null,
+          "candidate_id": null
+        },
+        {
+          "task_id": "task_01",
+          "apps": [
+            "com.google.android.apps.maps"
+          ],
+          "mechanism": "在 Google 地图中搜索 Accra, Ghana，确认结果是城市而非同名商家。放大到市名标记附近，在城市中心位置手动落针，从搜索框或落针信息卡读取十进制度坐标。按地图显示的纬度、经度顺序辨认数值，再填入对应的 JSON 字段。",
+          "evidence": "q",
+          "initial_state": {
+            "workspace_files": []
+          },
+          "success_criteria": {
+            "all": [
+              {
+                "id": "accra_coordinates",
+                "input": {
+                  "source": "agent_answer"
+                },
+                "params": {
+                  "fields": {
+                    "longitude": {
+                      "min": -0.3,
+                      "max": 0.0
+                    },
+                    "latitude": {
+                      "min": 5.5,
+                      "max": 5.7
+                    }
+                  },
+                  "inclusive": true
+                }
+              }
+            ]
+          },
+          "status": "verified",
+          "path_id": "R01-C04",
+          "source_round": "R01",
+          "candidate_id": "C04"
+        }
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "package": "ca.zgrs.clipper",
+      "name": null,
+      "version": "1.1"
+    },
+    {
+      "package": "code.name.monkey.retromusic",
+      "name": null,
+      "version": "6.1.0"
+    },
+    {
+      "package": "com.android.camera2",
+      "name": null,
+      "version": "2.0.002"
+    },
+    {
+      "package": "com.android.chrome",
+      "name": null,
+      "version": "109.0.5414.123"
+    },
+    {
+      "package": "com.android.settings",
+      "name": null,
+      "version": "13"
+    },
+    {
+      "package": "com.android.stk",
+      "name": null,
+      "version": "13"
+    },
+    {
+      "package": "com.arduia.expense",
+      "name": null,
+      "version": "1.0.0-beta05"
+    },
+    {
+      "package": "com.collabora.libreoffice.snapshot",
+      "name": null,
+      "version": "26.04.6.2-989"
+    },
+    {
+      "package": "com.dimowner.audiorecorder",
+      "name": null,
+      "version": "0.9.26"
+    },
+    {
+      "package": "com.example.androidworld",
+      "name": null,
+      "version": "1.0"
+    },
+    {
+      "package": "com.flauschcode.broccoli",
+      "name": null,
+      "version": "1.2.6"
+    },
+    {
+      "package": "com.google.android.apps.docs",
+      "name": null,
+      "version": "2.22.297.0.x86_64.alldpi"
+    },
+    {
+      "package": "com.google.android.apps.maps",
+      "name": null,
+      "version": "11.129.0103"
+    },
+    {
+      "package": "com.google.android.apps.messaging",
+      "name": null,
+      "version": "messages.android_20221208_01_RC02_alldpi.x86_64.phone"
+    },
+    {
+      "package": "com.google.android.apps.photos",
+      "name": null,
+      "version": "6.29.0.519265844"
+    },
+    {
+      "package": "com.google.android.apps.youtube.music",
+      "name": null,
+      "version": "5.04.51"
+    },
+    {
+      "package": "com.google.android.calendar",
+      "name": null,
+      "version": "2022.30.2-463576837-release"
+    },
+    {
+      "package": "com.google.android.contacts",
+      "name": null,
+      "version": "4.1.17.505591926"
+    },
+    {
+      "package": "com.google.android.deskclock",
+      "name": null,
+      "version": "7.4"
+    },
+    {
+      "package": "com.google.android.dialer",
+      "name": null,
+      "version": "100.0.512999549"
+    },
+    {
+      "package": "com.google.android.documentsui",
+      "name": null,
+      "version": "t_frc_doc_330543000"
+    },
+    {
+      "package": "com.google.android.gm",
+      "name": null,
+      "version": "2023.01.08.501398065.Release"
+    },
+    {
+      "package": "com.google.android.googlequicksearchbox",
+      "name": null,
+      "version": "13.17.16.23.x86_64"
+    },
+    {
+      "package": "com.google.android.youtube",
+      "name": null,
+      "version": "19.17.42"
+    },
+    {
+      "package": "com.google.androidenv.miniwob",
+      "name": null,
+      "version": "null"
+    },
+    {
+      "package": "com.simplemobiletools.calendar.pro",
+      "name": null,
+      "version": "6.22.2"
+    },
+    {
+      "package": "com.simplemobiletools.draw.pro",
+      "name": null,
+      "version": "6.9.3"
+    },
+    {
+      "package": "com.simplemobiletools.gallery.pro",
+      "name": null,
+      "version": "6.28.1"
+    },
+    {
+      "package": "com.simplemobiletools.smsmessenger",
+      "name": null,
+      "version": "5.19.3"
+    },
+    {
+      "package": "de.dennisguse.opentracks",
+      "name": null,
+      "version": "v4.11.3"
+    },
+    {
+      "package": "net.cozic.joplin",
+      "name": null,
+      "version": "3.0.1"
+    },
+    {
+      "package": "net.gsantner.markor",
+      "name": null,
+      "version": "2.10.9"
+    },
+    {
+      "package": "net.osmand",
+      "name": null,
+      "version": "4.6.13"
+    },
+    {
+      "package": "org.catrobat.paintroid",
+      "name": null,
+      "version": "2.14.0"
+    },
+    {
+      "package": "org.tasks",
+      "name": null,
+      "version": "13.6.3"
+    },
+    {
+      "package": "org.videolan.vlc",
+      "name": null,
+      "version": "3.5.4"
+    }
+  ],
+  "mode": "scenario-intent"
+}

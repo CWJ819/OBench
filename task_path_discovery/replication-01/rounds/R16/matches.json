@@ -1,36 +1,50 @@
 [
   {
     "candidate_id": "C01",
+    "goal": "把出门提醒设为主屏幕壁纸，让用户解锁后不用打开文档就能看到提醒。",
+    "mechanism": "在 Collabora Office 打开已有提醒文档，调整字号和页面缩放，让“出门前请带钥匙和门禁卡”及四周留白清晰地显示在同一屏，再截取系统截图。从 Simple Gallery 自身的图库中打开截图，裁掉编辑界面并保留留白，另存为图片。再从图库中打开成品，发起设为壁纸，参考当前主屏幕图标布局调整文字位置，在系统预览中仅应用到主屏幕。",
     "task_id": null,
     "reason": "task_34 要求制作白底黑字壁纸；本候选从已有提醒文档出发，要求文字在实际主屏幕上不被图标遮挡或边缘裁切，且四周有留白。task_06 则直接使用已有图片。"
   },
   {
     "candidate_id": "C02",
+    "goal": "为社区活动的签到桌准备一份可直接打印的单页 PDF 提示牌。",
+    "mechanism": "在 Collabora Office 打开已有文档，将“请先签到，再领取活动资料”放大为适合打印的字号，并用页面缩放检查完整提示语和四周留白。通过文档的 PDF 导出功能生成文件，不使用截图；在系统保存选择器中保存到 workspace，随后从文件管理器打开成品并查看打印预览。",
     "task_id": null,
     "reason": "task_09 只要求将已有纯文本导出为 PDF；本候选还要求重新排版为单页大字提示牌，并在打印预览中确认文字位于可打印区域内。"
   },
   {
     "candidate_id": "C03",
+    "goal": "将扫描件 inspection.pdf 中方向错误的第 2 页顺时针旋转 90 度，另存为 inspection-upright.pdf，以便按原顺序阅读整份报告。",
+    "mechanism": "在 Chrome 地址栏打开自包含的离线 HTML 工具，通过 DocumentsUI 选择工作目录中的 inspection.pdf。工具按 PDF 页树定位第 2 页，解析该页实际生效的 /Rotate（包括继承值），再以增量更新为该页写入原角度加 90° 后对 360° 取模的值。不重新渲染页面，也不改动页面边界、内容流或页序。下载为 inspection-upright.pdf，再用 DocumentsUI 将成品移入工作目录，保留原件。",
     "task_id": null,
     "reason": "task_03 旋转整张图片，task_28 将旋转后的文档照片转为 PDF；本候选只旋转已有三页 PDF 的第 2 页，要求页序和其余页面不变，并以指定名称另存且保留原件。"
   },
   {
     "candidate_id": "C04",
+    "goal": "将横躺的口述演示视频 demo.mp4 顺时针旋转 90 度，保存为可正向播放的 demo-upright.mp4，并保留完整讲解。",
+    "mechanism": "在 Chrome 中运行自包含的离线 MP4 工具，通过 DocumentsUI 选取 demo.mp4。识别视频轨，在其现有显示变换上叠加顺时针 90° 旋转，并按旋转后的边界调整平移，不引入缩放；只改写视频轨的显示矩阵，保留原始音视频采样和时间戳。下载为 demo-upright.mp4，用 DocumentsUI 将成品移入工作目录，再用 VLC 在未启用手动旋转的情况下播放成品，验证文件自身的显示方向与讲解同步。",
     "task_id": null,
     "reason": "task_03 处理静态图片；本候选要求旋转整段视频，并验收画面无裁切或拉伸、片段完整、原有讲解完整且与画面同步。"
   },
   {
     "candidate_id": "C07",
+    "goal": "把已定稿的社区停水通知交付为可在浏览器中阅读的 HTML 文件，供网站维护者发布。",
+    "mechanism": "用系统文件管理器定位定稿，在 Collabora Office 中打开原稿，不改动正文。选择导出为 HTML，在系统保存选择器中直接写入 workspace/final。再用 Chrome 打开交付的本地 .html 文件。",
     "task_id": null,
     "reason": "最接近的 task_32 以 workspace/raw 中已有的纯文本为源，要求渲染内容与源文件一致；本候选未确定原稿的格式和位置，且明确验收通知关键字段及正文可选中复制，无法高置信度确认等价。"
   },
   {
     "candidate_id": "C08",
+    "goal": "为同一份活动签到须知交付网页版和打印版，让参与者在线查阅，也让现场志愿者可以直接打印张贴。",
+    "mechanism": "在 Collabora Office 中打开同一份定稿，先将 HTML 直接导出到 workspace/final，再从未修改的原稿导出 PDF 到 Downloads。用系统文件管理器将 PDF 复制到 workspace/final，再打开交付目录中的 HTML 和 PDF 分别验收。",
     "task_id": null,
     "reason": "task_44 从 workspace 中的纯文本生成 HTML 和 PDF 并保存在原目录；本候选未指定定稿的格式和位置，明确要求将两份成品交付到 workspace/final，且 PDF 须可打印。"
   },
   {
     "candidate_id": "C09",
+    "goal": "为外勤小组交付一份可在浏览器中离线查阅的集合点坐标卡，方便队员复制精确坐标。",
+    "mechanism": "在 Google 地图中用参考图和地面参照物说明定位圈定点，放大核对后在该点长按落针。读取该图钉的十进制度坐标，按纬度、经度分别抄录，保留显示的全部小数位。用 Markor 将集合点名称、参照物说明和坐标写成 UTF-8 纯文本。通过系统选择器将 .txt 交给 Collabora Office，导出不依赖外部资源的 HTML，直接保存到 workspace/final。",
     "task_id": null,
     "reason": "task_29 查询城市坐标并制作图片卡；本候选须根据参考图和地面参照物定位具体集合点，并交付可离线打开、可复制完整精度坐标的 HTML 文件。"
   }

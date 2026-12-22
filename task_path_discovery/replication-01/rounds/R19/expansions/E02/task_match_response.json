@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797906177-rJVVPWCi8BGKVsMRZcuY",
+  "object": "chat.completion",
+  "created": 1797906177,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"decisions\": [\n    {\n      \"goal_id\": \"G01\",\n      \"relation\": \"near_variant\",\n      \"matched_task_id\": \"task_21\",\n      \"matched_goal_id\": null,\n      \"reason\": \"核心仍是将单份纯文本导出为忠实呈现原文的 HTML。离线打开、使用浏览器自带的页内查找和保留原文件，都是同一导出任务的交付细节。\"\n    },\n    {\n      \"goal_id\": \"G02\",\n      \"relation\": \"new\",\n      \"matched_task_id\": null,\n      \"matched_goal_id\": null,\n      \"reason\": \"交付物不仅要呈现原文，还必须保留可用的导航：目录须跳到对应的答案标题，办理链接须保留原有公开地址且不得指向本地文件。即使可见文字完全一致，链接失效也不算成功，因此不是单纯的 HTML 格式导出变体。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7145,
+    "completion_tokens": 226,
+    "total_tokens": 7371,
+    "cost": 0.020121,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7142,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 7142
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.020121,
+      "upstream_inference_prompt_cost": 0.017861,
+      "upstream_inference_completions_cost": 0.00226
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

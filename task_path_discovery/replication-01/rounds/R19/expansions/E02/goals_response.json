@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797906168-uwt83fKOCy3JihQH7pg6",
+  "object": "chat.completion",
+  "created": 1797906168,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": null,\n      \"goal\": \"将纯文本应急值班手册交付为可离线阅读和搜索的 HTML 网页，供值班人员在断网时查找处置说明。\",\n      \"initial_state\": \"已有一份定稿的纯文本值班手册，包含中文正文、分段说明和按行排列的联系电话，尚无网页副本。\",\n      \"success_criteria\": \"交付一个独立的 .html 文件。断网时可在浏览器中打开，标题、正文、段落和联系电话完整可读，且能通过浏览器的页内查找定位到指定的处置关键词。原始文本文件保持不变。\",\n      \"rationale\": \"值班人员需要在没有网络和专用文档阅读器时快速查到具体说明；可搜索的离线网页不同于仅供浏览的页面截图。\"\n    },\n    {\n      \"seed_id\": null,\n      \"goal\": \"为公共帮助站交付一份可发布的 HTML 常见问题页面，保留问题目录与对应答案之间的跳转。\",\n      \"initial_state\": \"已有一份定稿的常见问题文档，包含带跳转链接的问题目录、对应的答案标题，以及指向公开办理页面的链接。帮助站尚未收到网页版本。\",\n      \"success_criteria\": \"交付一个可在浏览器中打开的 .html 文件。问题和答案与原文一致，目录中的每个链接都跳到本页对应的答案标题，办理链接的目标地址与原文一致，且不指向导出设备上的本地文件。\",\n      \"rationale\": \"站点维护者需要的是可直接验收的网页内容及其导航关系；仅保留文字会让读者失去从目录直达答案或前往办理页面的能力。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKd77rR6zdYjKZbke_h9R2TS7C-y8zIN3rdL4K2LMYXsQagL1VIM4iIGZf3e3faX2mUUZRR_UeSTwiFl--cTeRJdczVauih9uImkwahGKQP6a39mU4jZN5lwgaVO311LvZStBCHj0whaqZBfUlGI1MYGLbGO2Oabe2Dzt77_ZwUZ8XdCnZ6dx0tmDe4w2Sy0mdAnRMGoUHCGR_ij7sCCpqdnyGYrNqaSgvTOqirn16mVg_7NKfkQfKktYGyZ2AkOIi1HAyZUVWJbsRAMLVUElXwl0KC4ZZ29IKSGH0XgZKOe3lWQo9aneLvyiZ00X0SZMfDNeF0wsEWw1WbUz-0CPmFNvvThRrckCR-GSSnykKWbDeXUw4zIClad8i-Q9kkKNbY5t-4uVAqqwGpXQdYr4F901JE6ocDKgn8_MITH0aSsecXSvVWuZxO1c-GXoLs7tAlXoTd7EFbTPQwWfheGjxvJ71GsU7JNaueZ3gWHPSaQYd9qrrheELIdKQlkdWQkYiO3binicSoJLxwOML_zQa-1BuLwBV3jpwY0rk-fLAaWpsFxOHA1qdCs_wKVfjuO_v-g9K7LiqD2RQnJCPJDlQR5vJetZFJVViJ_rh6wf7IfEYbVtoVWBgzp0MZGdXA1cu0Le3lXIVKz5bHe4ANIY4BCfD-pCktYP1uQiPCmpYf2Z6gwpycHRF0pfbj7JdAq9Ot_Hf4G4ts5i0fLHAgcslWV--JeCrLpspf0C-zGqRxhWZcI0GIMJOh8eSD665J3UDMygMqZkRy81Ms-h1ZjWZO_mzBqFbfRVFNMmthZtb4f-tFcyXRxxWaFjFNBrlxrXoDKJEqAZSDZ8TAMsEm6nNFbloIKIA8DVF1N_43PQd_jg-3EMcSZNvt0UHoM_5EFMCBj8uwWWVZTJ_zDcRdVFG0VIrDcRfPFmtkCwlno0400A9-AhHClcmtlw3vrWI1rr8XbNEnpUDuGTPLNITOKgRo2tPlWBcP7oi1Yug_JcjKCCnD1lv9m2cA29Z0n5jPA93LeRKs_CIiJiLehcxvU8hIovdJJvtXlzT3KYovbEtYLb39a4xU4cSE6COsRR41FqYi73Bub7_CJT3wAmQ2SsnRPngxeclawcoSfW2n46uWkl46I44yqGBBp6bk3klxAotvL1WCfuybdsZwTr_F6vAPIS5dez3W5WO_i3LcyhsdXd2JnywQWhDg2rafFC4NvKEPdRAw9NJwGdJ63XcebgHRsRD5tl8Y4E94I5Jsw0eNVBsOlATP98JCBOkKoKJ4gx4eNs8M0HTKTTGNXKVMhPHy_I_-IPrf6o93O4_wR4V2seqD2N0qsm3HvOofQNUV9b_lB_fTrqbSgnKoJtz1uUP-xSulOzmFq-tPB2RkcFP3Qr-YkSp6YTic8DvU_l_D6HhPAIaTBgCPb2vvVAWpQshmbctEOVN2qPNSreykPFTtJVuKNjiEEJIrS85adAb71vYUBEFGrS0Dvg3imyCGCTM7dDN7zerX3fMI3hyrmW62In63gHp8Da3yG7uBuQ3_O2whL7akmIExfrsQ6pyF0LFIqzbb6RqDXF5NQPBb8Z_t7T4mphYUl8Yjxl4-gj1zKsmpXSqvVPItn4-vpSnsvExekhxnNjR9m_S7-msN7FsXz22PNYVE7ci_FtK5_4FGxO6z1TqRoTufs_yQP5Uq-jxqnXlVyoHLEe1aBtt1NTTCNcEZTNh7m2-2fBTEl65PZM3WV8n8Kl_gXXaLWPfovspu5RdBrGZ9qhc0CcjKkZP95UkaL1ijTVN7T-OqN2Om1FI2JKBUua6ZRzvRAIgCWrb6oQ0TXYw1UZXQ4euZKgNsCYesVpiXrfqlIeKplXd73T_mhprKo3mY7nlcrxDNz9EFH-xStil2JPC1jrBIoBSiI1Wu9XHmCtdS3Lzu3hG_eebB8qEyJNvJOZyZcwSaZFNeFWC9VlEWx7SABD6O-Ig4PE_e3421he3u10mqi70TQSruqpXQmDo5X8gEWbHHdLHkYvQOvjNbpPC_urcpRoiVT2CYm5nIjDQ15x3t_6q0dj8Nyevsb6Z927GG7eQrKQVLdpC702psEzbR5z1QkQaoEVNj41ACLNX8dfXTBot-10DHoWd8i8MIroojnrMqsGgQv2kdBWaRM44Dz8no-FHFaNmxvsL1ZY3-bepmg87IvcMnFB3lo2bgWGbhDjgXjA_tYuWmom_8az7xHNc_n19CtBBDs44i8-iol0-KiYLkSdqa1jAvheH5Mo_-kxaA1mFfbstvL1w25l7-6J_WupnAvQzwqIaz0e_OfeCcI7oRFbKSXJq3pnT6oOI1q1sv_tbnTSDi4-3FmKLzSSW6QXCjGtOwAxvuf6Mm3b32crrHSwcXZlDXeNNxYzo0pdhldlYFViCkCFzRNAtPcEMM3e7ivERCPpmbkxnyI2hCDTbwFhINk4CxEWXluDBex9vG-sXX7Zb1acarDNsgRXsJFyv1-eJFvEpsOvG5PCfTwB31mLGUlR8mLFT1R6RW-3YTF7mHFR03f9LdCsg-LdVFRdiCV277rxdd0nnz2iVm3eeXLYEomeb9iP2EObn77OSGW_kUvuJzXj1AUaU3eAa6tDxnFkKswabSY3onz161Cbr3LRtZFfVE-VdLHUwHf5B6mOs2xySFF5MfP44yBVXeHFzfpuyjWGXeheey0vdmcN-hEEBSQPqZEDlq3tpV3mxHWeOCeS-ACRjbvQSPym8qqt6WBE-w-5E0pjPQk67DAALr-XFgvkv1FHW97YaPapP9NAfCaN-NvUq-TcgkJGYnJ8ozUbxohzwrMAIaY73KM-PdOGtV-_U7zKb6g3FOHfiBukYOea9AzG3KNzCbvu1cE8itmzZYUcYmAMhTM3Nj3Faw_MtrbTuYAvHKdwUM1NQfiaAeT0-1z0VvvAWx48rZsS1sZuPERWBuGeaAzMXS_YyDQud3jlJnBqVcy4G_EJAfkPVCP-Y4uo3JVnP9e_9laZV-s_OmmvlInyAMjcxUrSTg_cyG8CwWPnvNe41cw6CQbzry6cWHS-DZLVkhBnXHaahzofn2N6Ea0-7-WYuKT1Z5tey4FrXcrvy3Zook-FFA8N7odR8mpuqIrJ5U37dHyqqMrpinAOVXgQWiZ4miw4Gfo9LjbN6ZEALtj-MkpvwjxAmYbQfrlpS6bokEVVCV0LbqSr8UWw-mErchzZKYo6Zozpr4lxEyAVAK65-IfA1r2aOM4_oncrd5WV6iRceOhsvPYnXi2xqdkE5VV5_YMQu9_qISAvXNjQ13-EaQvBstwzjJp7byH2gSn1xXrff7lQc1R5WZmJFMGP1K1s2dwxQ7MUDrwEsr7SfccAY0Wb6RIxtiWUFP0fWIOxY6VnxSojOMpVthnFut92XWvFGZ7vLTYA6hynMhvm4VaXdJv484gKI-piQxTjFyefcoXYwQMtB1kGs-aAsC3e9vrg6U8cLiZlDg-4LiXDRRZnECga8YwRgGxBlYOvemhX1z8wb7lFz62aByssEb8xpJX_4BuewR5I-JrC_NfWOsjsU12tLhFPqPsbMzYSbMoOE2UR9Wx2SR4qDN1Ss5QK2btBoCwoynIvVJAOIVUvOQtaQMNX6C9jX_MrVT6eM2gp-JS4RnRiKs4efWO0VoDvlC1GSPqzi2eE6xzQXXbnuhqqZjoQbT0VR6VAVVTYdiriFBTtm6W0Ij1hux99Gho5HW-i5QBx2b5OsiVO2n9WXeLaMJV_4r8US5cMwSRK8fvEaMqYS1d_Zj_6bjWdzhB-KnVSCxuGN3ikhZPgfC_HgK8obTKF4ZMWYN0FVFCRciCLAnAP8_fBTH1DzQ8bXQTtL8iMQZPPBkGkPhNPEPHLv-ptZA_dBqq-sMs2rFiqoQyZQMvJONAPT5JUCqXZrH_4nd2_5R17oBBRU-Up_t0XbF79mX4Ec_gh0dFNmZWo1q22cQAe4VEIfUz9w7HXfB_NZWtwGkFK8CurhzXXMO5GfTMPWt_6HGoesqubmLb1orYM4DTW2hDT0imcp3J2q-ObTuwGvrgxeLEuliqbVwYWaybQQGeujldQwWm5iRTdoL1l_XDrAil9vh1MH7242EylJMmPf638gPVVz0y2yWNIe8EZ3aMUaugvymzEnGOLJUXLl0FSISJ7pjFXAOzhGDYXTVViUJGY_eNJ2VSy_E_McPAfE0SPv3mU5wA3aNn2T6LDWnOUk5_IBm1IBfG1FGtJQ38QmxKeFeAhq4V3O4-Ctk3WVwkafsGmwE2nirApLHBlH1cs8duL7yyoQ8lvpl3WoSek65jePy7iwkLMwC-BDHJksSQNw1tf26bHArUJqPVgOWi6B-dXB2La2wc=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0675df22b09bcee2016b29def8a7dc87d197c2db0eede79749",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2466,
+    "completion_tokens": 537,
+    "total_tokens": 3003,
+    "cost": 0.0115335,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2463,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2463
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0115335,
+      "upstream_inference_prompt_cost": 0.0061635,
+      "upstream_inference_completions_cost": 0.00537
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 116,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

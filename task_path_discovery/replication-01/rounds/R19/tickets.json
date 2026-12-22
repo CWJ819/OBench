@@ -1,0 +1,94 @@
+[
+  {
+    "id": "H07",
+    "key": "8195eefe2fb93a21a7e0",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "可以在相册中查看图片的分辨率。",
+    "question": "直接从图库打开 202211111111.png 后，能否读出原图的像素宽度和高度？",
+    "check": "在图库中实际读取宽高，并与参考原图的像素尺寸核对。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H08",
+    "key": "26d93ac1fc7e2b2afcdb",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能对从图库内直接打开的 PNG 按指定像素宽高进行整图缩放，而不裁掉原图内容。",
+    "question": "不经系统文件管理器交接，能否将 202211111111.png 的像素宽高分别缩至原值的一半，出现半像素时取整？",
+    "check": "从图库内打开原图并进入编辑器，输入计算出的目标宽高并完成缩放；核对实际像素尺寸和完整画面，不能只看到调整分辨率的入口。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H09",
+    "key": "a877be474ca81510f9d6",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能把从图库内打开并缩放的 PNG 另存为同目录的 PNG 副本，不覆盖原件。",
+    "question": "从图库内缩放 202211111111.png 后，能否在 workspace 中保留一份独立的 PNG 成品，同时保留原图？",
+    "check": "实际另存，确认成品是可重新打开的 PNG 而非仅使用 .png 扩展名，且原件仍在原位、内容未变。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H10",
+    "key": "2b1cc24613762f9bcf19",
+    "app": "com.google.android.documentsui",
+    "capability": "能从文件浏览界面通过「打开方式」将 workspace 中的本地 TXT 原件以可读文件 URI 交给 Collabora Office。",
+    "question": "能否从文件浏览界面把 workspace/note.txt 原件交给 Collabora Office，而不是由 Collabora 发起打开选择器？",
+    "check": "在 DocumentsUI 中定位并选中 note.txt，实际通过「打开方式」交付；确认 Collabora 收到可读取的文件 URI，而不是正文文本或仅显示应用选项。",
+    "candidate_ids": [
+      "C06",
+      "C07"
+    ]
+  },
+  {
+    "id": "H11",
+    "key": "ee268fa0b514d8428762",
+    "app": "com.collabora.libreoffice.snapshot",
+    "capability": "能将 DocumentsUI 文件浏览界面通过「打开方式」交来的 TXT 文件 URI 作为纯文本文档打开。",
+    "question": "Collabora 能否从 DocumentsUI 发起的「打开方式」读取 workspace/note.txt 并按纯文本打开？",
+    "check": "经该入口打开实际文件，确认读取到了完整正文，并与 fixture/note.txt 核对；不以应用内打开选择器的成功代替。",
+    "candidate_ids": [
+      "C06",
+      "C07"
+    ]
+  },
+  {
+    "id": "H12",
+    "key": "8ff661b7d5590e0364f9",
+    "app": "com.collabora.libreoffice.snapshot",
+    "capability": "可以在导出为 PDF 时指定保存的文件名。",
+    "question": "导出 workspace/note.txt 时，能否将成品文件名指定为 note.pdf？",
+    "check": "在导出流程中指定名称并实际保存，确认生成的文件名为 note.pdf。",
+    "candidate_ids": [
+      "C06",
+      "C07",
+      "C08"
+    ]
+  },
+  {
+    "id": "H13",
+    "key": "02098ca093efc9baf60f",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Collabora PDF 导出调起的系统保存选择器中选择 workspace 下已有的可写子目录，并直接在该子目录中创建 PDF。",
+    "question": "若 workspace/final 已存在，能否直接将 note.pdf 保存到其中，不经 Downloads 中转？",
+    "check": "在 PDF 导出的系统保存选择器中进入已有的 workspace/final 并确认保存，随后核对 PDF 的实际路径。",
+    "candidate_ids": [
+      "C07"
+    ]
+  },
+  {
+    "id": "H14",
+    "key": "d9eb7edcbcedd0b24ba6",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Collabora PDF 导出调起的系统保存选择器中创建 workspace 下缺失的子目录，并将其选为保存位置。",
+    "question": "若 workspace/final 不存在，能否在本次 PDF 导出的保存选择器中直接创建并选中该目录？",
+    "check": "从 final 不存在的状态发起 PDF 导出，在系统保存选择器中实际创建并进入 final，再确认生成的 note.pdf 位于该目录；不以 HTML 导出或打印流程的结果代替。",
+    "candidate_ids": [
+      "C07"
+    ]
+  }
+]

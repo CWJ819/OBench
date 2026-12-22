@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797940348-nDZhQp00LdilUAMN2u1S",
+  "object": "chat.completion",
+  "created": 1797940348,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"requirements\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能在系统文件浏览器中定位 workspace 中指定的 PNG 原图。\",\n      \"question\": \"能否在 DocumentsUI 中找到 workspace/202211111111.png？\",\n      \"check\": \"进入 workspace，核对文件列表中的完整文件名为 202211111111.png，并选中该原图。\",\n      \"fact_id\": \"28e833b35f23a72a0346\",\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能通过系统文件浏览器将 workspace 中的 PNG 原图交给 Simple Gallery 读取。\",\n      \"question\": \"能否通过「打开方式」将 workspace/202211111111.png 原图交给 Simple Gallery？\",\n      \"check\": \"对该文件使用「打开方式」并选择 Simple Gallery，确认它实际显示所选原图，而不只是出现在应用选择列表中。\",\n      \"fact_id\": \"57b9fe292df1dead113e\",\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.simplemobiletools.gallery.pro\",\n      \"capability\": \"能从通过 DocumentsUI 外部文件 URI 打开的 PNG 原图视图进入详情，并读取明确标注的拍摄日期和时间，精确到分钟。\",\n      \"question\": \"通过 DocumentsUI 的「打开方式」打开 workspace/202211111111.png 后，能否在 Simple Gallery 当前视图的详情中读取与图库内直接打开同一原图时一致的拍摄时间？\",\n      \"check\": \"不返回图库重新打开文件，直接从外部 URI 打开的视图进入详情。核对文件名，读取明确标为「拍摄日期」或「原始拍摄时间」的字段，确认日期、小时和分钟均可读，按 24 小时制转换后为 2022/01/23/12/34。仅看到详情入口、文件名或最后修改时间均不算通过。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 16563,
+    "completion_tokens": 502,
+    "total_tokens": 17065,
+    "cost": 0.046426,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 16560,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 16560
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.046426,
+      "upstream_inference_prompt_cost": 0.041406,
+      "upstream_inference_completions_cost": 0.00502
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

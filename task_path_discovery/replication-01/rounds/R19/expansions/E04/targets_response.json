@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797906195-IYZ2N3uYm2zGY8T5N9kz",
+  "object": "chat.completion",
+  "created": 1797906195,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\"task_ids\":[\"task_09\",\"task_31\",\"task_33\"]}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5006,
+    "completion_tokens": 21,
+    "total_tokens": 5027,
+    "cost": 0.0127235,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 5003,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5003
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0127235,
+      "upstream_inference_prompt_cost": 0.0125135,
+      "upstream_inference_completions_cost": 0.00021
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

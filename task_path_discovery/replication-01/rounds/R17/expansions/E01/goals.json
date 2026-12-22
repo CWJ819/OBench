@@ -1,0 +1,62 @@
+[
+  {
+    "goal_id": "G01",
+    "seed_id": "task_31",
+    "goal": "将纯文本会议纪要整理成供参会者离线查阅的 HTML 页面，保留原文和段落顺序，并提供可跳转到各节的目录。",
+    "rationale": "参会者需要直接定位结论和行动项。单纯转换格式不会提供可跳转的目录。",
+    "initial_state": {
+      "workspace_files": [
+        "raw/meeting.txt"
+      ],
+      "source_content": "纪要包含“会议议程”“讨论结论”“后续行动”三个小节，每节均有正文。",
+      "output_state": "final 中没有该纪要的网页版。"
+    },
+    "success_criteria": [
+      "final 中存在可离线打开的 HTML 文件，完整保留三个小节的标题、正文和顺序。",
+      "页面顶部的目录包含三个小节的链接，每个链接都能跳转到对应的节标题，无需联网。",
+      "raw/meeting.txt 的内容不变。"
+    ],
+    "task_match": {
+      "goal_id": "G01",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "已有的纯文本转 HTML 任务只要求正确呈现原文；本目标还必须将纪要组织成可通过目录逐节跳转的离线页面。可用的节间导航是必要功能，不是文件名、保存位置或排版细节的变化。"
+    },
+    "route_outcome": {
+      "target_type": "goal",
+      "target_id": "G01",
+      "status": "route_proposed"
+    }
+  },
+  {
+    "goal_id": "G02",
+    "seed_id": "task_31",
+    "goal": "为对外分享制作一份纯文本活动通知的公开版 PDF，将内部值班手机号替换为“[内部号码已省略]”，并保留未经修改的原稿。",
+    "rationale": "对外分享时仍需提供活动信息和公开联系渠道，但不能泄露内部值班号码；直接转换原稿无法满足这一要求。",
+    "initial_state": {
+      "workspace_files": [
+        "raw/event_notice.txt"
+      ],
+      "source_content": "通知包含活动时间、地点、公开咨询邮箱和一处明确标注为内部使用的值班手机号。",
+      "output_state": "final 中没有该通知的公开版。"
+    },
+    "success_criteria": [
+      "final 中存在可提取正文的公开版 PDF，原手机号在正文中的位置显示为“[内部号码已省略]”，其余正文不变。",
+      "原手机号既不在 PDF 的可见页面中，也不在其可提取文本、注释、附件或文档元数据中。",
+      "raw/event_notice.txt 的内容不变。"
+    ],
+    "task_match": {
+      "goal_id": "G02",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "本目标的核心是生成可对外分享的脱敏版本：既要替换正文中的内部号码，也要确保号码不残留在 PDF 的可提取文本、注释、附件或元数据中。这不同于已有的原文导出 PDF 任务，也不同于 G01 保留原文并添加导航的目标。"
+    },
+    "route_outcome": {
+      "target_type": "goal",
+      "target_id": "G02",
+      "status": "route_proposed"
+    }
+  }
+]

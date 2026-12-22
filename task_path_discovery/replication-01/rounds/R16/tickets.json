@@ -1,0 +1,124 @@
+[
+  {
+    "id": "H01",
+    "key": "d3f4921432f2bab444a6",
+    "app": "com.collabora.libreoffice.snapshot",
+    "capability": "能打开已有的提醒文档并进入可调整文字排版的编辑状态。",
+    "question": "Collabora 能否打开设备上实际提供的提醒文档，并编辑其中的文字排版？",
+    "check": "用原件实测，确认整句提醒正确载入且可选中文字调整字号，不能只停留在文件列表或只读预览。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "faf0c6c398f3e2645867",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能在从图库调起的系统壁纸预览中仅更换主屏幕壁纸，保留锁屏壁纸。",
+    "question": "当前设备能否只更换主屏幕壁纸，不影响锁屏？",
+    "check": "先记录锁屏壁纸，在系统预览中选择仅应用到主屏幕；应用后分别查看主屏幕和锁屏，确认前者已更换、后者未变。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H03",
+    "key": "df5fc0e78a473e418154",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Chrome 调起的系统文件选择器中选中工作目录里的 MP4 文件并交给当前网页读取。",
+    "question": "Chrome 离线工具调起的选择器能否把工作目录中的 demo.mp4 交给该网页？",
+    "check": "从工具的文件选择入口进入工作目录，选择 demo.mp4，确认返回页面后脚本实际读到该文件的字节，而不只是显示文件名。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H04",
+    "key": "54ce88ec4d55dd5efaf1",
+    "app": "com.android.chrome",
+    "capability": "能离线处理实际大小的 MP4，在现有视频轨显示变换上叠加顺时针 90° 旋转并校正平移，同时保留原始音视频采样和时间戳。",
+    "question": "离线工具能否处理完整的 demo.mp4，并且只改写正确视频轨的显示矩阵？",
+    "check": "在断网状态下处理原件，解析处理前后的容器，核对只有目标视频轨的显示矩阵改变、边界平移正确、未引入额外缩放，且音视频采样和时间戳均与原件一致。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H05",
+    "key": "16d13791e898025bc63b",
+    "app": "com.android.chrome",
+    "capability": "能从离线工具页面将生成的 MP4 Blob 以指定文件名下载到系统文件管理器可访问的下载目录。",
+    "question": "Chrome 能否把完整的输出下载为 demo-upright.mp4？",
+    "check": "断网下载实际大小的输出，在系统下载目录找到 demo-upright.mp4，核对文件名和字节数，并确认落盘文件与待下载的输出一致。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H06",
+    "key": "a6a094cbe710d044f96e",
+    "app": "com.google.android.documentsui",
+    "capability": "能将下载目录中的 MP4 成品移动到工作目录。",
+    "question": "DocumentsUI 能否把 demo-upright.mp4 从下载目录移入工作目录？",
+    "check": "对下载的成品实际执行移动，确认工作目录中有同名完整文件、下载目录不再有该成品，且工作目录中的 demo.mp4 原件未改动。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H07",
+    "key": "3a178f03629875abd7a6",
+    "app": "org.videolan.vlc",
+    "capability": "能播放工作目录中的 MP4，并在未启用手动旋转时按文件的视频轨显示矩阵呈现画面。",
+    "question": "VLC 能否仅凭输出文件的显示矩阵正确播放画面，并保持原有讲解同步？",
+    "check": "固定设备方向、关闭手动旋转，从工作目录打开成品并完整播放；与原件对照，确认全程净顺时针旋转 90°、无裁切或拉伸、时长和片段完整，且讲解与动作同步。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H08",
+    "key": "c9df151c5e44937dfa78",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Collabora Office 调起的系统打开文件选择器中直接选中 workspace/raw 中的 .txt 原件并交回 Collabora Office，无需先复制。",
+    "question": "本任务初态下，选择器能否直接交回 raw 中的 page_content.txt 原件？",
+    "check": "不创建工作副本，从 Collabora 的「打开」进入 workspace/raw，选择 page_content.txt，确认交给 Collabora 的是 raw 中的原件，而不是根目录副本。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H09",
+    "key": "eeff082644509b84c7c2",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Collabora Office 导出 HTML 调起的系统保存选择器中创建缺失的 workspace/final 子目录并选其为保存位置。",
+    "question": "如果 final 不存在，能否在同一次导出的保存选择器中创建并选用它？",
+    "check": "在没有 final 的测试工作目录中发起 HTML 导出，在保存选择器内创建 final 并保存，确认新目录及其中的 page_content.html 均实际存在。",
+    "candidate_ids": [
+      "C05",
+      "C06"
+    ]
+  },
+  {
+    "id": "H10",
+    "key": "7635c518a31d133d5a87",
+    "app": "net.gsantner.markor",
+    "capability": "能从 workspace 打开已有的 .txt 文件，并通过「打开方式」或「分享文件」向 Collabora Office 交付可读的文件 URI，而不是发送正文文本。",
+    "question": "Markor 能否读取原件，并把 .txt 文件本身交给 Collabora Office？",
+    "check": "在 Markor 中打开 workspace/page_content.txt 并核对内容，不作编辑；实际执行一次文件交接，确认 Collabora 可被选中且收到可读取的文件 URI，而不是一段分享文本。",
+    "candidate_ids": [
+      "C06"
+    ]
+  },
+  {
+    "id": "H11",
+    "key": "f8340d60fb339aee96a0",
+    "app": "com.collabora.libreoffice.snapshot",
+    "capability": "能将 Markor 通过「打开方式」或「分享文件」交来的 .txt 文件 URI 作为纯文本文档打开。",
+    "question": "Collabora 能否按纯文本打开由 Markor 交来的文件 URI？",
+    "check": "用 Markor 实际交接 workspace/page_content.txt，确认 Collabora 成功读取 URI，显示完整原文，并能将其作为当前文档使用；不能用 Collabora 自己调起选择器的结果代替。",
+    "candidate_ids": [
+      "C06"
+    ]
+  }
+]

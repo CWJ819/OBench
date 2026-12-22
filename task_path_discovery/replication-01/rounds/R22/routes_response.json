@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797925283-O5LVEBqzmqSW8rnaRR46",
+  "object": "chat.completion",
+  "created": 1797925283,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [],\n  \"no_path\": [\n    {\n      \"seed_id\": \"task_01\",\n      \"reason\": \"Chrome 网页搜索、Google 地图落针和 OsmAnd 城市详情均已有验证路径。其余已安装应用没有已知的独立坐标查询链；Google 应用内搜索及坐标展示也未通过验证。添加只负责复制或记录坐标的应用不会构成新路径。\",\n      \"blocking_requirements\": []\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKiml9SpRMikAv2304S5fEpJuX5ih-2dCQUuOHs2N1I2ohR66TxagOwAVfABgSQmCztD5H28WDCiQXx_BH6lKigPoobc5xRVED1SPnLNuKme4Hr-EueXhub6-hwKTgNeVybVKEb7-HSFYy5kzc89UwQ-lTj6x03fZOvE5utZgFVkNYyXDzqgIwcgtVUKaR6iLxwhRm-ZYKSDCLOKNnMLzJ84uuk7NoOYYIDllGSftKsnBkdiGKXYGDwL1B71Rq4fcPVlcc4kzZS5A1pKy3CaCD0u908z66eUFMH61pWFc1NUvXhuU0Zd_aReWbbNkl0o1oI8xBOQonThgCFTehPRNMncQ7rnoIhvVdAKB3DnitwI1UYGiIYJ2K-WQKR5HTD1aKjw4kM9Cq53_i8DW-KZSiOoDVGW04cmcCXmCVNMBJXj8jgJ1P2v_c-CPj4FxN9ad3RxvnbIJZhHehgYjTrSgK7tbr-8ABh-v-KzC22ONq0H1vY3V7GwuBOtW6ERRjRwoLmyUgfyVlGlVldd8zAYN_KzK3u5i-X65dyGl0M0xgKrvBdBqZMMfk3njcOjQuQALX8hUWUpU-NqW1DCIoIoJIXT4LT80LAcRZxE-QlKwHlSS8VLDdDBcWClZqywUnRCEQduh2ZK8GtTm1PsuQdgCqa7SKdXT4XdEp6n0XLEktxQHGylxJqXnGdflRvaAEocMjcwFVt8Sp5JQqK_m5Rvh1Pd9sg2DuqeP_1xjw-tz_GIZ3fk4FidvwD6qBkyi0lUJHkoo1dBogzbp1GD6Tg_T6WIhncE2mKVvMdh3pLhwStW1DPdiprjliKanyYF9Zgsq_9Sze9zN12sBTb7DhpbI5nDi1B31XLIKj0lIpGAJL9oS8zEW29MIqOkTUrG9Ag_1yO3liqs0Tnx2ckQUSY4XjMLZ-jEX-4mm8SXAtIJV9dega4RL_5y8qvX21rC4hx-z98dA3AncNtvbo-HkIjFAHDtmXvD0m2wF5VeXt7TfSbTdriCAPGv5ISjF3-2w0LjU2IFa2O6X_HG82Ym4x2uWa0yELPWDjJEh6tLUN4D-Rw62rUnrtaS-HKMDLhhhYEXIG9uHQltcrQc8jv0PgNN3b-2VvV-HnTpetiPBleX5S38mshZ3jaO09TYUqtyce2EJxPB8HUURBxn3TpmdwciAuC2oGRNH2by0hhjk6SVuI2LKwb15XhdJ5sj0NpIL_FXNepJO-MmrKq_6ET_7TIv15_hNYOgkDxlsFVqjYUbItgF3bQWfB1G3J4ZnGHWqB4wCpkpvQQRyTZTO831wBbqmW20iXyt19tpNO4w_LDV2kjT7AaTNpZTbXCQQzKKBiI7nxK58G_pdt-i-OaCCGX_imgUrfZQz1LPdNfESM_pRCSRF52e8PTrz_ABncjLmKtviy3UOyzgYYJepGIaE_JG1nMz1U5w2YgIMbAVzzrECrmBIpMGovK5-_59GqREZWLfpn_hq4hmabjxdMObt8M-VjqWO_d9D6vyIbCpT6xfCp75HmITbJBtpaWni2O5ijWY9FihhSoRrv8HC14q2zbiBKBNN2POLb13p9pgQblHFJCaC2RN_eAPIMPx5JB0SYiqM1RZM83SvyS_UrEfFD8WTCL319TdUeL6aMLnip7oQw7mXhVXP9h_DLbcdgxBpIRtMk3V-53QpnQbefC-8OExvUDGfeSUDKRTcxyQS3ETC2diaDWPqirDLd0uH-7-h2swG27aD37Np5y3q1SGSucbaXQ8iuvNFtc3HU-M2_UZgCJVuZUfj2Gmfk1IxLM06EE6MIG0k1ANWa9qocBMVqQM6fHXVQ9fnL5Er-6HUrxQIb2Tr60M2zCdtBTFBQuXd-5HTv7sKkf-gW4Ij0_2w5E7qo53ZIPklZjk-jw4Q4J4-3DZZD3W8q_L2Q0CDUDiK4yek8vXgjHEu8LfkEjESRoqyzCWJKAK8LMxUjtxN3fTrcsPXckqyRb9vMIn-sB3P4_HtOhR8ZpGCfjPixA4YyKHZhEwGB-i2gZcRvINrRHCI1a4ZSTtzMfSNFseF-1vX8AjYd9kwYzlr0CIET3pUJXMBlxqnzGbZL6jJ3uV_xALcW6lgnPPhO2tIrfp_C9zGGqiyHBFH2P4qzRN8CeMlPzurEq75ViChtVCkTumD7UUgSrsu7qXFmmIqo6JiosC0SAgGyN6Ff0YSick3y5Z_84Lxs3hdQPeLRDgskU99OY_9tjSj1PVqW6KyDAkH2_XUzdQ8LZQaPe-Z0UBwAcoqYhUDNTGd3FKdJ4bkEQf_W35MZBh9aih5CIqJGtJNtAMtrDd8JvMGB_sKCwFMfvqPvHrsFyJUcK7_YNk96S4yA1_kqr7bb1zG37TP5Llvj2ssbqMx5WYkk-pwAzmyiSeAdRLHdJlkmqVTAannj8VqGJ-kAqSGegK9h7jU2MeZg2ATys4M7KLVBrYgWHPRY9tgI4cxbw9Lo6M_M0Zv1KHwa_qrC61BUU7hpC6btpHJ5apbOCq0okhBYzDqGdFdCjz89uEGTz6P7f8YXacnWKY7bZIm-wEgLP1wfhDf7UrOeqgIQ8lYH6piZIH8eYU8t1isnCGcpnYuUr2bMCmRM3KxP3eNtDjg9nSO0LYyoDLrz_YQc9wxrgZPNtVgbz9Dp1g6021X8o69Ed6GAq-1cU7Que-jpIaOhzDYhisWEtGGHHdEC0vlDtp6_zrs7Nq-H2ueiNQMNGbEN-waYOGBCynIH0Y_vVu3mtieSp9DTL5vonqlZPHOZS6Nd-uuzHjLT5dWfnSAKYJmu3H25iJx5eW1qwiZbkMciViCcnDyPQxnAeEsUWRrVk8rtRZM1bDXu1EzcCN6vI9areddB6cydPDWAmBeuvTco8h1LVYOmNQa6cdLb2NPA04x6UkfuQ310FmVX-sVrhcnMg0ymHfUk_CxPTgJTk5VvRbAtxb6Mj-Z7Iak3Zf_VzTyx4XXNN3xdd1vf8jWxNkQsKsaWPywmTgmG-HWyPhavlkVVQFpw437BM3nV3mTwlbQ88im5zoqSpLMRZT29SB9kIkBywO6-Y1z3VcEIGbKiFS5o4VIjTM1xT5dSnglstD70h17v_s9g9OWwxZmOtTa_vLN4KpcJcoHkwDNlLOW0IBUi-jgKmNrlryH3LBKrL9XqU6rDHvEz_eFnX0H-t7blg==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0ea9b05c2921aaf3016b2a29a4750487d19f7aabf4e2d2f039",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15165,
+    "completion_tokens": 153,
+    "total_tokens": 15318,
+    "cost": 0.039441,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 15162,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 15162
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.039441,
+      "upstream_inference_prompt_cost": 0.037911,
+      "upstream_inference_completions_cost": 0.00153
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 39,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_16",
+    "apps": [
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "请告诉我workspace中的图片202211111111.png的拍摄日期和时间, 精确到分钟, 并用格式'{\"datetime\":str }'回答, 其中datetime表示为yyyy/mm/dd/hh/mm.",
+    "mechanism": "在 Simple Gallery 内打开 workspace/202211111111.png，核对文件名后进入图片属性或详细信息，读取明确标为「拍摄日期」或「原始拍摄时间」的字段。将时间转换为 24 小时制，保留到分钟，仅输出 {\"datetime\":\"yyyy/mm/dd/hh/mm\"}。",
+    "basis": "已确认 Simple Gallery 能在应用内定位并打开 workspace 中的指定 PNG，也能查看图片属性。这条路线不依赖 Google 相册或系统文件浏览器。",
+    "check": "核对读取的是该原图的拍摄时间，而不是文件名中的数字或属性里的最后修改时间；确认输出的年月日、小时和分钟均补足位数。",
+    "unknown": "待验证 Simple Gallery 6.28.1 是否能读取这张 PNG 中的拍摄时间元数据，并在详情中显示到分钟。若只显示最后修改时间，这条路线不成立。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_16"
+    }
+  }
+]

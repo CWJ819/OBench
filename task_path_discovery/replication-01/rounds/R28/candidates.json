@@ -1,0 +1,22 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_09",
+    "apps": [
+      "net.gsantner.markor",
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "请将workspace目录下的文件note.txt中的内容以.pdf的格式导出在原目录.",
+    "mechanism": "用 Markor 打开 workspace/note.txt，读取全文而不修改原件。将正文做 HTML 转义并放入保留空白和换行的静态 HTML，再将页面编码为 UTF-8 的 data:text/html 地址，在 Chrome 地址栏打开。无需脚本，也不通过网页文件控件读取原件。用 Chrome 的打印功能选择「另存为 PDF」，在系统保存选择器中将 note.pdf 保存到 workspace。",
+    "basis": "已有路径确认 Markor 能打开该 TXT；R18/H10 确认 Chrome 能将离线 data:text/html 页面中的文本打印为可提取正文的 PDF；R02/H05 确认系统保存选择器能在 workspace 创建 PDF。此路线由 Chrome 排版和打印，不使用 Markor 自带打印或 Collabora 导出。",
+    "check": "确认 workspace 中新增或更新了 note.pdf，提取其正文并与 fixture/note.txt 比对；确认 note.txt 未被修改。",
+    "unknown": "待验证能否将实际全文无损地转义、编码并完整载入 Chrome 地址栏，以及打印结果是否保留验收所需的字符、空白和换行。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_09"
+    }
+  }
+]

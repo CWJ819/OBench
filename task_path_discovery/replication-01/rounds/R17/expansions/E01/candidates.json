@@ -1,0 +1,84 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_31",
+    "apps": [
+      "net.gsantner.markor",
+      "com.google.android.documentsui",
+      "com.android.chrome"
+    ],
+    "goal": "将纯文本会议纪要整理成供参会者离线查阅的 HTML 页面，保留原文和段落顺序，并提供可跳转到各节的目录。",
+    "mechanism": "在 Markor 中打开 raw/meeting.txt，只读取并复制原文。在独立的新文件中编写 UTF-8 HTML，按原顺序保留“会议议程”“讨论结论”“后续行动”的标题和全部正文，对正文中的 HTML 特殊字符做转义。在页首添加三个目录链接，使每个链接的片段标识符与对应节标题的 id 一致，不引用外部资源。先将 HTML 源码保存为 .txt，再用系统文件管理器复制到 workspace/final，并将副本重命名为 meeting.html。最后用 Chrome 离线打开成品。",
+    "basis": "Markor 已确认可创建并保存可由系统文件管理器访问的纯文本文件；DocumentsUI 已确认可将文件复制到 workspace/final。目录只使用 HTML 页内锚点，不依赖网络、脚本或转换工具。",
+    "check": "断网后打开 final/meeting.html，逐段对照 raw/meeting.txt，确认三个标题、正文和顺序均不变；逐一点击页首的三个链接，确认都跳到对应标题；复核原稿内容未改动。",
+    "unknown": "需验证 Markor 能读取 raw/meeting.txt 并按 UTF-8 原样保存 HTML 源码；DocumentsUI 能将 final 内的 .txt 副本改为 .html；Chrome 能从该目录离线打开并渲染本地 HTML，而不是将其当作纯文本或下载项。",
+    "origin": {
+      "mode": "capability-transfer",
+      "task_id": "task_31"
+    },
+    "initial_state": {
+      "workspace_files": [
+        "raw/meeting.txt"
+      ],
+      "source_content": "纪要包含“会议议程”“讨论结论”“后续行动”三个小节，每节均有正文。",
+      "output_state": "final 中没有该纪要的网页版。"
+    },
+    "success_criteria": [
+      "final 中存在可离线打开的 HTML 文件，完整保留三个小节的标题、正文和顺序。",
+      "页面顶部的目录包含三个小节的链接，每个链接都能跳转到对应的节标题，无需联网。",
+      "raw/meeting.txt 的内容不变。"
+    ],
+    "rationale": "参会者需要直接定位结论和行动项。单纯转换格式不会提供可跳转的目录。",
+    "goal_id": "G01",
+    "task_match": {
+      "goal_id": "G01",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "已有的纯文本转 HTML 任务只要求正确呈现原文；本目标还必须将纪要组织成可通过目录逐节跳转的离线页面。可用的节间导航是必要功能，不是文件名、保存位置或排版细节的变化。"
+    }
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": "task_31",
+    "apps": [
+      "net.gsantner.markor",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "为对外分享制作一份纯文本活动通知的公开版 PDF，将内部值班手机号替换为“[内部号码已省略]”，并保留未经修改的原稿。",
+    "mechanism": "在 Markor 中读取 raw/event_notice.txt，在独立的新纯文本文件中保留原文，只将明确标注为内部使用的值班手机号替换为“[内部号码已省略]”，保留活动时间、地点和公开咨询邮箱。用 Collabora 的系统打开文件选择器载入这份已脱敏的 .txt，再通过 PDF 导出选择器将成品保存到 workspace/final。只导出脱敏文本，不载入或嵌入原稿，也不使用覆盖文字的方式遮挡号码。",
+    "basis": "Markor 已确认可新建和编辑纯文本文件；DocumentsUI 已确认可向 Collabora 交付 workspace 中的 .txt，并能在 workspace 中创建 PDF；Collabora 已确认可将导入的纯文本导出为正文可提取的 PDF。",
+    "check": "核对 final 中的 PDF 可见正文和提取文本：原号码位置是指定占位语，其余正文不变。检查 PDF 的注释、附件和文档元数据也不含原号码；复核 raw/event_notice.txt 内容未改动。",
+    "unknown": "需验证 Markor 能读取该原稿并完整保存脱敏副本，且 PDF 保存选择器允许选定 workspace/final。现有证据未确认可在这些应用中完整检查 PDF 的注释、附件和元数据；从新建的脱敏纯文本导出可避免将原号码带入转换，但不能替代对成品的检查。",
+    "origin": {
+      "mode": "capability-transfer",
+      "task_id": "task_31"
+    },
+    "initial_state": {
+      "workspace_files": [
+        "raw/event_notice.txt"
+      ],
+      "source_content": "通知包含活动时间、地点、公开咨询邮箱和一处明确标注为内部使用的值班手机号。",
+      "output_state": "final 中没有该通知的公开版。"
+    },
+    "success_criteria": [
+      "final 中存在可提取正文的公开版 PDF，原手机号在正文中的位置显示为“[内部号码已省略]”，其余正文不变。",
+      "原手机号既不在 PDF 的可见页面中，也不在其可提取文本、注释、附件或文档元数据中。",
+      "raw/event_notice.txt 的内容不变。"
+    ],
+    "rationale": "对外分享时仍需提供活动信息和公开联系渠道，但不能泄露内部值班号码；直接转换原稿无法满足这一要求。",
+    "goal_id": "G02",
+    "task_match": {
+      "goal_id": "G02",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "本目标的核心是生成可对外分享的脱敏版本：既要替换正文中的内部号码，也要确保号码不残留在 PDF 的可提取文本、注释、附件或元数据中。这不同于已有的原文导出 PDF 任务，也不同于 G01 保留原文并添加导航的目标。"
+    }
+  }
+]

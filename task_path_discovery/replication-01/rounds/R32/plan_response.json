@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797938982-O61LJn8qVkCgK9xgJQgf",
+  "object": "chat.completion",
+  "created": 1797938982,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"requirements\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"能在应用内浏览设备文件夹，直接定位并打开 workspace 中的本地 PNG 原图，无需从系统文件浏览器传入。\",\n      \"question\": \"直接启动 Google 相册后，能否在「媒体库」的「设备上的照片」中找到 workspace，并打开 202211111111.png 原图？\",\n      \"check\": \"在当前权限和媒体索引状态下，从 Google 相册内进入设备文件夹，实际打开 workspace 中的 202211111111.png，并在详情中核对文件名。仅看到设备文件夹入口、workspace 或图片缩略图不算通过；不使用 DocumentsUI 的「打开方式」。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.google.android.apps.photos\",\n      \"capability\": \"能在已打开的图片详情中查看拍摄日期和时间。\",\n      \"question\": \"打开 workspace/202211111111.png 后，能否从图片详情读取精确到分钟的拍摄日期和时间？\",\n      \"check\": \"在原图视图中上滑打开详情，核对文件名，读取拍摄日期和时间，不使用文件修改时间，也不从文件名推断。将读数换算为 24 小时制并按 yyyy/mm/dd/hh/mm 核对是否为 2022/01/23/12/34。\",\n      \"fact_id\": \"7c9d9cde132bb4c977aa\",\n      \"lead_id\": null\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15967,
+    "completion_tokens": 380,
+    "total_tokens": 16347,
+    "cost": 0.043716,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 15964,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 15964
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.043716,
+      "upstream_inference_prompt_cost": 0.039916,
+      "upstream_inference_completions_cost": 0.0038
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

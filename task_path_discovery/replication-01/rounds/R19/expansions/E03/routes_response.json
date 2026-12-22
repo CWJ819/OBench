@@ -1,0 +1,65 @@
+{
+  "id": "gen-1797906189-YN01pgcMa9aVQeJnmLux",
+  "object": "chat.completion",
+  "created": 1797906189,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"task_15\",\n      \"apps\": [\"com.simplemobiletools.gallery.pro\"],\n      \"mechanism\": \"直接在 Simple Gallery 的图库中打开 workspace/202211111111.png，不通过系统文件管理器交接。查看原图像素宽高，在编辑器中选择整图缩放，将宽和高各设为原值的一半，遇到半像素时取整，不裁剪画面。使用图库的原目录保存功能，将结果保存为 workspace 中的 PNG 副本。\",\n      \"basis\": \"已确认 Simple Gallery 能从图库内找到并打开 workspace 原图，也能对从系统文件浏览器传入的 PNG 按指定宽高整图缩放。驱动本次搜索的能力用于将缩放结果直接保存到原图所在的 workspace，无需另行移动文件。此路线的入口是图库本身，不同于已验证的系统文件管理器交接路线。\",\n      \"check\": \"重新打开 workspace 中保存的 PNG，核对像素宽高分别为参考原图的一半（半像素取整），确认完整画面未被裁剪，且成品与原图有别。\",\n      \"unknown\": \"待验证从图库内直接打开该 PNG 时，编辑器是否同样提供按像素指定宽高的整图缩放，以及保存时是否可在原目录另存 PNG 副本。\"\n    }\n  ],\n  \"no_path\": []\n}",
+        "refusal": null,
+        "reasoning": "**Evaluating image processing**\n\nI'm considering how to handle the image resizing and ensuring credibility while confirming findings. I want to avoid using the same sequence and make the process meaningful for the user.",
+        "reasoning_details": [
+          {
+            "type": "reasoning.summary",
+            "summary": "**Evaluating image processing**\n\nI'm considering how to handle the image resizing and ensuring credibility while confirming findings. I want to avoid using the same sequence and make the process meaningful for the user.",
+            "format": "openai-responses-v1",
+            "index": 0
+          },
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKd8Q3M_KPZGXu4nH4rsNI-kXcrDRioP2eMRjITMyUslQa_QMtUKCg96xHXg9EhjmXInjicGOpsUS9muzF37zilQrc62qlVQHbNpLQKOTE9xdeRJJffFckwdEE1wb5gTHsvYK60atE7WrdlSrXcB8rC997SZuLh3eZkg_fkp_F_J5CDooomXqVaXRk2DunXdlBKtnioXMmqWKIwSNPGjI2-69nZ4yLn3hJWzYNxwgQTL1XrSOONgq9HxCSs9iaMTPoai4fN6DM4enW2_VwCg8o2PCZJl8jwiDOOgVxaE9lgN2kKuvtmd9y2kSaNXqz57pDK4c6gYV0V-jvAGEzzI-fcfwnizeDW4TWgBstFi2sKGBMS4DzpKdipwQm3trAEsphhObl9vDROeFR7w4npqj-5MhK6BrlgABLZTJUj_YG0XJr2kPrffKpt7Mk-JNG4GYPwiwbH80_G02aj-XIVNFwnESrBmaXNYo6-QTcxzJ2slLxlkAuAYqKOLpRNSBmzXiIsHsRTU3pOszKHPOwlgiyzbHPjs3_t7z3_sG3dSNRJQQ2fRpMtoklxvmgJEbXUxqj2UmUxIZBMSqGps0shyLcDwGyugF04AEOGYISYpgqoMEVMo587IYkWixGrE8o49facxe3dHWuzIm3PTf79OKT6HMgrd1Ummco0e4G7klmgAfKw9dxb9QO4PU1w2yALPemOTSyyuaUbBK8ssAd9Kc3cZuVdjcJRYmpzssPHiO_bqV1ZF1tksVkJ0b3sfXdh1gVKfGEhseiWk_JprFG1cNcPIjgdgUQWPrqu22OOSnWfONYS19oeDRHdS8tL9wfbZ7RvwjW-DpSf-NQKpVsQhzrtcWKB6WnUL7sh4ZRG3KppeLm8eL_73oVWUy1DWd2z4GFT1hPz7yrffOyNEzTWYoAFm_O7DqQTUaYI5-7Hrq7ESXFM5TDcVb-NFmIIOckzbQUuPhQt3BmBP4eTeIDbJ-PqeiAe9c3z45JLKMkjUb5Qj8iKztU7XWTElsvrY_m-ZF5MhC06bt43Up5SU7G7k9fdnP83v4SEb9xGC4ictihhskZ0d0-RZ3PeWGQD_zMGYhFnx-FRYe62OUIt3OArS04cuo0ctUKqdQaQYI8qXZilCVxB-_N21cvB9ot0lmE9VKkr-h3jsIY3LlHxJFQ6-OXo9Sl2_m-xSb2KkMlDgumtWVdYNJCJRbkANtl_OPV2M_mzr3-vQ_OHrNlwEpUCvXX404gMoqHOgO4BWBxlK37r6gCKgADO4Ve_J-sMLnqCZagYFqfJbOJvkkL5yfye-d2bHWyKgt7kKwxYaOig0FSevbRSJQ8nVHllO0FjdZoJszVDirLH_7d2wUWaL3w8HZY6HfaBUI2V2KOU04IyD1r_7PuZIx7ACHzDLOFd8AKdqSBt45gOPvRh698nED0lmwk9InlhOeme7Rq0EflHGQYgHxzWVzxO5sHnYcnXjdP_wno7hlUe1F8D4YhP78gld9lN8CPPcRxbA4hYBaT45v4__3k5UAwpEBB_WECwjAVS7akmvkOd797ryW9vmFqCRrGBq6ShjIX0_cPTzscP7dtuJTjM7LVhySOff2qC1nV7G7Su1GokYLwaFx0wWUOjpDVKry2mfTwjgrvoeWWD_xs_5vgr-PGxnKTxXy2n95bGTAVEYYFtFNlD9-772VD29AtxBpSqp4o1rAMBK1X6UaEsW9goh-15v-oFK0Pdvj-SCaBS3Yn5Po9v4b1B49cZC4Ow1dok9AfdAFnhwgDbTA65nBY1fyHcyLMka30115FySCidvi11eAeLgY9GY7TkeJT5-TyKTdskcCk_Y3zxZGwhFq4zJpwtePe2N3QrdFM87_KlCBLPMdb-ibfia_ck6cDejq0ojIo4k7dxJ7p_tAT0gZ20wQiAraGfL01q6lfUVIChsMDCLYjodNR3WVe7oMTeCAxrKJwqwR4wBLwiXRH_-SzPQUKpBuQF1fOsImFnyt8ib7DgDWyysMpaGaShkbHFwWKwBmD1kSZrxh9uxlXwyDpVErC6vrzo3pZOwEGuWhkmirmSNQrSnTbMcn7zNgPADUzhI1a5EteZzwQMph1yBypTK5ojqlpScSjJyUWG_U2K7-BWXhQg85jwGy537z8ek-XXRmkg0IwsaP_9DP0v7uIOdDSu3yw4SbZbKI1d07_FF4mv3k8zuyGstY1N5-liHgpmp3IrxcOSecLh4mg4qqvwti0mUBORoEAHkH0VKlbCFEr3ug64s3hHL2tTSlwmnAFfpqxXKODHI8oJ6mNiz6b2RiBRl9-xCigGTYhf-xQu30pYGc4xYbOkKbGNsyh4KOj7o-XSgV8dKC3hEQZmTIemw1jy3U-j3HBlGt0LwmPks18DjPlGo5V6yPmmsZpGcmVxE9ijvSawkBjQBLeNytIc2dRdq-WZvbjxbwoviZSysHCvqyunsqOfDfCf3VC5QtkXj_2Ji-ATgkuzw1DQQ5MHhmGYyy8KQ0Ya-mWnodg7dTuTEEjnQucgSyvJeuIEOio3_kPHArk2PadyZBrdOD8TegytJHqFXdMD-qaBZ4eiHR7szYbFu7LoXoird0zqEXUr4v6FenSvAwmQF46k4mb22X-ttE3c0Mpdl6f_M_wMB_OthY7gNEKie4nJlXwDDh5Y1nsIWPWr-dFDyjG_82oGH874U3rKZ8e_7nIbWo_7j73WYdRboeeWBvUvyU1enLkDye5tNv94Ag5XR2tUnzHgmk8fpgJBHEaJAxtiK2K9cZMJEJuU6QK5cFr9rFqrcpw0w0U6o42F-ivVWitclXZvn47Zwvx3Zy-H8C0NYNd6Ocb6XBOeikAGoIBaXQytsVMJVJknWjiGcdG2VXf2OheIlfbDTQ8GGVtY9iOnUT2EqqVnT9CZ5ZbbnZ7vEwm1OuHRxKBrJMgJZULkcMoyWo38LKsvdkJIAMQzEzDGw9hloUfdlW_FslCNWDSn04GdbGfLKJ4E-HPNaHZIuRGWQDFXCo1j72cSv5l9LRZSf3-fDZ7ZIW3R7FqtUlwHK8EsdleL4tDgtacF6niSZ0El-j12qZXOOC9ko1qt5-w2WtZYmVLYfhRJTSjvrCgqaxwkYGV2FtXek-2NXQBN-Zw7j0yPYJOQS7ETExYi8EJl70nUzEvqFdfEcMT0rE4j3n5pkdQ0k2Ij92QyujZsA_S1HFp9X0aN_bx_aSWakyM7yKXBv15b1YSmhlg0iAPz4PxeQQWWPj-_t6IWQt82XlEokZeMHUzX0RgP0Z6nqkAdi67nj2W-PmxQDf5VG8uM8MyUEdTU916X3TroWeiEzKaAqSoAw=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0bec1174b19da61c016b29df0e5f5c87d1b954d9d83dbeb19e",
+            "index": 1
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 10359,
+    "completion_tokens": 369,
+    "total_tokens": 10728,
+    "cost": 0.029586,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 10356,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 10356
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.029586,
+      "upstream_inference_prompt_cost": 0.025896,
+      "upstream_inference_completions_cost": 0.00369
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 41,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

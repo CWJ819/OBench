@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797856232-C5u4rHY0kWoB6cBkRULr",
+  "object": "chat.completion",
+  "created": 1797856232,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": \"task_09\",\n      \"goal\": \"将包含签名和手写日期的收货单扫描图导出为单页 PDF，供仅接收 PDF 的报销系统归档。将 PDF 与原图保存在同一目录。\",\n      \"initial_state\": {\n        \"workspace_files\": [\"收货单.png\"],\n        \"source_description\": \"单张扫描图，包含完整的收货单、签名和手写日期。\",\n        \"pdf_exists\": false\n      },\n      \"success_criteria\": [\n        \"原图所在目录新增一个可打开的单页 PDF。\",\n        \"PDF 完整呈现原图中的收货单，签名和手写日期清晰可辨，页面边缘未被裁掉，内容没有拉伸变形。\",\n        \"原始 PNG 文件保持不变。\"\n      ],\n      \"rationale\": \"保留了将源文件导出为 PDF 的核心效果，但对象从纯文本换成了签字凭证。报销归档需要保留签名、手写日期和原始版面，只有可提取的文字不足以作为交付结果。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2375,
+    "completion_tokens": 267,
+    "total_tokens": 2642,
+    "cost": 0.008606,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2372,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2372
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.008606,
+      "upstream_inference_prompt_cost": 0.005936,
+      "upstream_inference_completions_cost": 0.00267
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

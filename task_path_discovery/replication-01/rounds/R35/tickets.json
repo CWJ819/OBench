@@ -1,0 +1,13 @@
+[
+  {
+    "id": "H01",
+    "key": "54961416a0370fddec2e",
+    "app": "com.simplemobiletools.gallery.pro",
+    "capability": "能从通过 DocumentsUI 外部文件 URI 打开的 PNG 原图视图进入详情，并读取明确标注的拍摄日期和时间，精确到分钟。",
+    "question": "通过 DocumentsUI 的「打开方式」打开 workspace/202211111111.png 后，能否在 Simple Gallery 当前视图的详情中读取与图库内直接打开同一原图时一致的拍摄时间？",
+    "check": "不返回图库重新打开文件，直接从外部 URI 打开的视图进入详情。核对文件名，读取明确标为「拍摄日期」或「原始拍摄时间」的字段，确认日期、小时和分钟均可读，按 24 小时制转换后为 2022/01/23/12/34。仅看到详情入口、文件名或最后修改时间均不算通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  }
+]

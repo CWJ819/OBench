@@ -1,0 +1,46 @@
+[
+  {
+    "id": "H01",
+    "key": "aecec279993d5e4ec691",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Paintroid 调起的系统打开文件选择器中选中 workspace 中的 PNG，并将可读的文件 URI 交回 Paintroid。",
+    "question": "从 Paintroid 2.14.0 调起系统文件选择器后，能否选中 workspace/202211111111.png 并将其交回 Paintroid 读取？",
+    "check": "实际选中该文件，确认选择器返回 Paintroid，且 Paintroid 能读取返回 URI 指向的 PNG；仅能看到或选中文件不算通过。是否载入为整张画布另行验证。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "a3de8778e2c7d866b8d8",
+    "app": "org.catrobat.paintroid",
+    "capability": "能将系统文件选择器交回的 PNG 以原始像素尺寸打开为整张可编辑画布，而不是插入现有画布。",
+    "question": "Paintroid 2.14.0 能否把选中的 workspace/202211111111.png 作为整张画布打开？",
+    "check": "导入后核对画布像素宽高与原图一致，原图四边及全部内容均已载入，并确认当前画布可编辑，而不是仅显示预览或把图片贴到现有画布。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H03",
+    "key": "9f94ce388442e96c20d9",
+    "app": "org.catrobat.paintroid",
+    "capability": "能以直角为单位旋转整张画布及其内容，不裁剪、不缩放，也不只旋转视图。",
+    "question": "Paintroid 2.14.0 能否将由 202211111111.png 打开的整张画布净顺时针旋转 90°？",
+    "check": "实际应用画布变换，比较变换前后的像素宽高和角落内容：宽高互换，原左上角移至右上角，四边内容完整且无缩放。仅预览方向改变不算通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H04",
+    "key": "36cfae43de401f88808a",
+    "app": "org.catrobat.paintroid",
+    "capability": "能将编辑后的整张画布另存为 PNG 副本，写入 workspace 或 DocumentsUI 可访问的本地共享目录。",
+    "question": "Paintroid 2.14.0 能否将旋转结果另存为 PNG，直接写入 workspace，或写入 DocumentsUI 可访问的共享目录？",
+    "check": "执行另存，记录实际输出路径；重新打开输出文件，确认其可解码为 PNG、保留旋转后的像素尺寸和内容，且没有覆盖 202211111111.png。只看到导出入口不算通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  }
+]

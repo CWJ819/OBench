@@ -1,0 +1,21 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_16",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "请告诉我workspace中的图片202211111111.png的拍摄日期和时间, 精确到分钟, 并用格式'{\"datetime\":str }'回答, 其中datetime表示为yyyy/mm/dd/hh/mm.",
+    "mechanism": "在 DocumentsUI 中定位 workspace/202211111111.png，使用「打开方式」将原图交给 Simple Gallery。从收到图片后显示的视图进入详情，读取明确标为拍摄日期或原始拍摄时间的字段，按 24 小时制保留到分钟。不要使用文件名或最后修改时间推断拍摄时间。",
+    "basis": "R05/H06 已确认 DocumentsUI 能将 workspace 中的 PNG 交给 Simple Gallery 打开；R33/H01 已确认 Simple Gallery 从应用内打开原图时可在详情中读取精确到分钟的拍摄时间。此路线使用系统文件浏览器交接原图，不依赖从图库内查找文件。",
+    "check": "核对文件名为 202211111111.png，确认读取的是拍摄时间，并仅输出 {\"datetime\":\"2022/01/23/12/34\"}。",
+    "unknown": "待确认 Simple Gallery 通过外部 URI 打开的图片视图也能进入详情，并显示与应用内直接打开时相同的拍摄时间字段。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_16"
+    }
+  }
+]

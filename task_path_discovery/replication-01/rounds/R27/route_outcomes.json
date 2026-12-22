@@ -1,0 +1,9 @@
+[
+  {
+    "target_type": "task",
+    "target_id": "task_08",
+    "status": "no_path",
+    "reason": "已验证的系统设置路径可以开启全局深色主题，但未找到仅使用清单内应用、且与该路径实质不同的完整路线。快捷设置面板不属于清单内的应用；应用自身的深色外观也不满足系统 dark_mode=true 的验收条件。",
+    "blocking_requirements": []
+  }
+]

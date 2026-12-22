@@ -1,0 +1,20 @@
+[
+  {
+    "id": "C01",
+    "status": "rejected",
+    "type": "path_expansion",
+    "seed_id": "task_16",
+    "apps": [
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "请告诉我workspace中的图片202211111111.png的拍摄日期和时间, 精确到分钟, 并用格式'{\"datetime\":str }'回答, 其中datetime表示为yyyy/mm/dd/hh/mm.",
+    "mechanism": "直接在 Simple Gallery 中进入 workspace，打开 202211111111.png，在图片详情中读取拍摄日期和时间。不要使用文件名或上次修改时间推断拍摄时间。将时间按 24 小时制保留到分钟，仅输出包含 datetime 字段的 JSON。",
+    "basis": "R04/H04 确认可在图库内直接找到并打开 workspace 中的 PNG；R33/H01 确认可在原图详情中读取拍摄日期、小时和分钟。此路径不依赖 Google 相册或系统文件浏览器。",
+    "check": "核对详情对应的文件名为 202211111111.png，且读数来自拍摄时间字段；验收输出为 {\"datetime\":\"2022/01/23/12/34\"}。",
+    "unknown": "应用能力已确认；此路径尚未对该文件完成端到端验收。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_16"
+    }
+  }
+]

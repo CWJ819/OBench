@@ -1,0 +1,269 @@
+[
+  {
+    "id": "C01",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.google.android.apps.photos",
+      "com.android.chrome",
+      "com.google.android.documentsui",
+      "net.gsantner.markor"
+    ],
+    "goal": "为房屋交接报告选出能证明钥匙交还前室内状况的最后一张照片。",
+    "mechanism": "在 Google 相册逐张打开详情，按文件名记录拍摄日期和时间。先用详情所显示的精度排除确定不早于交还的照片；如果显示精度不足以判断交还边界或排定最后一张，就在 Chrome 离线页面中通过系统文件选择器只读打开相关原图，读取原始拍摄时间，不使用文件修改时间。选出严格早于交还且拍摄时间最晚的一张，在 Markor 的报告素材清单中填写原文件名和拍摄日期、时间。",
+    "basis": "R18/H06 已确认 Google 相册可查看拍摄日期和时间；R02/H08 已确认 Chrome 可执行离线页内脚本；R02/H01 已确认 Markor 可保存纯文本清单。Chrome 只用于相册显示精度不足时的核对。",
+    "check": "重开清单并核对文件名和拍摄时间。确认所选时刻严格早于交还时刻，且没有另一张照片拍于所选时刻之后、交还时刻之前。",
+    "unknown": "需验证相册详情能否辨认原文件名、时间是否精确到足以判定。若需进一步核对，需验证 com.android.chrome 与 com.google.android.documentsui 能否交付未转码的原图，以及离线解析器能否读出该图片格式中的原始拍摄时间和所需精度；这些能力尚未针对本批图片验证。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "7c9d9cde132bb4c977aa",
+      "expansion_id": "E01"
+    },
+    "initial_state": "有数张同一房间的照片，拍摄于钥匙交还当天的不同时间。已知钥匙交还的日期和时间，照片均保留拍摄时间，且与交还记录使用同一当地时间。",
+    "success_criteria": "报告素材清单中注明所选照片的文件名和拍摄日期、时间。所选照片的拍摄时间早于钥匙交还时间，且在满足该条件的照片中最接近交还时间。",
+    "rationale": "交接报告需要的是交还前最后一次有照片记录的室内状况，而不是整个目录里最新的照片。",
+    "goal_id": "G01",
+    "task_match": {
+      "goal_id": "G01",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "核心是从多张照片中选出严格早于交还时刻且最接近该时刻的一张，并记录为交接证据。外部截止时刻决定哪些照片有资格入选，不是查询指定照片的拍摄时间，也不是直接选最新照片来裁剪。"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-task",
+        "capability_id": "7c9d9cde132bb4c977aa",
+        "expansion_id": "E01"
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.google.android.apps.photos",
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "从两场日期不同的比赛的混合照片中，整理出第二场比赛的可交付照片集。",
+    "mechanism": "在 Google 相册逐张查看拍摄日期和时间，按“开始时刻 ≤ 拍摄时刻 < 结束时刻”建立入选文件清单，并用原文件名和所在目录对应混合原件。若显示精度不足以判定边界照片，则在 Chrome 离线页面中经系统文件选择器只读核对这些原图的拍摄时间。在文件管理器中对入选原件使用「复制到」，不移动或编辑原件；若不同来源有同名入选文件，则在交付目录中保留来源子目录以避免覆盖。",
+    "basis": "R18/H06 已确认可查看照片拍摄日期和时间；R15/H01 已验证 DocumentsUI 的「复制到」操作可保留原件。Chrome 仅用于判定相册显示精度不足的边界照片。",
+    "check": "将交付目录逐项与入选清单核对，确认每张入选照片均有副本且无额外文件；恰在开始时刻的照片须纳入，恰在结束时刻的须排除。回到原目录确认混合原件仍在原位、未被编辑。",
+    "unknown": "需验证能否将相册中的每张照片唯一对应到文件管理器中的原件，以及原目录和交付目录是否可访问。若边界需要更高精度，需验证 com.android.chrome 与 com.google.android.documentsui 能否交付未转码的原图，以及离线解析器能否读取其拍摄时间。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "7c9d9cde132bb4c977aa",
+      "expansion_id": "E01"
+    },
+    "initial_state": "同一场地连续举办了两场比赛，两场照片混在一起，无法仅凭画面可靠区分场次。已知第二场比赛的实际开始和结束时间，照片拍摄时间与赛程记录使用同一当地时间。",
+    "success_criteria": "交付照片集包含所有在第二场比赛开始时刻及之后、结束时刻之前拍摄的照片，不包含其他照片；混合原件保持不变。",
+    "rationale": "按第二场比赛的实际时间范围整理，可直接交付该场次的完整照片集，又不会夹入前一场的照片。",
+    "goal_id": "G02",
+    "task_match": {
+      "goal_id": "G02",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "核心是按比赛的起止时刻筛出区间内全部且仅有的照片，形成可交付照片集。它与 G01 按单一截止时刻选出一张照片不同：变化的是入选规则和交付结果，而不只是时间参数或目录。"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-task",
+        "capability_id": "7c9d9cde132bb4c977aa",
+        "expansion_id": "E01"
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.google.android.apps.photos",
+      "net.gsantner.markor"
+    ],
+    "goal": "核对延时摄影素材是否存在漏拍，并提供可用于剪辑的断档清单。",
+    "mechanism": "逐张打开 Google 相册详情，读取拍摄日期和时间。从计划起点按 60 秒逐项列出预定时刻，直到计划终点，把每张现有照片对应的时刻标为已有。若相册只显示到分钟，先确认每个显示的日期和分钟在计划中只对应一个时刻，再按该时刻标记；清单里的秒数取自计划，不把显示时间当成整分钟。将连续未标记的时刻合并为一段，在 Markor 中逐段写入首个和末个预定拍摄日期、时间及缺失张数。",
+    "basis": "R18/H06 已确认 Google 相册可查看拍摄日期和时间；R02/H01 已确认 Markor 可保存可交付的纯文本清单。照片用于标记实际拍到的时刻，缺失时刻由完整计划推导。",
+    "check": "从计划起点到终点复核，确保边缘漏拍也被纳入。每段的缺失张数应为首末时刻相差的分钟数加 1；每个预定时刻要么有原片对应，要么恰好归入一段断档，不能同时归入两类。",
+    "unknown": "需验证相册详情是否显示秒。若只显示到分钟，需核实其时间显示与计划采用相同的时间基准，且每个显示值能唯一对应一个预定时刻；不能唯一对应时，这条路径不足以确认断档。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "7c9d9cde132bb4c977aa",
+      "expansion_id": "E01"
+    },
+    "initial_state": "一组延时摄影原片保留了精确到秒的拍摄时间。拍摄计划为从已知起点到已知终点每隔 60 秒拍摄一张，现有照片均落在预定拍摄时刻，但部分照片缺失。",
+    "success_criteria": "断档清单列出每段连续漏拍的首个和末个预定拍摄日期、时间，以及该段的缺失张数；覆盖拍摄计划起点和终点处的漏拍，不将已有照片计为缺失。",
+    "rationale": "剪辑人员需要知道缺帧发生在哪里、持续多久；仅按时间排列现有照片无法说明素材中断的位置。",
+    "goal_id": "G03",
+    "task_match": {
+      "goal_id": "G03",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "核心是将实际拍摄记录与完整的预定时序对照，识别未拍摄的时刻，并按连续断档汇总范围和缺失张数。交付的是缺失记录而非已有照片，不是前两个筛选任务的细节变化。"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-task",
+        "capability_id": "7c9d9cde132bb4c977aa",
+        "expansion_id": "E01"
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "status": "rejected",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui",
+      "com.android.chrome"
+    ],
+    "goal": "为公共帮助站交付一份可发布的 HTML 常见问题页面，保留问题目录与对应答案之间的跳转。",
+    "mechanism": "在 Collabora Office 中以原格式打开定稿，使用本轮驱动能力「导出为 HTML」，通过系统保存选择器将成品保存为单个 .html 文件，不覆盖原稿。再用系统文件浏览器将成品交给 Chrome 打开，验收通过后交付该文件。",
+    "basis": "R15/H04 已确认 Collabora Office 可导出 HTML；R15/H05 已确认它可将 HTML 直接保存到 workspace/final。直接导出原文档可保留链接结构供验收，而纯文本中转会丢失该结构。",
+    "check": "在 Chrome 中打开实际导出的文件，对照定稿逐项核对问题和答案。逐个点击目录链接，确认地址仍为当前 HTML 文件且确实跳到对应答案标题；逐个核对办理链接的实际目标地址与原文一致，并确认它们指向公开网页，而非 file:、content: 或设备上的相对文件路径。",
+    "unknown": "原稿格式未说明，需确认 Collabora Office 能完整打开该格式，且 HTML 导出会将原稿使用的目录跳转转换为有效的页内锚点、原样保留办理链接。也需确认当前系统文件浏览器能将保存后的 HTML 交给 Chrome 本地打开；已验证的 HTML 导出能力本身不证明这些前提。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "00f39573703f31c51ab8",
+      "expansion_id": "E02"
+    },
+    "initial_state": "已有一份定稿的常见问题文档，包含带跳转链接的问题目录、对应的答案标题，以及指向公开办理页面的链接。帮助站尚未收到网页版本。",
+    "success_criteria": "交付一个可在浏览器中打开的 .html 文件。问题和答案与原文一致，目录中的每个链接都跳到本页对应的答案标题，办理链接的目标地址与原文一致，且不指向导出设备上的本地文件。",
+    "rationale": "站点维护者需要的是可直接验收的网页内容及其导航关系；仅保留文字会让读者失去从目录直达答案或前往办理页面的能力。",
+    "goal_id": "G02",
+    "task_match": {
+      "goal_id": "G02",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "交付物不仅要呈现原文，还必须保留可用的导航：目录须跳到对应的答案标题，办理链接须保留原有公开地址且不得指向本地文件。即使可见文字完全一致，链接失效也不算成功，因此不是单纯的 HTML 格式导出变体。"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-task",
+        "capability_id": "00f39573703f31c51ab8",
+        "expansion_id": "E02"
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_15",
+    "apps": [
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "将workspace中的图片202211111111.png的像素分辨率的长和宽都降为原先的1/2, 并保存在原目录",
+    "mechanism": "直接在 Simple Gallery 的图库中打开 workspace/202211111111.png，不通过系统文件管理器交接。查看原图像素宽高，在编辑器中选择整图缩放，将宽和高各设为原值的一半，遇到半像素时取整，不裁剪画面。使用图库的原目录保存功能，将结果保存为 workspace 中的 PNG 副本。",
+    "basis": "已确认 Simple Gallery 能从图库内找到并打开 workspace 原图，也能对从系统文件浏览器传入的 PNG 按指定宽高整图缩放。驱动本次搜索的能力用于将缩放结果直接保存到原图所在的 workspace，无需另行移动文件。此路线的入口是图库本身，不同于已验证的系统文件管理器交接路线。",
+    "check": "重新打开 workspace 中保存的 PNG，核对像素宽高分别为参考原图的一半（半像素取整），确认完整画面未被裁剪，且成品与原图有别。",
+    "unknown": "待验证从图库内直接打开该 PNG 时，编辑器是否同样提供按像素指定宽高的整图缩放，以及保存时是否可在原目录另存 PNG 副本。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "bfa032634cf7e7cd7625",
+      "expansion_id": "E03"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-path",
+        "capability_id": "bfa032634cf7e7cd7625",
+        "expansion_id": "E03"
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_09",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "请将workspace目录下的文件note.txt中的内容以.pdf的格式导出在原目录.",
+    "mechanism": "从 DocumentsUI 的文件浏览界面定位 workspace/note.txt，通过「打开方式」将原件交给 Collabora Office。按纯文本打开后，使用 Collabora 的 PDF 导出功能，在系统保存选择器中将 note.pdf 直接保存到 workspace。",
+    "basis": "这条路线由文件管理器发起打开，而不是在 Collabora 内先调用打开选择器。Collabora 将纯文本文档导出为可提取正文的 PDF 已确认（R05/H04–H05）；本轮驱动能力用于把 PDF 直接保存到原目录（R02/H04–H05）。",
+    "check": "确认 workspace 中新生成的 note.pdf 可提取完整正文，且正文与 fixture/note.txt 一致。",
+    "unknown": "需验证 DocumentsUI 的「打开方式」是否为该 TXT 提供 Collabora Office，以及该版本能否通过这条入口读取文件 URI 并按纯文本打开。已验证的 Collabora 内部打开选择器不能证明这条交接可用。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "a89e9c1475f3bb6cb00f",
+      "expansion_id": "E04"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-path",
+        "capability_id": "a89e9c1475f3bb6cb00f",
+        "expansion_id": "E04"
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_31",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace/raw 中的 note.txt 转换为 PDF，并将生成的 PDF 归档到 workspace/final 中，保留原始 TXT 文件",
+    "mechanism": "从 DocumentsUI 的文件浏览界面将 workspace/raw/note.txt 原件通过「打开方式」交给 Collabora Office。按纯文本打开，不写回原件；导出 PDF 时，在系统保存选择器中进入 workspace/final，若缺失则新建该目录，将 note.pdf 直接保存进去，不经 Downloads 中转。",
+    "basis": "区别于已验证的 Downloads 中转路径，这条路线从文件管理器发起打开，并用本轮驱动能力直接保存 PDF 到归档目录。Collabora 的 PDF 导出已确认（R02/H04、R05/H05）；在 Collabora 导出选择器中新建 final 已在 HTML 导出流程中验证（R16/H09）。",
+    "check": "确认 workspace/raw/note.txt 与 fixture/raw/note.txt 一致，并确认 workspace/final 中新生成的 note.pdf 可提取完整正文且与该参考文件一致。",
+    "unknown": "需验证 DocumentsUI 能否通过「打开方式」把 TXT 原件以可读 URI 交给 Collabora Office，以及 PDF 导出选择器能否在 final 缺失时直接创建并选中它；HTML 导出中的实测结果不等同于 PDF 导出实测。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "a89e9c1475f3bb6cb00f",
+      "expansion_id": "E04"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-path",
+        "capability_id": "a89e9c1475f3bb6cb00f",
+        "expansion_id": "E04"
+      }
+    ]
+  },
+  {
+    "id": "C08",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_33",
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace 中的 note.txt 转换为 PDF，确保生成的 PDF 完整保留原始文档内容，完成后删除原 TXT 文件，仅保留 PDF 版本",
+    "mechanism": "在 Collabora Office 中调用系统打开选择器，选中 workspace/note.txt 并按纯文本打开。使用 PDF 导出功能，将 note.pdf 直接保存到 workspace。确认 PDF 正文完整后，在 DocumentsUI 的文件浏览界面仅删除 note.txt。",
+    "basis": "系统选择器交回 TXT 和 Collabora 导出含可提取正文的 PDF 均已确认（R05/H03–H05）。本轮驱动能力用于将 PDF 保存到 workspace（R02/H04–H05）；DocumentsUI 单独删除该目录中选中的 TXT 也已确认（R15/H02）。",
+    "check": "删除前，确认新生成的 note.pdf 可提取完整正文，且与 fixture/note.txt 一致。删除后，确认 workspace/note.txt 不存在，workspace 中仅剩该 PDF。",
+    "unknown": "没有已知的关键能力缺口；仍须在实际执行中核对 PDF 正文完整性后再删除原件。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "a89e9c1475f3bb6cb00f",
+      "expansion_id": "E04"
+    },
+    "origins": [
+      {
+        "mode": "capability-to-path",
+        "capability_id": "a89e9c1475f3bb6cb00f",
+        "expansion_id": "E04"
+      }
+    ]
+  }
+]

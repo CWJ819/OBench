@@ -1,0 +1,20 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_16",
+    "apps": [
+      "com.google.android.apps.photos"
+    ],
+    "goal": "请告诉我workspace中的图片202211111111.png的拍摄日期和时间, 精确到分钟, 并用格式'{\"datetime\":str }'回答, 其中datetime表示为yyyy/mm/dd/hh/mm.",
+    "mechanism": "直接启动 Google 相册，在「媒体库」的设备文件夹中查找 workspace。打开图片后上滑进入详情，核对文件名为 202211111111.png，读取拍摄日期和时间。将时间转换为 24 小时制，保留到分钟，仅输出 {\"datetime\":\"yyyy/mm/dd/hh/mm\"}。",
+    "basis": "R03/H01 确认 Google 相册能打开 workspace 中的 PNG；R18/H06 确认相册详情可显示拍摄日期和时间。此路线从相册内部定位原图，不依赖已验证路径中的 DocumentsUI「打开方式」。",
+    "check": "确认详情页对应 workspace/202211111111.png，读取的是拍摄时间，而非文件修改时间，也不从文件名推断。验收输出为 {\"datetime\":\"2022/01/23/12/34\"}。",
+    "unknown": "尚未验证该设备的媒体索引是否会让 Google 相册在「设备上的照片」中直接列出 workspace 及其中的指定 PNG。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_16"
+    }
+  }
+]

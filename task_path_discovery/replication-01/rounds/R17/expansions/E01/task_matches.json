@@ -1,0 +1,16 @@
+[
+  {
+    "goal_id": "G01",
+    "relation": "new",
+    "matched_task_id": null,
+    "matched_goal_id": null,
+    "reason": "已有的纯文本转 HTML 任务只要求正确呈现原文；本目标还必须将纪要组织成可通过目录逐节跳转的离线页面。可用的节间导航是必要功能，不是文件名、保存位置或排版细节的变化。"
+  },
+  {
+    "goal_id": "G02",
+    "relation": "new",
+    "matched_task_id": null,
+    "matched_goal_id": null,
+    "reason": "本目标的核心是生成可对外分享的脱敏版本：既要替换正文中的内部号码，也要确保号码不残留在 PDF 的可提取文本、注释、附件或元数据中。这不同于已有的原文导出 PDF 任务，也不同于 G01 保留原文并添加导航的目标。"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797927719-UZcu4drM05muBgllFu0J",
+  "object": "chat.completion",
+  "created": 1797927719,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"requirements\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"net.gsantner.markor\",\n      \"capability\": \"能打开 workspace 中已有的 TXT 文件，并在不修改原件的情况下取得完整纯文本。\",\n      \"question\": \"Markor 已在种子路径中打开过 workspace/note.txt；本路线能否从中取得用于 HTML 转义的完整正文，而不改动原件？\",\n      \"check\": \"在 Markor 中打开 workspace/note.txt，不编辑或保存原件；取得全文并与 fixture/note.txt 比对，检查字符、空白和换行是否遗漏，并确认原文件内容未改变。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能从地址栏离线加载预先编码的 UTF-8 静态 data:text/html 页面，完整呈现其中的纯文本，无需脚本或文件控件。\",\n      \"question\": \"把 note.txt 的实际全文转义并编码后，Chrome 地址栏能否接受完整地址，并在离线页面中按原文呈现字符、空白和换行？\",\n      \"check\": \"先在 Chrome 之外将取得的正文做 HTML 转义，放入保留空白和换行的静态 HTML，并生成 UTF-8 data:text/html 地址；解码该地址，核对正文未在准备阶段丢失。断网后从 Chrome 地址栏打开完整地址，将渲染正文与 fixture/note.txt 比对，检查是否误作搜索、截断、乱码或把特殊字符解释为标签。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能通过 Android 打印流程将离线 data:text/html 页面的纯文本另存为可提取正文的 PDF。\",\n      \"question\": \"Chrome 能否将承载 note.txt 正文的离线页面通过「另存为 PDF」输出为可提取正文的 PDF？\",\n      \"check\": \"对已加载的正文页面执行打印并选择「另存为 PDF」；完成保存后实际提取 PDF 正文，不以出现打印入口或预览为通过。\",\n      \"fact_id\": \"8116a27059f2c05a3c80\",\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能将离线静态 HTML 中保留空白和换行的纯文本打印为 PDF，并在提取正文时保留验收所需的字符、空白和换行。\",\n      \"question\": \"Chrome 打印生成的 note.pdf，其可提取正文能否满足与 fixture/note.txt 比对时的字符、空白和换行要求？\",\n      \"check\": \"以已核对完整的 HTML 正文为输入，提取 note.pdf 的全部正文并按验收规则与 fixture/note.txt 比对；检查分页、自动折行或打印页眉页脚是否造成差异。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能在系统保存文件选择器中选择 workspace 并创建 PDF 文件。\",\n      \"question\": \"Chrome 发起「另存为 PDF」后，能否在系统保存选择器中将 PDF 写入 workspace？\",\n      \"check\": \"在系统保存选择器中选中 workspace 并确认保存；返回文件浏览界面核实 PDF 实际写入该目录，而不是仅停留在目录选择界面。\",\n      \"fact_id\": \"def40da3e7dfbfc023d9\",\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能在系统保存文件选择器中修改输出文件名。\",\n      \"question\": \"能否在保存 Chrome 打印输出时将文件命名为 note.pdf？\",\n      \"check\": \"在系统保存选择器中将输出名称设为 note.pdf，保存后核对 workspace 中的实际文件名及扩展名。\",\n      \"fact_id\": \"fc369e30b8ae98278aee\",\n      \"lead_id\": null\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKjMpem0gjrtLQqC8fphauoyjAafFpaj4nnBEvEMVptaRqVtXERFS1L8AnLIh5ligWSBiK6fD9fuVvPelZnahN0wm-9Y95dPvbJEIqNfhixC0LicWfiYK8MERUPT8Z-Zw-Y9NZ9_SciTefjDAhL3Z9LRPHo09bKg0XGkGyz4gDAtl7yHgt0GiR93RDShxu8vcypGHX21B2BQI7cQikCJ7IJGd-3agp4y4tjiSoap1rXhhmfZDNQ-paZoLPn0Y5kTXwtYhNRbp_YeJP0txoAhxdnSG-EQox3hrfc0W_MU0MhXoR-SlDaW-1KIXc8VKAO5x2INL9PYMcA0S38DSuEcbAbw7JS1vALYIzKcnLt1j3OtfY4mxUCZDbpNiBATR4hLW46Rev28lexnrse-JiPBepQvLdG6nyLe78yajdv0cGiam92TZLwODT94daSINsCu7wXy1lnBHcaJ5ETHpm0ZlXk1N68KEeKShvLA10vSmJf4fOX1xzpZlkkLw3_yWEkhLzqCcE_khtKrJ_DHhtZXAWn0UQ0oGrc7DbI8_HLr1ffeSKvIVg75-7OU1GJEiPoibtqlW1VNr1chpOfMG9sIC9zYNdONVpooLdBl2HAhdWH1HH9Ov5xurB2srunOBP_9v3xGkULDwokXsgUlS9jMZ6qjAoSlr-Fya0WDsa6hNmPXvEUbhlP1MJZC6XwL19XpjLlm2Z6z2siFL93p0NIcgfQtULCLFienTvB0W4ErUoxdMbpYu7Zrn7HaN-A5NDlCTSjAVEh73mxTh9Eh5fokPsq44bbfqbirsS-S1x-hcsO2J-cxu53PU-uB7ub0dqi8WjTl_xYrfp9hj07zXFmMmrv_hiciqjLvuINmiKnNCstnr90LmZVfLAAq2Bk6SQncv3ZKU-EPALS5d2rMoAxLVO0rk2MXMpC2Y-Hpe4uU4l2E4e5ilBS3xC-wwwdZmSOvmRsXoQW_HImLRjKIDACCTuVPG6bGNPz3PS4Tc85C0QDmuJmEkm1BTcU9zs0BBJAfTCbOdjSruLnZG1BOEXOwSecbwT_33zJ-d9oz4WCNEOndsmr3Y7-YvkrGCk_jHE-jdy_GiSJHhR56IENuX_5ISUL_zCTHqiZfEuukV5yfQwK4CH3WwVOWSYDTNw5QGgjcKL-1Pi9C_wF4XeugQ54oaMYvKsuz0dpDT2Zg7ZtoFPVAtWM-yO684FcjAj12S-Oi-1Rrob2Kmi1rw8dxyHwuBuIMxn52nxJZ14xBVAsVygWTG5b_Gj7lPIo9H3bKjmlUybU7WvPYhB6ohBFFy0VWjv0t3BIxMbZFzE6w36QfW1NM86DQws0WlXyMdmTwN_JjgqNjeFVGbQNeaXwdy0VdLTe_q0zcXKQbEJ4sQujWgsNh3GSOAV15q7gHzFsOBP2y59ZesC55F8wcmGIebzk5pB92cMw3R77CxGLc8-KDhDO8HERx5FEZBOL1JvCJYfP5RXld1z2-vXhZtuoOx4fED65lCenrtze5q67rJjHc7GesnZm6JVATX7LNjd3pQoEFK1HJdkLhmdh0cBKPZPmFc1fG51p-SjjK1n-y4d00mFEJaHQua16p5vZB4S-l3SORO2BhP5ORZafdQuSRLtFSQokhZkaeYOJlV_mKNX_DORn3XP-v5s1zrVQhO1ZppGqmozbw4O9QZmVZWnxC8alPBc104FOoL5kWmriH-pqoLuZnpZcelCvKJsDifpLnfovTpsx5yuS1TE53ByiPrWINg4smoAHNzyKaDzK82vsnIlbA0EqxPRaQ0uxUqrMqDTUVWt2KHkobADAu57vIcY8ZUqsxcAATSxy_0HoJMqYzZDGWxATj2iNbLi-bjNpF-wvD5a0KpiLFy8LQsHsJ9cy4HQWjcoLOJRdtcWmSHZgRYfh2NYIwSIDLtzgK-4MwsP-4sYV6iidnkQ9nlLioF_7pOrk1GA-78wm7kjxuMlAQtYEnaA2lHkpjszXhrBQSAZ3injlXaFxoKsv4ndjPFWOq-SRCRPrJTbZfplnrxmCC4ubROwTuhGs95I2IiQTO2HkNAVYOO1DMfVdfNHsQ3mJdBcGaY1K3f-u0TDFZVw4PP9f7BfeJK5MrCHS73KQnOIBtUoWSnuYGW786RF_4Hkf7hNersjpOFhiOc09sYJIHbHyqwRn4OdP896JdLzqxDlhHnY_P1xiywdg24lv9hBn1GzAEjf4I2Hg-lwAWAHB_3V9iGYDIzkALfew1DT8154CIFxRRQVJfBXyx0fM-qW6SHC2dvSO1Y7KHX8V3WBX0x7-8C4Q4inhMiJh0LO0q0QcBXDnQ0JA8DnPdAbgC3WQIlIqC7ZX9uD9oOrIcWgQuuxvsffJ4H0yvKBB3xjYUIl12DgIV0NpjmOOAZ92eYIjmHcLCC3DRk7ZJGmzz5gdDKDwlqp7rLdhCbJNbWXr5YxEnZk3j_p7stW_ZyOQDRYLlgn1x0uwtrQvtYiHVqwSQpxqrruxdIrQ9YYXUr6tte2YxvI88Ry3QeDoL69Mly-cJ9lomSDJoetm3PPARd9j_rS16XIrZsIqE4TuQZVsJ1ILE2H1fnzd5iVn_nAvc-00kkU8GlKSy9m8bcSAxBQoHoNYlUAO70csIvnMRY1zXLJedlT4z20klfk97QB9SP2xI0moDsTLZfPSIeyxhw7_UI6hqibHKMnGg4Os8z42ikza7KRcfchZ2PsP_sxkzSBbE_0UH2bz9SJ0_AxHwfQR-VjSDvIkOSntQpxDOjVKDZz61v4s8cXJoQ2r0sLDEJH7j8hel6bOFXfUlFeoFsMa2jH7zDsbdgyNZwDEKRBE06efm-VV56R43cYE2mr3XGW_YSBXeroQqptj--DJYu3NhbGi7fF0jHVyYu5iWLiwIsaRnWZDJq0Wui0_UC6LREGOyDj7G3_-OAbO3zcG-hr6MGg3VBH5q4AnffXFxv033FJGMr4rSHvgzybSSYqJmnH46ehxKNVf-W840SM6W-Ut8xmARYwZPfmKNBn3cQQ-uM-d1I9GIU_FaMB2cmBZDdmuW8xdquX1sAOjpw-N4DIg0XEjAByf2hWnXQTXYBzeUvp_XlCyj8vd0_kM-yhMyFrnmDF_SwIW_-M8e7NVWusaXAjYokj79FoizHCDKg14h_XCQr8ODf-RSKskAzSjN9R_YL5Pbt0Ct-xJ8Ky2lg-kDHVLun58VSITDXwbzl8F7WWAloDWtnW6C4BBQBcb4ulLCc348LENZq_CP7fNpmYmEp4lvvl1Op__OhSA6j-eOussZIzNlPv5NBT8DR5CAAAauP7SnkJE2k_1kI4DMbCtpyoY8HJv4z6fP9AzayQdB4EdA6zra-x1lSmDU0wLO-Kc_6XZWlscet2FWTHTdjmlRkl1rBc-3EEAf76BMt_ltLZN5dWKz0U0wxUy59d0Nh-sEXLSf7TQ==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0e54a2e0c3f7e42b016b2a3327e6ac87d182b330d6b805d506",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15962,
+    "completion_tokens": 1055,
+    "total_tokens": 17017,
+    "cost": 0.0504535,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 15959,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 15959
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0504535,
+      "upstream_inference_prompt_cost": 0.0399035,
+      "upstream_inference_completions_cost": 0.01055
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 50,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

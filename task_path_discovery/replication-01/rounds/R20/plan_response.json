@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797924515-aMQJtoNTCafaibv1nkQW",
+  "object": "chat.completion",
+  "created": 1797924515,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"requirements\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"net.osmand\",\n      \"capability\": \"能按地名搜索城市，区分城市与同名商家或景点，并打开所选城市的地图位置详情。\",\n      \"question\": \"当前安装的 OsmAnd 能否搜到加纳的 Accra，并打开该城市的位置详情？\",\n      \"check\": \"在应用内搜索 Accra，核对结果的地点类型和所属国家，实际打开加纳 Accra 的城市位置详情。先用现有地图数据尝试；若因缺少覆盖而无法搜索，则在下载对应地图后重试。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"net.osmand\",\n      \"capability\": \"在缺少本地覆盖时，能在应用内下载并加载覆盖目标地点的地区地图数据。\",\n      \"question\": \"如果本机缺少 Accra 的地图覆盖，能否在 OsmAnd 内下载并加载覆盖该市的加纳地图数据？\",\n      \"check\": \"仅在缺少覆盖时执行。选取覆盖 Accra 的地图包，实际完成下载，确认地图包已安装，并在地图上打开 Accra 所在区域，验证当地地图细节已加载。仅看到下载入口或地图包条目不算通过。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"net.osmand\",\n      \"capability\": \"能从城市搜索结果的位置详情读取可区分经度和纬度的十进制度坐标；若当前为其他格式，能通过应用内设置切换为十进制度。\",\n      \"question\": \"能否从加纳 Accra 的城市位置详情读取十进制度经纬度，并辨明两项各自对应经度还是纬度？\",\n      \"check\": \"打开 Accra 城市结果的位置详情。若显示度分秒等其他格式，在应用内切换为十进制度后重新打开详情，确认实际显示两个可读取的坐标值。按界面标注或顺序辨认经纬度，核对经度在 [-0.3, 0.0]、纬度在 [5.5, 5.7]，均含边界。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14956,
+    "completion_tokens": 549,
+    "total_tokens": 15505,
+    "cost": 0.0428785,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 14953,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 14953
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0428785,
+      "upstream_inference_prompt_cost": 0.0373885,
+      "upstream_inference_completions_cost": 0.00549
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

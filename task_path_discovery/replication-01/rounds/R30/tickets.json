@@ -1,0 +1,13 @@
+[
+  {
+    "id": "H01",
+    "key": "ee99d2b43b603c2760e8",
+    "app": "net.gsantner.markor",
+    "capability": "能在当前工作区授权下，从文件列表选中已有的 TXT 文件并执行文件级跨目录移动，保留文件名和原始字节，无需打开正文另存。",
+    "question": "Markor 2.10.9 能否在当前授权下，从工作区文件列表选中 workspace/raw/note.txt，通过「移动」或支持跨目录的「移动/重命名」将原件移到 workspace/final/note.txt？",
+    "check": "在 Markor 文件列表中仅选中 workspace/raw/note.txt，实际执行跨目录移动，不打开正文另存，也不借助 DocumentsUI 复制或删除。确认 workspace/final/note.txt 与 fixture/raw/note.txt 逐字节一致、workspace/raw/note.txt 已不存在，且 workspace/final/report.md 与 fixture/final/report.md 逐字节一致。仅看到操作入口或只能同目录重命名，均不算通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  }
+]

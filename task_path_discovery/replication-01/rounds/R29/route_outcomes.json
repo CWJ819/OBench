@@ -1,0 +1,11 @@
+[
+  {
+    "target_type": "task",
+    "target_id": "task_09",
+    "status": "no_path",
+    "reason": "未找到区别于已验证路径、又能将 workspace/note.txt 的完整正文导出为同目录下可提取正文的 PDF 的可信路线。Markor 已确认能分享 PDF，但尚无证据表明该分享流程能将文件保存回 workspace。",
+    "blocking_requirements": [
+      "net.gsantner.markor、com.google.android.documentsui：待验证 Markor 的 PDF 分享是否独立于已验证的打印流程，以及系统文件界面能否接收该 PDF 并直接保存到 workspace。"
+    ]
+  }
+]

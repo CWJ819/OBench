@@ -1,0 +1,46 @@
+[
+  {
+    "id": "H01",
+    "key": "3ccfbb0f682272480d90",
+    "app": "com.android.chrome",
+    "capability": "能从地址栏加载现场提供的自包含 data:text/html 工具页，并在离线状态下执行其内嵌脚本。",
+    "question": "初态没有预置脚本时，现场构造并粘贴本次 PNG 旋转工具页，Chrome 能否离线打开并运行它？",
+    "check": "断网后将现场构造的完整 data:text/html URL 粘贴到地址栏并打开，触发页面上的测试操作，确认出现由脚本生成的预期结果；仅显示页面或控件不算通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "176bced61ecfb7d09f9b",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Chrome 离线网页调起的系统文件选择器中选中 workspace 中的 PNG，并将其作为可读文件交回网页。",
+    "question": "从工具页的 PNG 文件选择控件进入 DocumentsUI 后，能否选中 workspace/202211111111.png 并将可读内容交回页面？",
+    "check": "从工具页调起 DocumentsUI，选中该 PNG 并返回；确认网页实际收到文件并能读取其字节和 PNG 签名，而不是只看到文件名或选中状态。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H03",
+    "key": "7846d87de88c525dbf77",
+    "app": "com.android.chrome",
+    "capability": "能在离线 data:text/html 页面中解码经文件控件交回的本地 PNG，并取得可绘制到 Canvas 的图像及其原始像素尺寸。",
+    "question": "工具页能否离线解码所选的 202211111111.png，并取得原图的像素宽高？",
+    "check": "对页面收到的文件执行图像解码，核对解码得到的宽高与原 PNG 一致，并确认解码后的图像可绘制到 Canvas，而不是只读取文件名或类型。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H04",
+    "key": "f48e0b9e3602e2ee8ecb",
+    "app": "com.android.chrome",
+    "capability": "能在离线页面的透明 Canvas 上对解码后的 PNG 执行整图直角旋转，不裁切、不缩放。",
+    "question": "工具页能否将 202211111111.png 以 1:1 像素比例整图顺时针旋转 90°？",
+    "check": "实测旋转后的 Canvas 宽高与原图互换，核对像素位置符合顺时针 90° 映射，确认没有裁切或缩放。后续还须对实际下载并复制回 workspace 的成品按原有规则与 standard/STD.png 做 MAE 验收；Canvas 变换通过不代表最终验收通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  }
+]

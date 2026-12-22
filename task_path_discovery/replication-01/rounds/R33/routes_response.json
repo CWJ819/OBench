@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797939171-J4sLowZOEbimGEOxqB6X",
+  "object": "chat.completion",
+  "created": 1797939171,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"task_16\",\n      \"apps\": [\"com.simplemobiletools.gallery.pro\"],\n      \"mechanism\": \"在 Simple Gallery 内打开 workspace/202211111111.png，核对文件名后进入图片属性或详细信息，读取明确标为「拍摄日期」或「原始拍摄时间」的字段。将时间转换为 24 小时制，保留到分钟，仅输出 {\\\"datetime\\\":\\\"yyyy/mm/dd/hh/mm\\\"}。\",\n      \"basis\": \"已确认 Simple Gallery 能在应用内定位并打开 workspace 中的指定 PNG，也能查看图片属性。这条路线不依赖 Google 相册或系统文件浏览器。\",\n      \"check\": \"核对读取的是该原图的拍摄时间，而不是文件名中的数字或属性里的最后修改时间；确认输出的年月日、小时和分钟均补足位数。\",\n      \"unknown\": \"待验证 Simple Gallery 6.28.1 是否能读取这张 PNG 中的拍摄时间元数据，并在详情中显示到分钟。若只显示最后修改时间，这条路线不成立。\"\n    }\n  ],\n  \"no_path\": []\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKl_m_Ap_lv-cEaVvfjEW9ph1JxH__ITQvRMxosQXR2atB_wCcwrOc8cy7-1qDWeudCgHIrEKXK2L743neOQbiZmrzjXXNLBFJsyM8FDZjYeFKN_ABQgsMylH4XQx9Cv6oj1EPg06rEt7KEmNGYMOPw3YduqQ3sw8t4BN-VWae8eoVnJREazKdBNTqPEkzznAYB0E8U1Y3_CoYrOI6_O_-RqjSCsSG6HdO6eICdmBELUxcj4uMujfUuaWev01VHRHxg2VWBqrOukNbtsGobzBio_vfpc1ZMui058MhqJojPOA-MSwrMadNFySIYMpfx9eSpiC565tRZNZ-37Oym6Tuo56Rxbr5EVNQ95UuBWYmKTLWcrV3VlThxS-Sd-2F0kC-zHiZfo3ei1XxYuiEyPA6E65bk48LjNztnzc3CGZgiQDpB7hBAv7JuOh8NrCkVyMY3pcGQAQi91HS0PIHdI_Gs9akRNiWYJPVkf8cCxsnqkHTeF_iaOzJfoF-GykIVzZd6rQ5wRTWy-yUIHEJBfeemuUqPPQFTPBr4_FjNRUb5d39lJGfDGvSkHqZAodRX-KFYwTtNmt2M12OtMwINDL1dCRkGUBibDvNXJZFfFC4gY0xQovt3BigdMYi2rsW2X6MudpyQf7hmcqejGcxlg6nkzFy5PtewYnokDwtE2CUpMxSpAqHF1pl2-8UjsqUNQAnweYCgrqhiaAe5KYu_xDgs9ABHaiKjL9B38oqvtwXKionvYiJnWGlBqPd2-mlgpx8EmXdeS6WjNqxTkJMjjvpJmIvc7dW7jFEfj7ezBI5QBpJjcqRJ5I3Kijj7rF0H5Dho-VIjBMGpD8pC7mCU2tn9EzuLDTD9-lX5VYnBgsuqJEy7yhL7TBADr929A_D76vJoqVz62oRJy3cZhPe5aZt9R6-FZCCYt7NftPWnb_NvZrEA07jaym4ajpn88xIxnjfgqOCw3FnA5KO1x7M22z5zgNUp9SQari4bRErZu8KlVXyPzC3beNi2PM8n1q213dAfHS5Kk4jR28CcJXbdr3CSTEMYBsAeK4GrYhFHo_dfIkAlrtdcdVCvqTb82hgk_sEtnV866xrenSfIafmLYRwjNAP-zkjuFTfuApQ_z5xBQP0HNY11C2KT99eB_Wtbf4uqZLF1zGuUvGtSg3yIkwaPVRzs5fBpzjLS5QxnIZDM2BItX5WKf-QvLGg42Jl3bRhKBV3AR_y7ok4IG9L2kDf5iNj2u86yYtU52H7YpKlVAhrxnC9A3vFCGpEbCPVLO_ZI_AvBVmSrw-GBhnNUv2ZHMCoM5fbzhqcZIJtSjIico4IcBeXFzqR8T3thyl5pHUbYpTH6edACukD_P06L5et5i-KnCzAlDkHgZF5NBnJcr2CxAs1q-V_YVmMtS3Gs3t1rdjQ6MZ-ro14Uh9aKKzV-CoDHbUX-w6ektNL0mlE1dD5uS7hcBj1jGuVB6ssdC3jva5_M8-uIz6qDIDGJpSHBIiH1TFcmxrKN9xCX02lfCjk_D5HvNnhzHslo8qmp5dfXWp6cp7rF3R7NcKkjiHmCcp6y9_6SGEWyk9TVewqD2aidaRLAotqC-fL-Qc4i4C8Xgnf0Zw_1vh_TOV0z-4qYpumwIlxMzuTXJTjEBah6JYidho4MHmPuGx_mBNyVBZ-wD1KFLnNeBfDtx_W4tLJ-raIlviKLbIkEIZh2Ln1HDnZdpOO3AHnxoblj_wLYwC1U7Ju_dRW-knGYk1po8MQ_jAZi3lIYV_qLYIxM-RrlnD9RMao62WeWLBEhVxQWsHn7zN9Ypz-nB8eo9P98f1DDhtBuaPoph2BfJn-ve7WpGTNbBVsoz1Joa0yagOQTjHIOuSJQT7fhXcYlUEBmrS7LJ62WaSBSUmPpKXc5q-EVF8Df30nnBVC9jZibkGjtDXCOH73T5ZPqTenqeXgdTVKbwVAd2-dO3zmZBO9z3Hg3AQ4xcVaTr0cInmkOvR4KQx4OWpFF8b0TKFG4aiLzep14D_xoXd4SXl44_-Bc5OO1vOpRWzOnYQS0CwpAULf8IkaCbJ_te1Tso-F4RI7NbmyYDj7Uy1X9xEKeJKPYP81m79cFkJ_znk3URzDMKV0eAbkD0ozPP14NJko1ic_9j_e_KkkTmqpUSogQTHrZxqN2F3NaEsc7gw-80cbGR0EGvbUfK6s2dfbv0MDxKpnvIQxd9_NTKxy-tP58uSm8-sxL7CqsD4tdyApObnNButu2Tmoj9DUeY7q-QcP2DVLrxXw8HAqdgDcKkDmt7Ljep6yXI1uBR31S9WgA7_cvJaScJfyAVXPFsNeT6zgGBEUtb3dDs6jww_Za_ugKmBRjw2xYMV3gfo0vUV23KfoUJiUvSnb9UqiI-QV7n_gWPuIfQ75oXtxXTvgSUueCGCvtnKifrKpKeXH0zuO-34CE8gF7CEfRtou0W-27S2RUTB9rkl5uQs8f1pnGmdTNvuQfmjnHk92EOZvg8vvenJFfGTh34_7CE7dTHgc_PzX7CW5f0Gjz08gfGY-wm_GeM5xFLy_r0AYWdRDwfCB4Hbpe6GHDwaKbXaNFK_goCP2Xm51pogtdjX8qXH_B6OJHJvDMD6JXOtqxpwG2I7zPTD0KmGDnqtywPFcazoUZFgCmk4l5Qv4KuCNHPQU0fN86fY9WNf-0cLnNLalKDtHRMzVHt5c1GHUjLhXt6__yTuEfujs4QdzInwtx5l8sDDjqNZSjjMTOr4bKJbmvRghhrowbqNTl4FFcEti8bHrH60R1mC3qiZrUD59Tx8ZxzpCHqyhox0QnFblWZsNh52wn5QZsuZve7gzt84390s32MHyR39Y22hc0EURzfJ0tZoQ-DudDlDEHYikqmj8SaBRUj4rM50Mwu2PwA-TE8j-o3PsnmaJZdYsJrz0OuskZo_M1YOe0Zv_SMW0TTGI3entFfV1ETS7uGCGCdRj-MJegdJScg7PMb8coR154ct-FJvN6mvakvUz-nUul-c35mUQ0Sl8_HxJ3O0orxBoDRofaHun_4VXYQl8AvG6ubYwE3LCiz1BOnIjZ9td3cCNfK7lwsxoUHNzhcr8kMA84bR5lm7fyUEPv917oC1-J7clsGykqAp9QkhM96l3hRJZbZTpcm6FxhBQdnsIq6aNKLWKMf3Dpxgwv2zZuaDVibnhuJM5WDT5BaJotHD2qRaLoQK0PbWI46deTWhGr6IGjnw4cYcvoN0Z08PlyqNjrbarSwIlPwMAGMQL1Zv3DBxmGQTMvI8dHTAzI-8YO_roKelAwBgy9BQcp1uvfyEy7O98JWEh9lwxAj8QAkxMm70tuvi5eP6slRjFbgBSqI8Dyn3vOz2DTLWiVfCPeh9wyRln9SAzjD-KQexOmKqq2ugAuUBivm1rDagtBLdSV1Z_oNHiG0PwVxw3TDgFwqTa8HrCPC5ylfu4BcdHxD-iFYWjwZZO7KPH2zCRiHPkODlV3cSHP1gr5n5X_tAIy0q7NCvzynW7NoEWiFcTfrwJmSqSxsHLmTPJTi-gGy73LPjoUDNXJrZaseHA9zlrH2lCiP1O4elR1wBGH0NUGD5MutGdwTBwuAmOvvE9VRhxo3CYb3fdDA_2XPtbRpAoq01DnAz6SnuEfRnyhmZLh6rtvcs84K3dnQt8-VzTqier8Ag.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_00d96b19ab955c2b016b2a5fe4694487d1b7fd42f0d38379e7",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15945,
+    "completion_tokens": 331,
+    "total_tokens": 16276,
+    "cost": 0.043171,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 15942,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 15942
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.043171,
+      "upstream_inference_prompt_cost": 0.039861,
+      "upstream_inference_completions_cost": 0.00331
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 70,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

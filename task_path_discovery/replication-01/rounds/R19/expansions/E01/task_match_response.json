@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797906140-JsVfmfAi8HIg4sRIw8NL",
+  "object": "chat.completion",
+  "created": 1797906140,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"decisions\": [\n    {\n      \"goal_id\": \"G01\",\n      \"relation\": \"new\",\n      \"matched_task_id\": null,\n      \"matched_goal_id\": null,\n      \"reason\": \"核心是从多张照片中选出严格早于交还时刻且最接近该时刻的一张，并记录为交接证据。外部截止时刻决定哪些照片有资格入选，不是查询指定照片的拍摄时间，也不是直接选最新照片来裁剪。\"\n    },\n    {\n      \"goal_id\": \"G02\",\n      \"relation\": \"new\",\n      \"matched_task_id\": null,\n      \"matched_goal_id\": null,\n      \"reason\": \"核心是按比赛的起止时刻筛出区间内全部且仅有的照片，形成可交付照片集。它与 G01 按单一截止时刻选出一张照片不同：变化的是入选规则和交付结果，而不只是时间参数或目录。\"\n    },\n    {\n      \"goal_id\": \"G03\",\n      \"relation\": \"new\",\n      \"matched_task_id\": null,\n      \"matched_goal_id\": null,\n      \"reason\": \"核心是将实际拍摄记录与完整的预定时序对照，识别未拍摄的时刻，并按连续断档汇总范围和缺失张数。交付的是缺失记录而非已有照片，不是前两个筛选任务的细节变化。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6796,
+    "completion_tokens": 328,
+    "total_tokens": 7124,
+    "cost": 0.0202685,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 6793,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 6793
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0202685,
+      "upstream_inference_prompt_cost": 0.0169885,
+      "upstream_inference_completions_cost": 0.00328
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

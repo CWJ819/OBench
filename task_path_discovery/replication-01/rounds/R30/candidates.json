@@ -1,0 +1,20 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_12",
+    "apps": [
+      "net.gsantner.markor"
+    ],
+    "goal": "将workspace/raw中的note.txt归档到workspace/final中.",
+    "mechanism": "在 Markor 的工作区文件列表中选中 raw/note.txt，通过文件级「移动」或支持跨目录的「移动/重命名」操作，将原文件移到 final/note.txt。不打开后另存正文，也不选中 final/report.md。",
+    "basis": "R28/H01 已确认 Markor 能访问 workspace 中的现有 TXT。若文件列表支持跨目录移动，就可以直接归档原文件，不经过已有路线的 DocumentsUI「复制到」再删除。",
+    "check": "确认 final/note.txt 与 fixture/raw/note.txt 逐字节一致，raw/note.txt 已不存在，且 final/report.md 与 fixture/final/report.md 逐字节一致。",
+    "unknown": "待验证 Markor 2.10.9 的文件列表是否提供跨目录移动，而不只是同目录重命名，以及当前工作区授权是否允许写入 final 并移除 raw 中的源文件。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_12"
+    }
+  }
+]

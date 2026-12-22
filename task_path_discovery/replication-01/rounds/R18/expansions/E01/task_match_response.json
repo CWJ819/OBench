@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797856204-sLfk1okFLmw4py9kEcfP",
+  "object": "chat.completion",
+  "created": 1797856204,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"decisions\": [\n    {\n      \"goal_id\": \"G01\",\n      \"relation\": \"new\",\n      \"matched_task_id\": null,\n      \"matched_goal_id\": null,\n      \"reason\": \"已有阿克拉相关任务查询的是城市经纬度；本目标要求确定两个指定地点之间的驾车路线，并给出道路、里程和预计用时，不是更换坐标查询地点或输出格式。\"\n    },\n    {\n      \"goal_id\": \"G02\",\n      \"relation\": \"new\",\n      \"matched_task_id\": null,\n      \"matched_goal_id\": null,\n      \"reason\": \"本目标要按会议当日的时区偏移，将已知的阿克拉当地时间换算为北京时间；这不同于读取照片拍摄时间，也不是为驾车估时更换时间参数。\"\n    },\n    {\n      \"goal_id\": \"G03\",\n      \"relation\": \"new\",\n      \"matched_task_id\": null,\n      \"matched_goal_id\": null,\n      \"reason\": \"本目标要核实指定博物馆的常规开放安排和现行成人票价。虽然同样涉及阿克拉，但并非在坐标查询、驾车路线或时区换算任务中更换地点，而是要查证不同类型的参观信息。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6496,
+    "completion_tokens": 295,
+    "total_tokens": 6791,
+    "cost": 0.0191885,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 6493,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 6493
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0191885,
+      "upstream_inference_prompt_cost": 0.0162385,
+      "upstream_inference_completions_cost": 0.00295
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

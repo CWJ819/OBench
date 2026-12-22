@@ -1,0 +1,21 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_31",
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace/raw 中的 note.txt 转换为 PDF，并将生成的 PDF 归档到 workspace/final 中，保留原始 TXT 文件",
+    "mechanism": "在 Chrome 中打开离线 data:text/html 页面，通过页面的文件输入框调起 DocumentsUI，选取 workspace/raw/note.txt。页面只读源文件，将解码后的原文作为纯文本排版，保留换行并允许长行折行，不将正文解释为 HTML。使用 Chrome 的打印功能选择「另存为 PDF」，在系统保存选择器中进入 workspace/final（如不存在则创建），保存为 note.pdf。",
+    "basis": "已确认 Chrome 能离线执行 data:text/html 页内脚本，DocumentsUI 能在系统保存选择器中向 workspace 写入 PDF。此路线由 Chrome 排版并打印，不使用已验证路径中的 Collabora 导出或 Downloads 中转。",
+    "check": "确认 workspace/raw/note.txt 与初始文件逐字节一致；确认 workspace/final 中存在新生成的 .pdf 文件，且从 PDF 提取的文本符合原 TXT 的验收要求。",
+    "unknown": "待验证此版本 Chrome 的离线页面能否通过系统文件选择器读取 workspace/raw/note.txt、能否按源文件编码正确解码，以及该页面能否进入 Android 打印流程并生成可提取原文的 PDF。若 final 不存在，还需确认打印保存选择器允许创建它。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_31"
+    }
+  }
+]

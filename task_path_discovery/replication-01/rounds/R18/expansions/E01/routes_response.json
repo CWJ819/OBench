@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797856210-8I0L6hqEVDX0Gp8eR3Wo",
+  "object": "chat.completion",
+  "created": 1797856210,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"goal_id\": \"G01\",\n      \"apps\": [\"com.google.android.apps.maps\"],\n      \"mechanism\": \"在 Google 地图中分别定位科托卡国际机场的旅客航站楼和阿克拉独立广场，确认起点是航站楼而非机场中心点。选择驾车路线，不替旅客设定出发时间。选取一条推荐路线，展开行车步骤，从同一条路线读取主要道路、总里程和预计用时。\",\n      \"basis\": \"已验证 Google 地图可按地名搜索并定位；导航模式可显示交通路线里程和用时是待验证线索。本路线使用驾车规划，不依赖已验证失败的直线测距功能。\",\n      \"check\": \"核对路线确实连接指定两端，且主要道路、总里程和用时都来自同一条路线。注明来源为 Google 地图，并根据界面标注说明用时是否计入实时路况；若计入，记录带时区的查询时间。将结果表述为未指定出发时间时的参考估算，而非抵达时的保证。\",\n      \"unknown\": \"待验证当前网络和地图数据是否支持这两个地点的驾车规划，以及该版本是否显示主要道路和实时路况依据。若地图列出多个符合描述的旅客航站楼且无法辨别所指，不能自行替换为其中一个。\"\n    },\n    {\n      \"goal_id\": \"G02\",\n      \"apps\": [\"com.android.chrome\"],\n      \"mechanism\": \"在 Chrome 中打开离线 data:text/html 页面，用 JavaScript 的 Intl.DateTimeFormat 分别按 Africa/Accra 和 Asia/Shanghai 格式化同一时刻。用阿克拉格式化结果核对所输入的 UTC 时刻确实对应当地 2026 年 9 月 15 日 15:00，再读取北京的日期、时间和两地的 UTC 偏移。\",\n      \"basis\": \"已验证该版本 Chrome 可在离线 data:text/html 页面执行页内 JavaScript。使用两个明确指定的 IANA 时区处理会议日期，不依赖设备当前时区或当天的世界时钟。\",\n      \"check\": \"页面应显示阿克拉 2026 年 9 月 15 日 15:00（UTC+0）和北京 2026 年 9 月 15 日 23:00（UTC+8）；交付时同时写明北京时间及当日两地偏移。\",\n      \"unknown\": \"待验证此 Chrome 构建中的 Intl.DateTimeFormat 能识别两个 IANA 时区，并能用 timeZoneName: 'longOffset' 显示偏移。\"\n    },\n    {\n      \"goal_id\": \"G03\",\n      \"apps\": [\"com.google.android.apps.maps\", \"com.android.chrome\"],\n      \"mechanism\": \"先在 Google 地图中核对阿克拉加纳国家博物馆的名称、地址和地点营业时段，并查看是否有馆方链接。再用 Chrome 查找馆方或加纳博物馆与古迹委员会发布的访客信息、票价和节假日公告，按地址确认资料对应同一馆址，并用馆方资料核对地图营业时段。若资料冲突，注明差异，优先采用明确适用于当前且由馆方发布的资料。\",\n      \"basis\": \"已验证 Google 地图支持地名搜索；这一步用于确认馆址并交叉核对时间。Chrome 用于查阅并记录可引用的公开来源，现有能力记录未核实该馆具体时段或票价。\",\n      \"check\": \"列出有来源支持的常规开放日、各日时段和闭馆日；仅在找到明确公告时单列节假日例外。对核实的现行成人票价注明币种，并按来源所列游客类别分别报告；无法证实现行价格时标为“未确认”，不把历史价格当作现价。为开放安排和票价分别注明来源及查询日期。\",\n      \"unknown\": \"待验证联网后能否在地图中找到正确馆址，以及能否找到足以确认常规开放日、时段和闭馆日的公开资料。现行成人票价、游客分类及节假日例外是否已公开也未知。\"\n    }\n  ],\n  \"no_path\": []\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKRvX0Aq0l7u2ON5C6ZLor8M1bQmg6qTQToT_CfAU72st8IolurEQIV91kNK_G-Hp7nzmv7FpmXq0AgulejLJ4rZai-yeYNcwZUN_czhs0Kqqb_R_DKDCuG15JxZWeOQBsYIxrtrc00nlat-jIelJAGI8UWad1XxVZvtR8PwWoQ57AIKs6DmGwh7nylp6eE94mkbVgE1g39lHvtS_iax3C-u-hSVGQr83KiX-KdzjaF8NHZZkEj-jz8khpw8HM1eBZYzRAvEuqFtC2DeOV0s4Ic8Tcg5-TvQRfrj5Ui5ICIMD4kvEtx8UjNKNA_OZlmvTUyf1WDiIIqzYfglt-ga3S1_na3kcYYFHY11RGseMnW_goMEkS6Jmp-z0xfiNOUokK1TPAb8qSRQrC4Kjm38mifKcsBu_AcqwPWnzaDtcKjenlzfA2NUeJnCFy0Q2Lz7wkMMgoVEgNrOAiN1pJ9UZMcO8gYN5U86U7gQABC8n2X7zhYR2QBLcUWzf2neSkMX2Rrgg5Vy2pzXCTOJTfzAfWFHYXI9xYYMzQGL26UC8jyvQlPTPClwhCxqQwauemF_RikvLajJzdzHupNO6segelTwAKWw0H6UaR09Mv3VzJUQDH4eyXb8MxWpJOGPPaek008bdZ3jRYt-JfRnt-Pmifs8j_x6GKnj4QVntzjnn7h43r2nPKTKFxK7I261P4nop9B9UldT6knmH9PJVudSFYW70lSEbWhAeht7Axmi4CAhLaLJWjqGlsPkZEchliU1E0RaKk8eEexYmIoIZ_2q2apdkmlUiUONA-yDUINBr9AW00GlfX_eP35Iwe4243t4-IA9Th6T1jLx1fz9-guoUVkuSjN6gPeVbEcyLTI4VyTwgrUDngP4Wn3FF5Nx4AzXAfORsfTqE6GZFw1G_Bv17ovuNzaLj8sknhNpGP21Hr-IgT75O_2OMFn0w5lkUbUlNBabzLG5HH0yGtqd5VrReoADt9yKkyJvAHFpAPAzz02cFEQJS9-B8dy1d8eFR-DeUUnetnTci9y0vEN6jjtWXjE_IDnt9vn_o7yymEFI1F3M0F0A9xDhbCqo_z5QkoCKlBW7IGIMXwtIIV5ezx818Q8VnbRG03TceLxBODRFle01R8LmVl95W97kArBhWO12-m7-MJqZ3KMCGahI_BP4YtUoF5zXSfwgPcOHyppZnH3DK5PbM5K51unwXlPztQTWby18BRomQvtMm6ZurE2n5qu9JjOEtIhXFQ_Rb-MTZoP_8RhbISqVApeNMaJgvurFAqR2fF3PEQFgxqrKUO1OrNSiqa8xK5bgy2z1OMF_bHbet81k7O5-nztaSCF3J1bo-uAyeRHAaoEa5_XhXgLS6J6hNm4JcW8pQ2COsbNBse5jTOSEOZXp8Kc8myy-ciRbmF_eJJy1cUn9G-2Ui75DhYJ0fHvTmY5nSlmkoSCSPmETZqyfWlGoa8HGoncuFSAdS2wCaqhKuaNzwXOpdZ3xGvN4P-f7pt2tTf-AkHwB-yXdxaezZoynEdbVblPYKbBQxCiVZWqRlNY8X8b0H08Mq9i4QAne0EW2LFj08j9D8vyIsS60AujEgnv2VKHJYslw-cEHZAshrXaQH_kqEfxb3idF8qS3IY_h-QGDBcvGB6V-CVK1rX9ZoKY1xrHtTZ-FT25FStHxne9Ey8mtDw2iEW3BDHTsFP8L4uL2TiXvgG0vYPldj3li43MEdATothyW2nVve7T5DS5n3tHnUDfmsM5v0mlwAuOGp5MOcf17SOrJVdWSWuJPGmEEsNKS2ll4uEVuhkLGnFe4DtS9ZNVlCZeGcPL8UxBmYE0c3lP92LS9nYSCFhYTJ3pGKzayHUhoMCW3PEHFnKl_VBdXDtWnFnBhZTQe1Hp9SHC2SUfIdfEWy70jud3gRUodiWC8KR1iTyxDSi8hU69ipU2V2r9dU4UblUhN9oQe5Y88s0a6rUEK5qDug8oggaUeioNBStI5LOgW-Zus3-e9Dgu8opAnALYBOGmEw7YnkEKZHZ7XrerH2bEQKqFxVgXzYIWxPpOoBoxONHCfWhUkuQE7IhHz1byhwg0YR6Hq1V6uap34_UheKYdfHOiQHAxNW0te2AJpQUOtAwfFvxoTwopdvMKhkMvvYK8ds1d8BgQkCytKGaQq7VIn_0R8oUi-FFhypQhuMpHApcisqvGW_WM6Te3GTDwxuB_yvB6iRMYWmtSs69QVIpH3JW5b8U9Yw5pTlHLu_dB4gYbGg5TxvYjgSJFMZvSrvpR2JRqe6BdVwI4A0np5un10URaTHpvBvPJSmT1eUgVLpjIfUs9T7cvG5_rrRDxhocsHekGv4lY70S7kj5ybLP7K5x_a388S65hV2IL2gJcq-AK10AZeCplp7D-XPNwr7-8ECKe8OnSG_PKGmSzEcsr4biy6i24tcFBN_JKRTX_ArDatmFrqVLSBBI1Bx3hMSJ9OpPJ27nKmN197TKEL_6hJ2JhBncx3B1S7ptFRE6-7Iv1G-kYFC-wgxuDF84PZbP_sR8Ac7_M6KjqRcY3Ce_XSMr-2blPr2SKW2sim8zUdxENQnmdn_lw644cW-YGtMcNIaeTWD9il7QCDwoebFkevgmPdSAOQJxs5jnsHn9LXEWtv2gQjtUpjKXu-seoidtaD-z-JiK3-SwYlxq_7TK07_k-lKjNb6qjU5ee7-Rry6mVfYsEblYB1BOERFD2BmBLQynWLJGA-SFtwAQotSe2IakeFk9p7Hnvfe2xhOkj2C_Jp51kB1E2u48Zyas5rix06zW2SqLNWqv_t7A_NUx2RTjiRJHoHKxxoJBJ-J7DuSIp60ed53QrnR734NN31xqPiSbhlC8mt95CCGfQC1nFouZkJGAzsfHmOxiVEMs6UFbmhXmdRfSSaoi3MrLyVoW-9RTMkJ_o7keE-pgh1diArdloEe6iKXFAdlo0eYQYP0oTjOgNgf63YCyrGj-4xwttmTJejDzAo-3i5mAXlNCQVKFmAFNzDRXyjM7aVcJGWrUIX-E3EuFkzU_DbSlr7G1NVd2mA7DP5GVwLp5c541jkG_rZOkIrm3t2R6Ss6ONUbG0ysUrT2O3Q1AFZX8a0bODAr95p0dH5B7tE9MkhARhD4ZSZ7zNqwej1Bx1WmV6to3Gv0IECvQBYvCS3--RgT-mlqj8HWDVXN9EZBGsPF03Jw6_uHpN4UR8oGoRPrmfHdUSHELGi4bPrgVi7fPzAHDJ3WQr2Wlj_kankDqAGs8A69GEsDTqTo4f8TWm-AkZlEL6pclqVJkk1H146_yWxP7MHiE28eIwyUPOoYk3dQIJpzCpeLexc1VpytWsUTcJNUCV5auq3HrJJBXW1eTseNETniPlHagOLW24g-n3UXksXRCrsHEbxmrKb3QdjXsPcB_M0tAebebSjyvXNcIR21JIcCTkmFEoAQzkbVe6TMuP7cqvWHu4XL82rLNOmR1MGXhxLuBB6X-Omt0uEO1X4uPzaadSdqqyh2XwXqVTcW3RSPsjDTgPMUCI7e_DLNFnvOuJarufTku54tyEkRKr41JoUpcoNYj2ffkPcJ3HJ8eBROmmwSknPlmVaUNedKpdJCHvNS69rj7rj9xaCdPpG84l11FqpWZ0sHMIna1uKuD52d9sbrxLjhyJaF3uYHJHBYBDChN65hCXQIFsu2YHej1URFsNNhwI_00d0DFNwu36IhQt7xoSARvXXY0kDDZNZrSn_SGARdWu38HIUokcDiqFZE3pMBaEp0eTivHUEUaoM2IhTflhuGGFHcnMXzGFLZrcdLpN4E9W3sdWU36OjopPxpq89cpQHO-Vp7Y5BoEW195HXqgRyhRzSA8oqmeVjvZSlR3eWngs7hm9FOCDIB-xgIQT9Ri9eYB8DEQZP5vyjPQCXld9RAu66vo7vy34g8LqnJTcbU8bo7KTetfxMdPu70qOmcSgJh6A_YayHzPJYyWeQWEN9iJ5aqX2yYZ2Li7_44QUkF4h4ut7uHJYuASdzre4aTT6kz5GbJX_MbfoZYHPV9VNxP6dIIzbe2kxrq3m9qUvt24c_BNmu9FuS9dtTjbu2m9S4xMYGt0RB7XaZGnETDhFKTqceR75XDDZhk7j3O8zWtvilWu-ZCujKdY5H_CueUzSvsCPLXHiEzlLSQLHyHZdBXh3TW6iKWmuv74raqYRE5YZ23_25W4GNEe1Ly3B3YQoo2hmwYkC3bp4rsH7quKn5G8OPKYLRA2d6phka6SoY7eHTxWE5w63EwfYZnpM8gfrYmGXXvS3hIGFy6AcYwcD9JcG-9S9tseQFecW1w5dvgbfuslSu0MxCU2m8gEAFMQFbzq-ScikCR4O0DGeBLfu6RJ7m5upHDiv9txmj5A4v-iaN99GZYWh6D12LyB542r3ir0Q4lCZ0JslPumKuWAu4xqEzt8i62bvhUz8kKWEpT6J5SFdUOV7Kk9PBOL_DzA9eVd94MOkHhjls9CZ_y2S3im_ZqX5bn3r3-KAnNoyAbOI3mhvKFS66PoV5_2fV1nBnmvYCt0qq7Exi31KTQDpCFrGkB09FWkVW-zxbjWaXbWNq34pzuBOYU18_JXUI28qUlonu4waHDeaEeUTligYqWB3MEfow1WzoAW3IgIbLqbbwSnhFFAgGjdXrEEz3U_4D1G4RFQiFYvJ4o3te7hpqeLXEvAf2JeoCayuOB9R3O6dARCSGvWXRRBzkyrRPp_FNxag0XOF-v5SWsqVANKmRWmnH6btnmJ1G1dThsxq9YrjQvbvydj-mlF-scPUvLkyirWJI_fjKG0FVZHhPwnahidIat5_9zLHOrdxeuWeZmVsD6xUbE6mrvy0uppn8415N36bx8Xe0CbXLxx2IsgUfXj3C1Nz7xIiFo17oZ9z4ibkPS56patnUo2oac8exdWAbSVf8TvSTxK1EjC0ZYI5rIBNlU07emH8igApn7pcPXbaXcAhcD-v33MQrxS15rLl34RPmqleQgq-ga9cttQ8dQuoqBXaUKVOpExP93epILTPG3IhN3VsXU8gyXCVrDD92lIocK9z_9maBVlfgA5NEQA2G3U9gGkbg6RHBeKlHnobLoLhrXcZJStDLGrF60Ci4ZrUbrwS67l3A=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_08ad6c8ef0926038016b291bd2a25887d1ab44fa2bb07779cf",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9560,
+    "completion_tokens": 1144,
+    "total_tokens": 10704,
+    "cost": 0.0353385,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9557,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 9557
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0353385,
+      "upstream_inference_prompt_cost": 0.0238985,
+      "upstream_inference_completions_cost": 0.01144
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 175,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

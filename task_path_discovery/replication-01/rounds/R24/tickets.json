@@ -1,0 +1,24 @@
+[
+  {
+    "id": "H01",
+    "key": "6e9b6d08eca90fdbb989",
+    "app": "org.catrobat.paintroid",
+    "capability": "能将系统打开文件选择器交回的可读 PNG 载入可编辑画布。",
+    "question": "Paintroid 能否将选择器交回的 workspace/202211111111.png 载入可编辑画布？",
+    "check": "选中文件后，确认 Paintroid 实际显示与原图一致的内容，且变换工具可作用于已载入的画布；仅收到 URI 或显示缩略图不算通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "49164bb26713c0a8588b",
+    "app": "org.catrobat.paintroid",
+    "capability": "能对导入的 PNG 执行精确的整画布直角旋转，另存为 PNG 后不裁切、不缩放、不重采样，并保留原有透明度。",
+    "question": "Paintroid 2.14.0 能否将 202211111111.png 净顺时针旋转 90°，且保存后不丢失像素或透明度？",
+    "check": "实际旋转并另存为 PNG，重新打开后核对宽高互换、四边完整，并与原图顺时针旋转 90° 的参考结果逐像素比较，包括 Alpha。若原图不含透明区域，另用带透明和半透明像素的 PNG 验证透明度。整条路线仍需在成品落入 workspace 后通过 task_03_1 对 standard/STD.png 的 MAE 比对。",
+    "candidate_ids": [
+      "C01"
+    ]
+  }
+]

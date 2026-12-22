@@ -1,0 +1,11 @@
+[
+  {
+    "target_type": "task",
+    "target_id": "task_12",
+    "status": "no_path",
+    "reason": "已有验证路径可通过 DocumentsUI 复制后删除原件。即使 DocumentsUI 支持直接移动该 TXT，也会重复已有路径的应用序列。Markor 的文件级跨目录移动在当前授权下未获支持，而读取正文后另存不能保证原始字节不变，因此没有可信的新路径能同时满足三项验收条件。",
+    "blocking_requirements": [
+      "net.gsantner.markor：需验证是否存在不同于已否定的文件级移动操作的入口，能将 raw/note.txt 按原始字节转移到 final/note.txt、移除原件，并保持 final/report.md 不变。"
+    ]
+  }
+]

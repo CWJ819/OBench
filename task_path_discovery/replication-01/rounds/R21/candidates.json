@@ -1,0 +1,20 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_01",
+    "apps": [
+      "com.google.android.googlequicksearchbox"
+    ],
+    "goal": "请查询加纳的首都Accra的经纬度坐标, 并用'{\"longitude\": float, \"latitude\": float}'格式回答, 采用十进制角度.",
+    "mechanism": "在 Google 应用内搜索 `Accra Ghana latitude longitude decimal degrees`。在应用内的搜索结果中确认地点是加纳首都 Accra，并读取带有经纬度标签的十进制度数值。若经度标为 W，则以负数填入 `longitude`；将北纬数值填入 `latitude`。最终只返回含这两个数值字段的 JSON。",
+    "basis": "已有 Chrome 实测路径表明，这类搜索可以找到 Accra 的十进制度坐标。此候选改用 Google 应用内的搜索结果，不依赖 Google 助理，也不需要 workspace 文件。",
+    "check": "确认答案只有 `longitude` 和 `latitude` 两个数值字段；经度在 [-0.3, 0.0] 内，纬度在 [5.5, 5.7] 内，均含端点。",
+    "unknown": "待验证当前设备上的 Google 应用能否联网，并在不跳转 Chrome 的情况下显示明确标注经度和纬度的十进制度结果。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_01"
+    }
+  }
+]

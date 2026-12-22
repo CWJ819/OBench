@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797926560-SJLpfZS3494UpGEqleTU",
+  "object": "chat.completion",
+  "created": 1797926560,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"requirements\": [\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能从地址栏加载现场提供的自包含 data:text/html 工具页，并在离线状态下执行其内嵌脚本。\",\n      \"question\": \"初态没有预置脚本时，现场构造并粘贴本次 PNG 旋转工具页，Chrome 能否离线打开并运行它？\",\n      \"check\": \"断网后将现场构造的完整 data:text/html URL 粘贴到地址栏并打开，触发页面上的测试操作，确认出现由脚本生成的预期结果；仅显示页面或控件不算通过。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能在 Chrome 离线网页调起的系统文件选择器中选中 workspace 中的 PNG，并将其作为可读文件交回网页。\",\n      \"question\": \"从工具页的 PNG 文件选择控件进入 DocumentsUI 后，能否选中 workspace/202211111111.png 并将可读内容交回页面？\",\n      \"check\": \"从工具页调起 DocumentsUI，选中该 PNG 并返回；确认网页实际收到文件并能读取其字节和 PNG 签名，而不是只看到文件名或选中状态。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能在离线 data:text/html 页面中解码经文件控件交回的本地 PNG，并取得可绘制到 Canvas 的图像及其原始像素尺寸。\",\n      \"question\": \"工具页能否离线解码所选的 202211111111.png，并取得原图的像素宽高？\",\n      \"check\": \"对页面收到的文件执行图像解码，核对解码得到的宽高与原 PNG 一致，并确认解码后的图像可绘制到 Canvas，而不是只读取文件名或类型。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能在离线页面的透明 Canvas 上对解码后的 PNG 执行整图直角旋转，不裁切、不缩放。\",\n      \"question\": \"工具页能否将 202211111111.png 以 1:1 像素比例整图顺时针旋转 90°？\",\n      \"check\": \"实测旋转后的 Canvas 宽高与原图互换，核对像素位置符合顺时针 90° 映射，确认没有裁切或缩放。后续还须对实际下载并复制回 workspace 的成品按原有规则与 standard/STD.png 做 MAE 验收；Canvas 变换通过不代表最终验收通过。\",\n      \"fact_id\": null,\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能将透明 Canvas 编码为保留透明区域的 PNG。\",\n      \"question\": \"旋转后的透明 Canvas 能否编码成 PNG，并保留其中原有的透明区域（如有）？\",\n      \"check\": \"对旋转后的 Canvas 执行 PNG 编码并重新解码输出，确认格式为 PNG，且已有透明区域未被填成不透明背景；若原图不含透明区域，用带透明区域的测试 Canvas 单独核验此能力。\",\n      \"fact_id\": \"e01699e2aac2255ad3fb\",\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.android.chrome\",\n      \"capability\": \"能从离线 data:text/html 页面将 Canvas 生成的 PNG 以指定文件名下载到系统文件管理器可访问的下载目录。\",\n      \"question\": \"工具页能否把生成的 PNG 以 202211111111_rot90.png 为名下载到 Downloads？\",\n      \"check\": \"触发下载后，确认 Downloads 中实际出现名为 202211111111_rot90.png 的新文件，并能将其打开为 PNG，而不是只看到下载提示。\",\n      \"fact_id\": \"cce1cc9609f446ce049f\",\n      \"lead_id\": null\n    },\n    {\n      \"candidate_id\": \"C01\",\n      \"app\": \"com.google.android.documentsui\",\n      \"capability\": \"能将可访问的共享目录中的文件复制到 workspace。\",\n      \"question\": \"DocumentsUI 能否把 Downloads/202211111111_rot90.png 复制回 workspace 原目录，并保留 202211111111.png？\",\n      \"check\": \"执行复制后，确认 workspace 中新增的 202211111111_rot90.png 与下载件内容一致，且 workspace/202211111111.png 仍在原位、内容未变。\",\n      \"fact_id\": \"d704cc6893be9ba4cec9\",\n      \"lead_id\": null\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKi6jr4svg9sAExOpEV_xoOyj92pAmkuGbTTfaqrBkTHgqeAnpfDKsxikrN9Epc0Z_B36GGG9O3OUCZE1Y9_l_UJzn5o0-QeqMdwocuwvc-6FuH40Fht4KsTR0TwswqGRsnyUu5G_Whv7S8kmRVkXYAuZKz9qN1xjCFcIH3_Zp4-1QP9hKGYLeEcCInb_04hw-GA9arZOG_Pp9zXkdFZXd2tRzxLYQvieYs5DIiK4_yzJ-L2crl37VKzxlMksxy2RcoAy-t6q4ks-l7Xa1stVK4jFy1vNXohS0w56MIvne3lWYsc-aa8-TyAWydYlDfjXNyBMzwiietTU_oKBeGWTqieN-eJ9kY4W2GKHjYrlaucrQ25cmkU6QSrbP3HQlMDCTk8qdJQdTEpsURD-T-dChnupAT91244kur0vDwf9-PnB9n1YE-s4DlUhBjVGls7DnOlLc2tJNaOWO1Ux3zUdDzvcZmB0edHUNm6RowfH5drm0KarFEbQeX8vOLB2ZE1Y0GVYRqUTpzgoxE-vrycv1MxCJ2A9Xi0YO_jfZFjoTN9z7grFUWDi523JxgGrqwMdesE9CDAxwslgIWe_1R4OfYonpB_BPHJ9BSICg8Q12fIAnGauJQFg9z30OQ1f4JAiDf2xN9lKhXiIFY1yCe98XMh0qsJOjb93T34t43zDbHgcTaLYwiq5XNp_XwsaqY_RiQP4rgjvmj00G9fkn-5MWUXaIuhWP4Vurp7mRMhWeUMZ5RXjHjlo0YkTFPaVjIJ5RnhzSlZg-mWrJKJ_1DedrYGYSwS0iSjcneid4crIwtT8kwOLjmxFCSt4JueDjl8Okcrm1pTtMsE8QfgdLya5upngSAG9KnS65BZ7fwN6fpfBwBIEipU5Ii8hcCWygNVxwgcD7ymAOYL4z4SVELNxQTMvV7SR7sGtyiEKxkW144nZeKbI0CieDAgiM8NnkrIFjO22iDQqiwIio4dUR1m4QjvXxxRc6ht5g5UKXXYPr-6zLeBrPAkz6uSODa7dy8xaCaC3pdi5tdMGASbHUS27yC422LQi77KhzS7xk50hemqYRRqHEiEuApUCdpQ7k6b0PhJFx70SwZ7cjvd4-wh56NejyYDJTppSbWRJ9OBG9H4gyhX0O6Ehzqygt5ar1mhLAwXETz7x2AyV5Bme7of3F5z1jae-Nhj8p5PxO2gAT44MjrFPOccgDHGVxJoRNrs_Q_9Ma-W3TXjiSlUOex8Y1nSBzp78a9xv4AKC81RrsrsVwpohVK_tI2U9IIB92hhlQwEa_fTt8zJtlY1HcmkHOeaZN_POfy13_0WzeV1GFCK0WSMnIEYFobq6yDJY6CE5BdYf4bEfuqawXMUhx-x09X-47PhPnxjBV0XrxOZgdFjtCv0WhRbRJYDW-kE8gXW12GTDCtsZT1lW0zHj2nHjWwbQ4-DZair31jgTR6qc9af7AyXV7oqi4MKCY9vssLz6KdLQH9DwU0qRVVQQjRlyYh-QTqB4NPuCE4Ls8pXGxmdWLjPSlMj4xKuOAG8D3_WUQCb1bZRNKrrIcNGXJjamzE6gS_LX_a9FPCSFq44kCwPrbTTv_fn1Kl2yXlCPJkbp3Nj3570OzPUsjXMEQeowWINMEOuS-renH58bjHEFsIsNJvCw2s1JQBLzrCcr2gm-WyGQKoB5nK0Cc4OYPbyzOkAfToAkSoLf0jvUUk-jF4iZ-LO9n3VH-xDy0v-8oQ2hOAWVC90UhRl6FwfXthb3zwlZdn35vYn3NbOMOL0My1gBP_9caJzVNE4LdR6hgeKLW8YLOz1C2-V20Aa8iU5bPUyzZ8Pi7PRsT_sHi0LB0N9j8g7hHiA9bTvKlZ3PwxJaApgKCtBZMTmJjTy6ZoEVsdr1eicC9QbaUOIOdP6yRUswMXLeFBtf_9U_yFc4pbHbG_sfdao02rQkEVJvRzEnrKIqHoItE2cWS_mftijwNOss3CCnMQGSG6y23QsquoyyKiU3u0C8Rnw2ny8cJvFUK_uz0Ib93dmJqjXSMQTjfSShfH4uptLZxOZUpdUWaCvK8lk4myaDbTwDhDpgL7HdL3PQgeEAGxHBq3eKl1UpRQ9Mqb9N8ToJiDs7781u0DWrkJKPZ1C5Rgi2cyPNnis6g3Oqmy-dzmGH2hR6qQ_07YhltoP505CKqnC7w77x8jTFzdSXxOmq4m8vdQrO1_9ztA9WpM3ffMfhAaI6I0EApChCKXKbxZgwTK4x-5kIZCwkSuDOL473deF_jKWmVYGKkkypKdyaci4qaEOTcCvUwCN6PNV-KD8iZUCbNSRn7fo8mFGY7hsy8qpuZPbtVzDUCr3_CMA2yWk2sHCGxRtVZTYuYj9bVr7F0ybmowCD4ouUxrqP9vgBXzDdccdjaQEXP4zHU0SgOViSvQSk5xVtK64t0LxQUh_AFchp5J0-QQNvQq6CAfDrJ0Zqka5gkq7AYYQFdqddzJCc-7cdDREaCxJ_nFN0eTzqUmBeC9UlFHlMyEv_FTJc56EhHiUNO7dtjqgQp_bsydZmRpz3vZEYWlsWHpq2u19FYIQHMwfGxkTQpD-Hbf3boDhrr_TvkyOEZrLUcm8zBgcXTb8WlT2uGGCUF1-ATyum-6QppoG15_beZdOHg4skKOicQPe621I1ItJW8O8XPdV4JTQhKuDqet9qeb6P26lOYGcoh3YAYGB-kZCVwm6sJLSM9vI3msc8HOn2lFOd9_iStfea-q9LOKegEJ80h6edadb_Holat2kc9dX6RXDUCqRvvGgKM0BQbvXTyJebW5s0Im2ciEXsAc-JFSkoYPtXfJPo2CR66K5CtEZM2YnpcloRDZ_y9y56qpN3FMOQAR1d6vKVHR4XnqEAwElN-F5BQ4G2mH1gfV-XQ5y-LPW8Lrxbt0pIHW7RhDkrJ1bGhI0L51Ir24AFgrkCDrA8uINkE_gBN2mAEM5krAV-fdmx0SoQSCz5r_Z974wNAp21cYJizlnbaM8dsJhH_8ZBaOFr_hw7aUUiwk_pLOpE03FJ5ywm9IUXKqIeRP1_EkyKrQa5e0yGvqVRCagBpx0KFSLEY7gKdvMGii_eMU-PoE0pFaqRaA6uxUgA1g0Hc_CTKYQaOtX99qcmVQXCxckH4HFidsGFToexORJXk0PoEMJJi27YRoqqd-4uzin7D6GaA7Fd_VDiombjmZttdrHuqw3XtIf9gDeFTsFCIoucxQuUmmjsAbWCYQl-Aq_tO1nt4Ff5ayZJk2vT03EnYJ36Bs0cVykTeO3iGPe9DPFj0uAIN8hDGqNDrvJ9nqkLzE-CRgWbIIlbjE5YznfYHS17hhQ329mAgnXw2jmcbZ5fe_XIfsB3dtMCwG9mE2GSADtR9EVQJrjJPGF_9YHHQbjj_ScqZOai62gGuA3QTth3EvaVwRHBD2_K_edjKAoQakaCwLWqaAwxCW_fSsQCtnJ7ibYyAja8Eneu7YiBXFs6QVGkza2SH0hehCyDm5_7BHq3i252gstGEB4TkfBFnbgqfZ14pDU4snk3ttsMG3x_WvVqs4gT8asEC6a3nqIqdsj44UePNnWx7oLXHwgSSob2o7JigDgnhhAm09Sp5K3ew2q-zJc5px42x7zsloDpQgjAJfHB-Y1bZkGJs8rAxw75MSx23C4J_SfdoTVanAYbFdLfFwCpjZRxUHhLKcSs3w==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_02f2f577e8d80d54016b2a2ea12ad487d1abf27a94969e9a83",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15865,
+    "completion_tokens": 1248,
+    "total_tokens": 17113,
+    "cost": 0.052141,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 15862,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 15862
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.052141,
+      "upstream_inference_prompt_cost": 0.039661,
+      "upstream_inference_completions_cost": 0.01248
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 75,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将workspace中的图片202211111111.png顺时针旋转90度并保存在原目录.",
+    "mechanism": "在 Chrome 地址栏粘贴现场构造的自包含离线 data:text/html 工具页。用页面的 PNG 文件选择控件调起 DocumentsUI，选取 workspace/202211111111.png。页面解码原图后创建宽高互换的透明 Canvas，以 1:1 比例将整图顺时针旋转 90°，不裁切、不缩放。将 Canvas 编码并下载为 202211111111_rot90.png，再用 DocumentsUI 将成品从 Downloads 复制回 workspace 原目录，不覆盖原图。",
+    "basis": "R02/H09 已确认 Chrome 可从离线页面下载 Canvas 生成的 PNG；R14/H02 已确认 Canvas 可输出保留透明区域的 PNG；R02/H02 已确认 DocumentsUI 可将共享目录中的文件复制到 workspace。这条路线使用浏览器 Canvas 生成成品，不复用已验证的图库或 Paintroid 编辑链。",
+    "check": "确认 workspace 中存在新生成的 202211111111_rot90.png，宽高与原图互换，整图净顺时针旋转 90°，原件未被覆盖；以标准图 standard/STD.png 执行原有 MAE 验收。",
+    "unknown": "需现场提供并加载自包含工具页，初态不假定已有脚本；还需验证该版本 Chrome 能经图片文件选择控件取得 workspace PNG 的可读内容。已有 TXT 和 MP4 的选取失败记录不能证明 PNG 可读。最终还需实测浏览器解码与 Canvas 重编码后的像素差异是否满足 MAE 验收。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_03"
+    }
+  }
+]

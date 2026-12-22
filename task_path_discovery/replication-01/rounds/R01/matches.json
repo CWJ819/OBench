@@ -1,16 +1,22 @@
 [
   {
     "candidate_id": "C01",
+    "goal": "查到加纳首都 Accra 的经纬度后，在 Joplin 里保存一条旅行备忘，方便以后查看。",
+    "mechanism": "用 Chrome 查询 Accra 的十进制度坐标，再在 Joplin 新建标题为“Accra 旅行备忘”的笔记，正文分别标注经度和纬度，保存后重新打开查看。",
     "task_id": null,
     "reason": "初始没有同名笔记，验收要求新建一条可重新打开的指定标题备忘。task_01 只验收回答中的坐标，task_24 要求向 CSV 添加记录，task_29 要求生成图片卡片，交付物均不等价。"
   },
   {
     "candidate_id": "C02",
+    "goal": "在地图上量一下加纳 Accra 市中心到 Tema 市中心的直线距离，用公里给出约数。",
+    "mechanism": "在 Google 地图里定位两个城市的市名标记，记下 Tema 市中心的位置。回到 Accra 市中心，在市名标记附近长按落针，打开测量距离功能，将测量终点移到 Tema 市中心，读取公里数。",
     "task_id": null,
     "reason": "要求测量 Accra 与 Tema 两个市中心之间的直线距离，并用与地图读数一致的公里约数作答。题库中的相关任务只查询或记录 Accra 的单点坐标。"
   },
   {
     "candidate_id": "C03",
+    "goal": "查一下加纳 Accra 和多哥 Lomé 的经度，告诉我哪座首都更靠东。",
+    "mechanism": "在 Chrome 分别查找两座首都的十进制度经度，把西经写成负数、东经写成正数，再比较两个数值，较大的经度对应更靠东的城市。",
     "task_id": null,
     "reason": "要求列出 Accra 和 Lomé 两座首都带符号的十进制度经度，并判断哪座更靠东；task_01 仅要求返回 Accra 的经纬度，不验收第二座城市的经度或比较结论。"
   }

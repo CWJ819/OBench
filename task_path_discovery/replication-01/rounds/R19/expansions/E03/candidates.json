@@ -1,0 +1,20 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_15",
+    "apps": [
+      "com.simplemobiletools.gallery.pro"
+    ],
+    "goal": "将workspace中的图片202211111111.png的像素分辨率的长和宽都降为原先的1/2, 并保存在原目录",
+    "mechanism": "直接在 Simple Gallery 的图库中打开 workspace/202211111111.png，不通过系统文件管理器交接。查看原图像素宽高，在编辑器中选择整图缩放，将宽和高各设为原值的一半，遇到半像素时取整，不裁剪画面。使用图库的原目录保存功能，将结果保存为 workspace 中的 PNG 副本。",
+    "basis": "已确认 Simple Gallery 能从图库内找到并打开 workspace 原图，也能对从系统文件浏览器传入的 PNG 按指定宽高整图缩放。驱动本次搜索的能力用于将缩放结果直接保存到原图所在的 workspace，无需另行移动文件。此路线的入口是图库本身，不同于已验证的系统文件管理器交接路线。",
+    "check": "重新打开 workspace 中保存的 PNG，核对像素宽高分别为参考原图的一半（半像素取整），确认完整画面未被裁剪，且成品与原图有别。",
+    "unknown": "待验证从图库内直接打开该 PNG 时，编辑器是否同样提供按像素指定宽高的整图缩放，以及保存时是否可在原目录另存 PNG 副本。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "bfa032634cf7e7cd7625"
+    }
+  }
+]

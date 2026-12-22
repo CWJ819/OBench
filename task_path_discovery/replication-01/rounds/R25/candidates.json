@@ -1,0 +1,21 @@
+[
+  {
+    "id": "C01",
+    "status": "rejected",
+    "type": "path_expansion",
+    "seed_id": "task_03",
+    "apps": [
+      "com.android.chrome",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将workspace中的图片202211111111.png顺时针旋转90度并保存在原目录.",
+    "mechanism": "在 Chrome 中打开为本任务现场编写的离线 data:text/html 页面，不依赖预装脚本或网页服务。用页面的 PNG 文件选择控件选取 workspace/202211111111.png。按原图像素宽高解码，将输出 Canvas 的宽高设为原图的高和宽，使用整数平移与顺时针 90° 变换按原尺寸绘制，不裁切、不缩放、不填充背景。将 Canvas 下载为 202211111111_rot90.png，再用 DocumentsUI 将下载成品复制到 workspace 原目录，保留原图。",
+    "basis": "R02/H09 已确认 Chrome 能从离线 data:text/html 页面下载指定名称的 Canvas PNG；R14/H02 已确认该导出方式能保留透明区域；R02/H02 已确认 DocumentsUI 能将共享目录文件复制到 workspace。这条路径以浏览器 Canvas 生成成品，不重复现有图库或 Paintroid 路径。",
+    "check": "确认 workspace 中的 202211111111_rot90.png 可打开，宽高与原图互换、内容净顺时针旋转 90°，且原图仍在。最终以 task_03_1 对新增 PNG 与 standard/STD.png 执行 MAE 验收。",
+    "unknown": "尚未验证此版本 Chrome 的图片选择入口能否访问 workspace，并将该 PNG 作为可读文件交回离线页面。已知 TXT 和 MP4 的选择流程验证失败，不能据此确认 PNG 可用。还需验证此原图经 Canvas 解码与重新编码后能通过 MAE；视觉方向正确不等于验收通过。",
+    "origin": {
+      "mode": "task-to-path",
+      "task_id": "task_03"
+    }
+  }
+]

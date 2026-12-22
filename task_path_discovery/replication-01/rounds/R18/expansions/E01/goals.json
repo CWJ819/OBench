@@ -1,0 +1,72 @@
+[
+  {
+    "goal_id": "G01",
+    "seed_id": "task_01",
+    "goal": "为第一次到阿克拉的旅客估算从科托卡国际机场到独立广场的驾车时间，方便安排抵达当天的行程。",
+    "rationale": "城市坐标只能说明阿克拉在哪里，不能回答抵达机场后应给进城预留多久。",
+    "initial_state": "已知起点为科托卡国际机场的旅客航站楼，终点为阿克拉独立广场；未指定出发时间，也没有现成路线。",
+    "success_criteria": [
+      "给出一条连接指定起终点的驾车路线，注明主要道路、总里程和预计用时。",
+      "注明路线数据来源，并说明用时是否考虑实时路况；如考虑实时路况，注明查询时间。"
+    ],
+    "task_match": {
+      "goal_id": "G01",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "已有阿克拉相关任务查询的是城市经纬度；本目标要求确定两个指定地点之间的驾车路线，并给出道路、里程和预计用时，不是更换坐标查询地点或输出格式。"
+    },
+    "route_outcome": {
+      "target_type": "goal",
+      "target_id": "G01",
+      "status": "route_proposed"
+    }
+  },
+  {
+    "goal_id": "G02",
+    "seed_id": "task_01",
+    "goal": "确认阿克拉时间 2026 年 9 月 15 日下午 3 点对应的北京时间，方便两地参会者安排会议。",
+    "rationale": "跨地协调需要的是可直接写入日历的当地时间，而不是城市的地理坐标。",
+    "initial_state": "主办方只提供了阿克拉当地的会议日期和开始时间，尚未换算为北京时间。",
+    "success_criteria": [
+      "给出北京时间 2026 年 9 月 15 日 23:00。",
+      "注明会议当日阿克拉为 UTC+0、北京为 UTC+8，以便参会者核对换算。"
+    ],
+    "task_match": {
+      "goal_id": "G02",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "本目标要按会议当日的时区偏移，将已知的阿克拉当地时间换算为北京时间；这不同于读取照片拍摄时间，也不是为驾车估时更换时间参数。"
+    },
+    "route_outcome": {
+      "target_type": "goal",
+      "target_id": "G02",
+      "status": "route_proposed"
+    }
+  },
+  {
+    "goal_id": "G03",
+    "seed_id": "task_01",
+    "goal": "为在阿克拉游览加纳国家博物馆的旅客确认常规开放安排和成人门票价格。",
+    "rationale": "旅客知道博物馆所在城市后，仍需判断哪天能参观以及应预留多少门票预算。",
+    "initial_state": "旅客已选定加纳国家博物馆，但尚未确定参观日期，也没有开放时间或票价信息。",
+    "success_criteria": [
+      "列出有来源支持的常规开放日、每日开放时段和闭馆日；如有明确的节假日例外，单独说明。",
+      "给出有来源支持的成人票价及币种；如游客类别对应不同价格，分别列明。若无法核实当前票价，明确标记为未确认，不把历史票价当作现价。",
+      "注明信息来源和查询日期。"
+    ],
+    "task_match": {
+      "goal_id": "G03",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "本目标要核实指定博物馆的常规开放安排和现行成人票价。虽然同样涉及阿克拉，但并非在坐标查询、驾车路线或时区换算任务中更换地点，而是要查证不同类型的参观信息。"
+    },
+    "route_outcome": {
+      "target_type": "goal",
+      "target_id": "G03",
+      "status": "route_proposed"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "H01",
+    "key": "cbac0f747282f7978848",
+    "app": "com.google.android.googlequicksearchbox",
+    "capability": "能提交文本查询并在应用内加载联网搜索结果，无需调用 Google 助理或跳转外部浏览器。",
+    "question": "当前设备上的 Google 应用能否在不调用 Google 助理、不跳转 Chrome 的情况下，加载 `Accra Ghana latitude longitude decimal degrees` 的搜索结果？",
+    "check": "在 Google 应用内输入并提交查询，确认应用内实际加载了与查询相关的联网结果；仅看到搜索框、联想词或加载提示不算通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "3dcccd32ae57815e57d4",
+    "app": "com.google.android.googlequicksearchbox",
+    "capability": "能在应用内搜索结果中显示可辨认目标地点、明确区分经度和纬度的十进制度坐标，无需打开外部浏览器。",
+    "question": "Google 应用内的搜索结果是否明确指向加纳首都 Accra，并显示带有经度和纬度标签的十进制度坐标？",
+    "check": "在应用内核对结果所指地点是加纳首都 Accra，记录两个坐标原值、经纬度标签和方向。确认原值为十进制度，且按方向换算符号后，经度在 [-0.3, 0.0]、纬度在 [5.5, 5.7] 内（均含端点）。仅显示外部链接、度分秒坐标或无法区分经纬度的数值不算通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  }
+]

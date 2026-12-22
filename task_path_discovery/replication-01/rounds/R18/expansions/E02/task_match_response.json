@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797856238-Y39uPNDEv0fRYHtdI31T",
+  "object": "chat.completion",
+  "created": 1797856238,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"decisions\": [\n    {\n      \"goal_id\": \"G01\",\n      \"relation\": \"near_variant\",\n      \"matched_task_id\": \"task_20\",\n      \"matched_goal_id\": null,\n      \"reason\": \"两者都是将单张 PNG 转为清晰的 PDF 并保存到原目录。收货单及其签名、手写日期是源图内容；单页、完整无变形和保留原图是同一转换模板内的要求，不涉及额外的内容编辑。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6710,
+    "completion_tokens": 124,
+    "total_tokens": 6834,
+    "cost": 0.0180135,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 6707,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 6707
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0180135,
+      "upstream_inference_prompt_cost": 0.0167735,
+      "upstream_inference_completions_cost": 0.00124
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

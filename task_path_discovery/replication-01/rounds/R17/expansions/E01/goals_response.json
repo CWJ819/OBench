@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797855560-Ltc9lglaPjvgx87Qo46I",
+  "object": "chat.completion",
+  "created": 1797855560,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"tasks\": [\n    {\n      \"seed_id\": \"task_31\",\n      \"goal\": \"将纯文本会议纪要整理成供参会者离线查阅的 HTML 页面，保留原文和段落顺序，并提供可跳转到各节的目录。\",\n      \"initial_state\": {\n        \"workspace_files\": [\"raw/meeting.txt\"],\n        \"source_content\": \"纪要包含“会议议程”“讨论结论”“后续行动”三个小节，每节均有正文。\",\n        \"output_state\": \"final 中没有该纪要的网页版。\"\n      },\n      \"success_criteria\": [\n        \"final 中存在可离线打开的 HTML 文件，完整保留三个小节的标题、正文和顺序。\",\n        \"页面顶部的目录包含三个小节的链接，每个链接都能跳转到对应的节标题，无需联网。\",\n        \"raw/meeting.txt 的内容不变。\"\n      ],\n      \"rationale\": \"参会者需要直接定位结论和行动项。单纯转换格式不会提供可跳转的目录。\"\n    },\n    {\n      \"seed_id\": \"task_31\",\n      \"goal\": \"为对外分享制作一份纯文本活动通知的公开版 PDF，将内部值班手机号替换为“[内部号码已省略]”，并保留未经修改的原稿。\",\n      \"initial_state\": {\n        \"workspace_files\": [\"raw/event_notice.txt\"],\n        \"source_content\": \"通知包含活动时间、地点、公开咨询邮箱和一处明确标注为内部使用的值班手机号。\",\n        \"output_state\": \"final 中没有该通知的公开版。\"\n      },\n      \"success_criteria\": [\n        \"final 中存在可提取正文的公开版 PDF，原手机号在正文中的位置显示为“[内部号码已省略]”，其余正文不变。\",\n        \"原手机号既不在 PDF 的可见页面中，也不在其可提取文本、注释、附件或文档元数据中。\",\n        \"raw/event_notice.txt 的内容不变。\"\n      ],\n      \"rationale\": \"对外分享时仍需提供活动信息和公开联系渠道，但不能泄露内部值班号码；直接转换原稿无法满足这一要求。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKRlLiW8_yb5KD8X2XF34h-jLC7Umj-VVAXNHTqlsuW9XRSSMrzBuFXLM1XcdymZ9_GK9chqAxbKY7NFyhBS-7yc5NO6N6hq1JNErUyMZmj5uyu-jFjFQ4ziet_26pEMq1uykRivOLfDz6oeeF5lFiq00WQCU9LknO3tPVAzvDQkEw0AvU3tRbYR1yzTcw-mBisq8_h4PZCtdlkzF9jqE3Tha9uvnqncHgNmwYqIZs2Glm_CTHKbJx5DLIZ8YIxVeTwQzSifLtnrO-Du-5hprt1pSSK_rofRYeFTdwTI1pxzwE3zMoFI5u52UE5In-m_qNLc77znYjMUi9pflUv2eSlkT2X7GRGEtYgmVFKI7YpQRFRuPHydSfyA-aJk-LnCWN4mylvHOq2c4x4I3CcHKjM2S_yfOSJdpS4JvGl6JWYAQar_nXTcPrFJTZctNCsGB2IIeKgp6dKYAAHPLfsdy2-7twIwYX1uSastTIc7wAe1utFD4H7cYBZmcHq5kgzuCY3z0sTnNeOnJtgRlEC_Joxansmd7FvUVTQXMw3TDmiA6S77n7UVbicGvPmjFrCffMPNET7LxYDmFlTiBY2uloMjnfx8nDkI2c4O3w2hNAIsVFHzFQeiJ8KQSxiQz2ZZAGBXdhrGzPKEfzAILeLXG-7vDdJT82q61Hkp8fpozuL3s317dR4Bm_k8uHcpadc-gVRPOEvTM4pgWCMVK0hfr3LhuLOM_5OqpSNVShfK6ueafge-UlDSmjyZW6KK_rsPtzwltIQYwHEW8KlDXttNGvPiMEBR8uO5i3y0UIcATNEkBXj-FMogV8VEuHfwUILV_-UuOXXaLb1Bw6nGMy7SGz-P7-UdrQmhGnFrgmQorlUm-3lGf9vzrxpBu5pFb29QgQ9TGX4d7oaSXCfbc_RWdl7bWVPCsl7QgD9cYQps8scZB9Ij78G_Du8SP78j2nlhiR9j0XNVus8ZJzjVh7eyw8hiuebO9vUUcvAPZhJvuC_PliFWh7gULmOrAEO7up-TYm4nlrk3nLzc6kVgLVmJokBulOf5oQcC51af4b_fw6XBOO6DAmJkqrdp7r-ipWRGGnf08MWTD15MpthnRdac6PN9KCENnn0mGcifwGpoqGLL9ps39HILmhxbZ7hgvb8SeL9l4p5c0M1JPbm4ixbqWmyb-Vrhls36TTZWe1BpSFX6jw0lBLsN8N40i0Sn0zdwKAW2nG8E3QThrr9wHhAUrsOsBCYZHLGhWGxMgQR8jZ0DNmq4CcNDEifQ_BC85NZd2zAvPunAh9b7UuFIHGZj-v4c8S9BmjjDhErsbwrc9jADIFDQLZJO2nC4zUNoSxt3MgiP3_4xg8EP2ZbYWsxaES9Y3CTTCZbBix8jM44pZdqIjJWTacnl5ljeHiF7f8W6_MqrWXY8zclvVD3a5OyZJmKJxJQi_mSsm7hc3xsi02TsGAg1QepYiWgIBLIVALXTuxF36ARrfkwvKzWeU8nzhuIFKl6tIsy1qfWoBoSHPrZAqxzdsODlxlN2M2bSZ-O6UowOzLIO4VZNLEpRBZqDb-_-IgJ4aCmSi_iESPPYgewlumLyg10f5X29wzoomOBALgseoAJXnzBfDV8Mp10CAFWKhQpjsp7p2nLPF5DdA5ZVLFz2St3uYUuDjMpxrTBpcXxnfYd0LqgKBWOf6o-l9WyTmmrlHM_PsgPhL7ZbO9AeH_H7oqWJ2nP0k1tv_MGOJUgLEgQPB6XduONpvDKl5g0HRQy_lIp1YslD0Afk4MSG9i-0itBfU_vv_eUFbkt1KCsnIs_y1pvYICQi9UXII0ZWG6KzRjsOehwx0E77ot7H27zS2eqVIR_Kc7RYgipgeMCI_TgRH1gnvlX-PaG_aIuzG7V2CbNbhuRyyiGP5ZL-1uZb8Z9HwE-iH1hu5PWgPvdF0Zw25mQ_xrV-lzV4APDB6ogybVQ0iconHHJXR0bY76nnVe-gnsX3OzKywc920SCijXn9lwP6r7Czs7einPnQMViUF9teyhYof4C85xb9LA0jCaag89edtsTS5N0BuI1pTe4YDT0bPj1Hj-VXUqFgxqSDV1JG0RjMdMoIyKgWoB85AUQIEgAl_YFNW5ZiR4HRAT4V2Alqjxx8ZZx5uo1WBCQ0BNDOlrjsfG_TFQUvzsnr5RDE8d4jKCLGqZke5Zg7EdoL4oj4_k3mtq_y-RsUmFZRXxA4mgd0ypmNaii5aBn_UoYPkzOiK3kh6IBZ5Tur4GbX6NM82FAKXd2L9i6n63V6He95kYQlxsdDe8Jj45Pb4gm4N4zfO0R464PjFrY6YQdAc5e346Q1OHxWpSSlCpPqAEdBeCz0M93uekJ3QBp5xhHe3AgzQHoo2JbkEDgqsOwUNrWS_Vj-RmylC4pMaGyGoLBObTWnKdOPmWuZOWkisnoilpelZlgrf4mFacLk8CTgsOHWebsBfvnven5JKjnccVDolsMLw71GPOBX010bAn8coSfTdFUOlfbbCriU8FsUEhhfa-JPwcrUwtokwgV2YXUJN5z3OVGVgyHLbTE95sFaohM6t3zCIA2E7_DEKOGOEeHHWuuYePMQvq0HH2Zi2vfJHDDnfejPIkTWaZGxzfCn1h-_YQNeP6XNvQAr50olebJ15WT5XH_ptohA8x0D6WTDPRJKPlLQj-3IVIQrBIeEpuB2R_lAftSvFBEouVknM00v734Ht8VC959kP-hoi65u8shpwwbKOr0I0YIQVsTIaiibhaAnuiNh8rlUQIxzPUVhkqVhImuwwKI8tCa20jhR4e0YxdWEzH4ErRlPpVRU8YkU8INXdjelRFS76V1oGBNClzX0tZb0mu0d1nPDnrKIekwKQt_dzYH8zD6PYtVvFI70bfrdtfssFahMiWuwdbIuB76ELpsktNr6AT1yuLAHKrA6nIxM1ZaB262sS5WMai5C0844gJJ3aS9p_D6mashiFxSFpffNnPVWxotHuBUDdziZbR-SVsuR8AjmISZ8W8w63hA3KjnoN6SieLOXQeOH-9o5gItqb9WIHdsxxWGrm1EigY_3cXf36ZON67j_kY-FMhhDFRnvs4yyUNCYl441oU5uftImP56bpZAQq4QVWsqB8HFxZvjEo7cYlHgI3VwLURxwSJCjiPWVfj7bn--s_iH0hmZsH9q4XRDXWCaoezih0mnfPXE1ncKhXR2fWvVzKo0qOdkwI2F7uXL1B9R_ZND5KnYbqjQusWruOGoxNjyca6W3ZILMSugseqH1k6jL1z2R5alB7TgPD4EP0d6emsgj2hfYGrGWaMrje17KCJa9CMzHlHxMM2C7p3hVsSHObq_19-qVxvveBDRdoCSAgOPafW8N1oCJtNMWOsK8C_ogU2qmQOBA0NdDHNYULIuCf6Wzy8tyyw28lSRsQW5jsb1fBo4KqsHMJjCnZ0nsaTTNKXjUN0pbDqeV606TYro1Oqk_lK3-z_YzK_rFc3oGGV7rv2BXDU0LMwaMK3qnh2tXM0LtHPj89KbzyNrQ7sz-P1UgNYFH5ou-sb3JkV37A_0IJyrg91bPtP2OOV7ned6Aoc2_Cy0mUeqmf6gxSM6eLytUGDwKkrq_k8QF4j-HZrtHVcul3oqM8y2zrJUTN2vwLKx_rwKl88-eFbBiBb5_-ojKPaO-f4TmY.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0ccd1c193ad4cf60016b2919497b1487d18dae93841d66d680",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2431,
+    "completion_tokens": 573,
+    "total_tokens": 3004,
+    "cost": 0.011806,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2428,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2428
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.011806,
+      "upstream_inference_prompt_cost": 0.006076,
+      "upstream_inference_completions_cost": 0.00573
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 72,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

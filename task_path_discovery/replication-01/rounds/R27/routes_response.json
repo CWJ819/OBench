@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797927367-sTJ0ZqayMSFibaXWNtPA",
+  "object": "chat.completion",
+  "created": 1797927367,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [],\n  \"no_path\": [\n    {\n      \"seed_id\": \"task_08\",\n      \"reason\": \"已验证的系统设置路径可以开启全局深色主题，但未找到仅使用清单内应用、且与该路径实质不同的完整路线。快捷设置面板不属于清单内的应用；应用自身的深色外观也不满足系统 dark_mode=true 的验收条件。\",\n      \"blocking_requirements\": []\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKjHLMLdhvqmLekVLx1qlgcC8BVPfARTkjVXvQNQCWj0HBXzRsLl6eDbtPhjVOo-kMKaxRRoMNxSyVPPCMqOD57GPXDwxaj8HpWIcGci0sAFZqtJKDMB_N__TUj6oczxY0i_4hZgRbvp4-wEjHnc4luNrOiq6AN4dphu52jY9rwVMKCZWiOLIM3Rn4Rrw3BOvjTebkXtthHa4yyldBQvqN0YO7Clv0tu0LCXhpdU4ndcGrmoiKCxZjrvLuJEg96klMdYRRODO-SY9e9aEBqqInUxotGKmIDwvNHzZ12gAU3w2JQzO9jBn7ljZ996C1H5f8Dow3caW2nSWdvPfDT_hRtb9OR2AT0RFOcYfLHsxY6v0FiX1PMCK_5Xlvx20wVYyl5AUdrBR6nVYR5CErfSrpo0VjcSoRu0wSoEsSuxu-Hdgg9_lxu-31SYcQVOt5RWEHbIYq9N8mNQ9Y3l3sVytgEYUZ4KWa_n7W_gjtA_BcRSaXNwHw98hs0MfrS9Aw7W9sf207rN4VO8lLH_PuohZedV7Vn1sk3JqC5378WbLK5g3qoGsViqGfjBfKcUIzkRlAiMkFHhy2be7FzGbeUqpXbt9PsACuEBUPazpma5Jo-6Cy9IE3rgC4axBXkF-GHrt4W0u8GVMaL-HRJnmYVKiG0n_P697O8-eIDWMd9xsCszxpe9riMcPRsxJ3e2FEjDD56uSH7LiLjcgvTUx1ZzOs5duqi8iiyU7ez1MlcaVlYUKiSMFcHZXR2Twf5gpCJoo46EqQ-zCm-rLgt2cV_Nl1QPr2pMkJSkCQ8DtAwHFB3GHMVWiMxXh00PYiqATYyOY83G8Zp7qPaVBoR9PSy3BM4zCJwkX9pLEYN-Sx7Djz7zJr4QaWucN2UO-ZVAg_9sG0NC_UPoaxMYz0OBKgiLF9cgZB7jdShrkE--fhfg4gkNlrIrhuJIViJ3770toMIJ00vzfcy5q_z6nX23rKx-hXPnGlwTM5T_nMTxESND1nxRuPjN7Whom61b7us0NESA6r7YKMv_PZ1ffpMDyad0gOZhsOhqeuod-yvPvWrdkpRTFT3YvlYcD712o8kLZG_VHUHA4qHzOGT5SMCCIxNK-gFeWpVvkWZvN8Ab-71bQSZyYKnqbFCw7U1u-47OoXN9IHP8sGBC3pRmEQe3PKXrte23ERDIynWe2_DRQQCA7L4s8bQnzJpagjetBt0znVAQvy2PBbdiMpEYB93EGs97sqJvuRpGrGwyB_dlckfiZmvUm33-k91zJTF98Y00RR_YaBb03WWHUORqhkKMzwIiiZb4XbOppzoPuqMwvYiiJu_8omjgSbFMV02hWqxnhFs2bt_bJef3M07wG9kmyGvF0BjM5tFarv45j1rt_gOgrTsMjBIReGuS-nh4wAx5lNfuqrSHEBm-mpkBVdGzk6V1JJurNTqnWg8Mf2GklEXrSc6d2mufNy6GmeBksZXJtb6vIF4JFcy26HHNjfN1F8py2XgSm9H2HiHUuxgl4VoOv0bAvsyTOEl87dtdbsic2In5QXqc6_l3inWOZK-Qk0QO6GKJqL0q-3_cKXm-fMW2BkWtvvykfkYP5pcEc_Dgld0LNL1Wm8wRfbtAtBfP9OFl0s9M7ASvuJGa0oP3seXOFCZyFqdlk-DCPl5tBlCEUPvr6aucGafuECPET1o-lUNLlO8r3GANuEGBhPxpOb0TLaS50Us8FDDoeyjbfKtj4ieocRU3j38WW579SKFcb17whTUVo_5D1XP2gAqfW4WC6iY-pORq48nHIxHIjSXZoPU1KBJ9l0M6Bk5ndiSAMY9_5Vn3CV5Y8qtOmcSmhUztEyBH6FmqUGuXldKGbcTAxiTJeK295G5Stvsb04qEOkxUaQ3NL4QTv3FJ61_cC7J2MSnpE7hoN-t8s0BJJVkZUAoFvSTZNs5pVzNll8xuOwwBB0FkPKh-kP_ehL5NuDgg_QXW4KDLyqDS6PZRtGPjLNLCUcM7330O2tnBjZ_SCbAJl0_9tiq7px9krOl4AD3uatJyCFpmduY5KYkcV0CBJVfX2nu7I4jSj0ZVfBwf9ZROd3AwWiI9N52jIyBtXsGYpT7NaQ-wTtOEMtI1mBeO-giAo8HRSNrC0MPEul2mW0KhYANqtaigGOLVkW8Ohh5-j543Wr9S8w5KO4EkQvpcI-vS4Da6jQBmvyz0SU9EvVd3SQXX03xR62HeYffdVtc7UhGSjQgh1yD9Kr7uSAqy0Q6Jbm2uqH0Qn7thOvBiGq0Y9evrvTUgU8WhNg3xdRKroExLdTF3ZlAj_5XM-Q8XjAbFxIwpSjvTLe3gRq66ongr7qgWPhMbAjCRlgeee6UXJP5IUCCiBE5vBFlKqSjZw2zhmlDvdAXUzyto5Qo0gN48Mmb4DoiXH54FJpEzcIYh5SxyDrdtJazoo4GDMa6mBeiObJbZTzNm_HwUGjIvK9SKt94_BPq7LRzu0UR6CYYCknb7jDckgXQLfpwbXrGjDtBKKltP4Mqb6IdsEFMXM6wO55En4VHY07ROaKn7i4qhBF-0UzL_KU974KIvFevUt4vyBpPV6qZdzDJ2FiCGpBHyntiIZNMTtQXZJGS-RlvubTHcIPQx0uX3EeuaAx-Cxl7iHUH0zwUS59ZM9ajZkRRsfvnCWa2E14LZWSgN4PdEr1kCUqYL_ccLFC17EPfhHq8j5aQAGQOP4AeoiLPRivIYjhGlTZegc0BfqUjjpclVfRn3LKYBVyepzQ3anI_pmMYleBDOMA9S2SEPvscI8HBAvBKTPwLzHDxSux1JvYhwfZ1VVJ57h46XL6tAFkD4ME-DZUBy7UtQQUbf9pcX_DA6vkAJ6b6Yf-3XHxgaMEKFhNXLX4oieXqm8jQDaHHMES305TJpeXU9lAkapxPBwmpK2N3sQEq_g4-BAyeIAzB5_zG2euGQLOJzlD0ysMCnKY_sL7-VvHolkLsEuEzA3XtETd2CDFDh--edOVU7WCCeVOzJrbe_-eNAlI03gPx5hwHlO77ItdvFKn_xIISSVEjkYHMQNLFCu5ELfcnum6uuRN2t_pyCL9ywDDgGzpxclUcOHzjJaoZXg9QTnrCQp6DSsF9YXeig7T1KLWQY4tmLM5d8mb7-EiNjHU-GhuoQnbWbBWqYqoYhDnRxX8oJG8PtxjzN06qQZ6DXgjEM9f-FWZHrK-9Pmcv-WWY1AuvVDeZhqz4ZSwSQ0M5CD7t0jaL9HbcXoQeZ0NgIwjaOovB0Z025HNtp_ty7YirZLg6QMBAdNatcLAMMqPJWGdcp3LVZj3nF6KkoS5sJmAhE_EuqjCwX07M-ewQaMOow7xoZ8qWZyf-40aK5IPYD5IkC0EHxQe83iGFad9vn1v-Yj6k5UmQVkRLR_9je9WXdSn6cxF77XkO-7htOf5Ib5p9wU7c81Cag3J2RulhnzJHPnYIs_g7u7YaJrXTabfkFQV44t0ynjeOGZXcw-CoIXAKmoRQCUUHdBXn1WpHGNMCY1nJQoUaezk-LWnqsl8osczW2AoCymUNsiw_C5TqxyGdVnppEJ9085Hj5C8EJBeGL6EaL7k5fCl9_e10xRyTvmZiyroG5D4ZsVKYKwY4J-VQbCS1JuBJUjVQgQplWeRnnrVSeE0ldP1G2N9dE87T27LPSHt0-0rdAizLmTvdMpadv4IJay8iEyYH8WPNtMA5Xx_cLM3BjRMbGLZVYdr0SnfZl3v95n-i0n5C_IfriKBxVt51Avgzp876RwlwwYZIkIJOR7Y8as-QFuo-LGdTzVTttcZPoVk2fW5VwZ9_jX3zF-iTqcqm7jn2CbRzjxvubFp-5TaLmJe9S8fCCcOYmEETPqchcsoA9xHhxR2fNBye9Fgx4NRUz-FH_X83gtt0yFzwReZzH2XEevZYbqUeAH8M243XOyje9DMvzlI8fku-hirEY-q-Qah7QdmjYH6LYYqIsUVd-_31W3DXrgGurk2DEknsRdndgCO1Id5erTUztlw9lFp-kMb4xdt3Vv5NWtZRU-yUFQpoklvkm-Y2TYl_k0IrQWAOsmWhl-NMq8Y7eOK-r9Y19JLlhLcxYhBDGAfXQCgrua4atmPo_iKDPjQwP3VkRdPuxF9C_JkBE3vpqcJ5k_NeNKSpUl1ibzY8nmvwSHDqKhbUuKBmZP60vr3u9p8DM3wW_JzDic2vbP0D3sMclAYux9eYH-YHVb6kwhvXbDmdfpyHvr_aarPqIWjXF2c5ui47GloxwNkqHw-AeK3Ly-c1kPs5-1h9EqmPI0WO2AopoGDV-uQss-yxyWnaUy1VCUaMGWgi4D8Oali8j3s4UsSaoxfaHVC3k5rss6tcASZW3lAetMBYRVn7dV_Ok7TMbDzBrXFoKmknwhpuRoTj9J6qd50DJ7T9KbNB7cNXaxJ8U3bH43s81tJsO5fF7jobMA-6qk73yGtVF48AKV4LheotsMlwEeZaxhHts10sPu_J8JOhA-leQvBJHpsLuM_4TpeNGrHs2-CJTksuLHim-gpp-b-nL_SDs0qoli5Nd7LFU9Vw-r8Z1FKOIiKmFtNhbzcdHp58m4og7b4lUOTL5Kceu_Uvt0CZL7Oh9NvLCxluSi2XJKsIRiAltC793gS0QnDjDVRQLVk9izpyteo5eKzM3wmFtcoMi2irnFk6TiyDKJSDaAEEcb4kp4DIhS-QDN4OYa8j_3tRXqKIfFmSI9w8MWRks4bimdkz-uLTtnViOE6L6OfddGETJvmxbVYIX5KucqXgT6UzjhmR6T55xiUbhonA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0415fa525a89141b016b2a31c8229087d1a23bf230230c49f6",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15190,
+    "completion_tokens": 259,
+    "total_tokens": 15449,
+    "cost": 0.0405635,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 15187,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 15187
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0405635,
+      "upstream_inference_prompt_cost": 0.0379735,
+      "upstream_inference_completions_cost": 0.00259
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 147,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

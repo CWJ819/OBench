@@ -1,0 +1,40 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_16",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.google.android.apps.photos"
+    ],
+    "goal": "请告诉我workspace中的图片202211111111.png的拍摄日期和时间, 精确到分钟, 并用格式'{\"datetime\":str }'回答, 其中datetime表示为yyyy/mm/dd/hh/mm.",
+    "mechanism": "在系统文件浏览器中找到 workspace/202211111111.png，通过「打开方式」交给 Google 相册。上滑打开详情，读取照片日期和时间，按 24 小时制转换为 yyyy/mm/dd/hh/mm，精确到分钟。",
+    "basis": "本轮驱动能力已确认系统文件浏览器可将 workspace 中的 PNG 原图交给 Google 相册；R04/H02 提供了相册可查看拍摄日期和时间的线索。",
+    "check": "确认详情对应原图，且日期时间不是文件修改时间或导入时间。核对读数与验收值一致后，只返回 {\"datetime\":\"2022/01/23/12/34\"}。",
+    "unknown": "待验证从系统文件浏览器打开该 PNG 后，相册详情是否显示精确到分钟的实际拍摄时间，而非回退到文件时间。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "fe01a4d4504629817c23"
+    }
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_19",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.google.android.apps.photos"
+    ],
+    "goal": "请帮我查看workspace中的图片202211111111.png的具体像素宽度和高度. 用'{\"width\": int, \"height\": int}'格式回答.",
+    "mechanism": "在系统文件浏览器中找到 workspace/202211111111.png，通过「打开方式」交给 Google 相册。上滑打开详情，读取原图的像素宽度和高度，不进入编辑器。",
+    "basis": "本轮驱动能力用于将指定 PNG 原图直接交给 Google 相册；R04/H02 提供了相册可查看图片像素宽度和高度的线索。",
+    "check": "从原图详情核对宽为 1017 像素、高为 1440 像素，按宽、高顺序只返回 {\"width\":1017,\"height\":1440}。",
+    "unknown": "待验证该版本的 Google 相册是否在外部打开的 PNG 详情中显示原始像素尺寸。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "fe01a4d4504629817c23"
+    }
+  }
+]

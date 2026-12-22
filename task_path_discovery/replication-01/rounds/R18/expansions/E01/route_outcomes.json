@@ -1,0 +1,17 @@
+[
+  {
+    "target_type": "goal",
+    "target_id": "G01",
+    "status": "route_proposed"
+  },
+  {
+    "target_type": "goal",
+    "target_id": "G02",
+    "status": "route_proposed"
+  },
+  {
+    "target_type": "goal",
+    "target_id": "G03",
+    "status": "route_proposed"
+  }
+]

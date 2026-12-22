@@ -1,0 +1,9 @@
+[
+  {
+    "target_type": "task",
+    "target_id": "task_01",
+    "status": "no_path",
+    "reason": "Chrome 网页搜索、Google 地图落针和 OsmAnd 城市详情均已有验证路径。其余已安装应用没有已知的独立坐标查询链；Google 应用内搜索及坐标展示也未通过验证。添加只负责复制或记录坐标的应用不会构成新路径。",
+    "blocking_requirements": []
+  }
+]

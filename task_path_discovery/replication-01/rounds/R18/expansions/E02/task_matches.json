@@ -1,0 +1,9 @@
+[
+  {
+    "goal_id": "G01",
+    "relation": "near_variant",
+    "matched_task_id": "task_20",
+    "matched_goal_id": null,
+    "reason": "两者都是将单张 PNG 转为清晰的 PDF 并保存到原目录。收货单及其签名、手写日期是源图内容；单页、完整无变形和保留原图是同一转换模板内的要求，不涉及额外的内容编辑。"
+  }
+]

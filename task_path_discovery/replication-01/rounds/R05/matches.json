@@ -1,21 +1,29 @@
 [
   {
     "candidate_id": "C01",
+    "goal": "开启屏幕自动旋转。",
+    "mechanism": "在系统设置中搜索“自动旋转”，打开对应的显示设置并启用自动旋转。",
     "task_id": null,
     "reason": "题库中没有将屏幕自动旋转从关闭切换为开启的任务。task_08 和 task_46 分别验收暗色模式和省电模式，目标开关不同。"
   },
   {
     "candidate_id": "C02",
+    "goal": "将 workspace 中的 202211111111.png 裁成居中的正方形，并将结果另存于原目录。",
+    "mechanism": "在系统文件界面打开原图并交给图库编辑器，选择 1:1 裁剪框，让裁剪框覆盖完整短边并沿长边居中，再将结果作为副本保存在 workspace。",
     "task_id": null,
     "reason": "task_04 同样要求在原目录保存 1:1 裁剪结果，但未要求裁剪框居中并覆盖完整短边，也未要求保留原图并另存副本。"
   },
   {
     "candidate_id": "C03",
+    "goal": "在 workspace 中创建一份 Markdown 文件，一级标题为“Pacific Ocean”，正文为“The Pacific Ocean is the largest Ocean on Earth.”。",
+    "mechanism": "在 Markor 中新建 Markdown 文档，以 `# Pacific Ocean` 写入一级标题并录入正文；保存后用系统文件管理界面将 .md 文件复制到 workspace。",
     "task_id": null,
     "reason": "与 task_45 的初态相同，但候选要求创建含指定一级标题和正文的 .md 文件；task_45 要求创建仅含指定英文句子的 .txt 文件。"
   },
   {
     "candidate_id": "C04",
+    "goal": "开启暗色模式",
+    "mechanism": "从系统设置的无障碍类别进入“颜色和动态效果”，如果该页提供深色主题开关，就用它开启系统深色主题，不经过显示设置页。",
     "type": "path_expansion",
     "task_id": "task_08",
     "reason": "与种子的已验证路径具有相同的应用包名序列。"

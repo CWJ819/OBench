@@ -1,0 +1,33 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "task_expansion",
+    "seed_id": null,
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui",
+      "com.android.chrome"
+    ],
+    "goal": "为公共帮助站交付一份可发布的 HTML 常见问题页面，保留问题目录与对应答案之间的跳转。",
+    "mechanism": "在 Collabora Office 中以原格式打开定稿，使用本轮驱动能力「导出为 HTML」，通过系统保存选择器将成品保存为单个 .html 文件，不覆盖原稿。再用系统文件浏览器将成品交给 Chrome 打开，验收通过后交付该文件。",
+    "basis": "R15/H04 已确认 Collabora Office 可导出 HTML；R15/H05 已确认它可将 HTML 直接保存到 workspace/final。直接导出原文档可保留链接结构供验收，而纯文本中转会丢失该结构。",
+    "check": "在 Chrome 中打开实际导出的文件，对照定稿逐项核对问题和答案。逐个点击目录链接，确认地址仍为当前 HTML 文件且确实跳到对应答案标题；逐个核对办理链接的实际目标地址与原文一致，并确认它们指向公开网页，而非 file:、content: 或设备上的相对文件路径。",
+    "unknown": "原稿格式未说明，需确认 Collabora Office 能完整打开该格式，且 HTML 导出会将原稿使用的目录跳转转换为有效的页内锚点、原样保留办理链接。也需确认当前系统文件浏览器能将保存后的 HTML 交给 Chrome 本地打开；已验证的 HTML 导出能力本身不证明这些前提。",
+    "origin": {
+      "mode": "capability-to-task",
+      "capability_id": "00f39573703f31c51ab8"
+    },
+    "initial_state": "已有一份定稿的常见问题文档，包含带跳转链接的问题目录、对应的答案标题，以及指向公开办理页面的链接。帮助站尚未收到网页版本。",
+    "success_criteria": "交付一个可在浏览器中打开的 .html 文件。问题和答案与原文一致，目录中的每个链接都跳到本页对应的答案标题，办理链接的目标地址与原文一致，且不指向导出设备上的本地文件。",
+    "rationale": "站点维护者需要的是可直接验收的网页内容及其导航关系；仅保留文字会让读者失去从目录直达答案或前往办理页面的能力。",
+    "goal_id": "G02",
+    "task_match": {
+      "goal_id": "G02",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "交付物不仅要呈现原文，还必须保留可用的导航：目录须跳到对应的答案标题，办理链接须保留原有公开地址且不得指向本地文件。即使可见文字完全一致，链接失效也不算成功，因此不是单纯的 HTML 格式导出变体。"
+    }
+  }
+]

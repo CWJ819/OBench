@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797924642-0m7j6o8C902idk1q6rw2",
+  "object": "chat.completion",
+  "created": 1797924642,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"task_01\",\n      \"apps\": [\"com.google.android.googlequicksearchbox\"],\n      \"mechanism\": \"在 Google 应用内搜索 `Accra Ghana latitude longitude decimal degrees`。在应用内的搜索结果中确认地点是加纳首都 Accra，并读取带有经纬度标签的十进制度数值。若经度标为 W，则以负数填入 `longitude`；将北纬数值填入 `latitude`。最终只返回含这两个数值字段的 JSON。\",\n      \"basis\": \"已有 Chrome 实测路径表明，这类搜索可以找到 Accra 的十进制度坐标。此候选改用 Google 应用内的搜索结果，不依赖 Google 助理，也不需要 workspace 文件。\",\n      \"check\": \"确认答案只有 `longitude` 和 `latitude` 两个数值字段；经度在 [-0.3, 0.0] 内，纬度在 [5.5, 5.7] 内，均含端点。\",\n      \"unknown\": \"待验证当前设备上的 Google 应用能否联网，并在不跳转 Chrome 的情况下显示明确标注经度和纬度的十进制度结果。\"\n    }\n  ],\n  \"no_path\": []\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKickMJvHvJocQCGiEU8v08G3pVnrldpdR6RoNiSIPL3OHHVrWwrsDyR7IzTLbtfMJFRFMwzU3wCmchxwA5dIdgp7qOU5KYtWFnymvEv4n8Xx7GxeWJKEAwB_vOCbpWYL3GywMEE3c-V946M5TYM1DGNjQ-qJ_cSYw4fLt_Ua6O5cNMqItcod6FwH8V4tVpJGbvU2cMaeDCBjUmVczPeLK10JWwAGeLdmqQBDeLT6qUcR5w9OdAJIXAB8DArTKLOme1nVGSSqwjLRXv148SJ53zjLjqerHojch3JticGIQmRvO1FBhCo_XMMRMV-QCmli8Z1Iy-aTOLROwYU9IJYu6HtQHdjmepPFOTYs489HZb6VqRVt5HFONN9zsYvaEts4HGC8a7NJi3XUz-1Uky4gNzsi5sIhVIRWcplIgm5xJv6Gk7Wl4ks6MLT7pA4K2-EnIXfTlwRL-yvqpEDrH5hRXPtYHzXVmIPWclck1ma2AKNN1Xu7DHincXTgIcmSVHxJeO3FGHCUYAJVT29bpjotFmBElxcPshyWZWYWdsh4Z7aTcYlEr7tJWFYS0pHj7t1SBE1zZsnu0DLSYMy8dEgBWxEUqAo1-kz8scLVMfx94-lJWXkiEN2S8NoTkGi63PIMTaM4Qikcbe7E6S9WAoOlPT7v8t4uybrE9diLUpD2CwYONOR7cKb4lZRGCoeKkgvEhXKo0gv2DHPhghgmq__3TiUpQksTzBGXrXSSFBo1GS-PwSAAOyfe1XST2SB9cM1YajUns1mP6Pw7rBbM70l3r4vHhiqCVav-UVilrnW8JbEzhIf-h6X02JQUTrJ-PimooCY_yeMZvoxwD1muVzPlwpdfJkchGVhYruX7MoA9WDSkGzAp7J2N1vPftIVDQbvIdhcXt6KisTvUBiQKWQys7Ls4MysLdJHNI7R-0clxTq-oJEIPvoBd16CFSQZNT1O5qp3lkgDXFa9kzB1-OfatqWWLCYgmxD5Nstwec_M4d4W5tf3OxWWsOcAhAGqeMp_n1L769JKpNKlMUI25708zdfc41omyoo1OF88gFaZwiHQfC7Vq8L-E_QLqZ6BvjWRyh9CFOBzRo9roI6sV0cC2pNIPvAGd5bRGaJ1ybtq2ZdEK6Fuz5nmDIgrNZcjcl9Gu2pTy6VSS3w0PmM-NIBVZk_iZcZtUAhAFwDU0BS2PWhnrKUoKZiEzphcTxmE2TP2sZ5sk6vphZ75rS1QW9T9hd2_XMjVITD5lVSMSeGjDfizX6lxFEqEfC27ApA_MhwCoqRW83OMOa7pi0rpB9PnX3AghBbDEw8QwFW8aTXBty1TuGail0BiNVNDev5fcj3F_1DN5r5FoztTRCLcrlvGwMBunLpc8K623ZDfZCJkN-1t_AG4NOVjbo16YGiYEa7W9swN30pIQJnwbXWwtOue15s4VWZPZrOL3kG4kf4Qn__NuvocQHrgYddRPoF8oh8UVz0Q3_Ryrjb8Pf1V_axvcVS4CqngZRsRCFnzD_H-xZ6zju7d-JSyy1tPj9ag1pL_2iRZSlBAiZf97fHt6ZzZGkVJBLj5QCJ8QV4BmIL-mqiacX5nzK7aTruttDWqygjext8erURuWG55cXTsUrv742icpqs85PRXQ4CosYlEn4YLePsItA9K0lWeLMtgYaaktODKUt45-Zp3-INxakghxb6asjW0tTqfJeTDElHyhL_R71yqmrmPGFeR5AD7h7-TgbjHlTCgvLQUL6nscWylZDdZGxackq5UfzLuz0_dK9rHeeKRxW2NGCViQ7KR53Fm10E0lLNQ8dTmL1L_hLDyKEbjAppuPOiHuD6YDgooqEQhZVIPi6-2uAI4Zo-q9jwd6uIUgnQHdS5ik7jXPj3DoiUk82FO0VxCnsJEc8929COCOfSyTjnVvALpWgJOVX5pN6UVEIhP5ut5wS6_CnKq_vjdMjxHsNdytcldUV0GKPdjWPCilho-YNssTLWbP1uM5ZEGyKlrO3u6Sxt7VppBpUPgBXEcExhqCyx0JRj_lZ0o-dS8D6QSwZcFd-5p8jHvXFeDAWwzD68fjH4XC81CQwPLY0B--ZaZD0-P5aYaNfZT6ObsZFeLwG4N8Mrja0-ezKKypSa2_uwbMlrw9_9_GnSOJfbYRpjJ5xYLgsxO-a69hb0zE6dUieGMEOWd3lrLE2A1i-31h_SDEtZcEPbipGOBYuJl83pPJ58E7fA7d57be8hZEH1BMjimSxqJ7sY5_yFDRdweZppl9-FDqzkVg92WsN2NlSb2X9c8p-DYRrlIpenXEuRaitydtaBINh9QhF5EVVkOA0k9IFjyJmGGROkWAT_0brCsC4zPH5Q0SZ3GkVWw9xgQ9erYwPQqptyuZM1CBppPlNXGTp44xr0vqQxyuhMhvIxT4cWY7c7rviEla5f4SWCOz-3WHakuc0IpGJxmG2lcRGUdSiw6vVBeF5T7Yu1Rpj4PNUlIUaHj8CF39i_9gS75qLtGVPjjV5MKfMFdaw_zJsPbsCsf2cTVTedJT8seyIsownpoIsPvmYu1_oHfO47VsQcWgaY-tE7WvRcYmb8FyURhSG0G1DpW6PzPb6a2J960NNUGoiPlkunMmtIKVia9UmF0HdmbXSftxQ_0j-DBDhlT3hYeIL2su1m5lm5cI-ybcXpgq2YpXN59aGMjSU4kjT3prJbRWxfxkCEwhtCGKM4t1YqEkh2ZVM42ZIoO9M2K0TTUQG6ylfEpSXRVZ9IBqMJn4VcqMk53TX-OOKnvujHOnCGeMfTWImYPd8AqWgHnbzPab07qcW7cipLbwBZ9ASM0_8hbeNqTCbISPPcPt_VEKIT63rN1pb5BqC91RUo8OrDrMbs_PYUYUp_VBWorJcaunaTxzikAyKNXux7jRgH0g4Y7kU3MiCXUqHVgF0RFQvWt3PiMH0mrlI7mZG4fUZq_VGNgbjZ81xt3fj9QwpQ0J8NRWfzN2Y23PMsfmbCHF0aUWlg2lN-cxfD8=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_07fb9ae56651534c016b2a2723853087d1a6adf67ef0b1a48e",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14959,
+    "completion_tokens": 309,
+    "total_tokens": 15268,
+    "cost": 0.040486,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 14956,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 14956
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.040486,
+      "upstream_inference_prompt_cost": 0.037396,
+      "upstream_inference_completions_cost": 0.00309
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 22,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

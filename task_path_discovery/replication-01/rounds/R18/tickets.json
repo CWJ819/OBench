@@ -1,0 +1,123 @@
+[
+  {
+    "id": "H01",
+    "key": "62ac9bd9ce5bd2ebafc5",
+    "app": "com.google.android.apps.maps",
+    "capability": "能按名称搜索并定位具体地标和机场航站楼，并将它们选为路线端点。",
+    "question": "能否将科托卡国际机场的旅客航站楼设为起点，将阿克拉独立广场设为终点？",
+    "check": "检查搜索结果的名称、地点类型和地图位置，再核对路线界面的两端。起点不能是机场中心点；若多个旅客航站楼都符合描述且无法辨别，不自行选定。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H02",
+    "key": "0d2a2eb47f33b3458afe",
+    "app": "com.google.android.apps.maps",
+    "capability": "在导航模式下选择两个地点后，可以查看乘坐交通工具的路线长度和所需时间。",
+    "question": "在当前网络和地图数据下，能否在不手动指定出发时间的情况下，查看从科托卡国际机场旅客航站楼到阿克拉独立广场的驾车里程和预计用时？",
+    "check": "选定已核对的两端并切换到驾车模式，确认实际生成推荐路线，且同一条路线同时显示总里程和预计用时；只看到导航入口不算通过。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H03",
+    "key": "bc7de5c3a909abb5debb",
+    "app": "com.google.android.apps.maps",
+    "capability": "能展开所选驾车路线的行车步骤并读取主要道路名称。",
+    "question": "能否从科托卡国际机场旅客航站楼到阿克拉独立广场的所选推荐路线中读出主要道路？",
+    "check": "展开已读取总里程和用时的那条路线，核对步骤中的道路名称和行驶顺序，不混用其他备选路线。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H04",
+    "key": "be7a3e25d9fc5a05f6f0",
+    "app": "com.google.android.apps.maps",
+    "capability": "能从驾车路线的界面标注判断预计用时是否计入实时路况。",
+    "question": "Google 地图是否明确标注这条未手动指定出发时间的机场至独立广场路线的用时是否计入实时路况？",
+    "check": "查看所选路线的用时标签或说明，记录明确依据；若计入实时路况，记录带时区的查询时间。仅看到交通颜色、或没有看到路况提示，都不能据此断定用时是否计入实时路况。",
+    "candidate_ids": [
+      "C01"
+    ]
+  },
+  {
+    "id": "H05",
+    "key": "88ccab3aa9b0b4e6c4d4",
+    "app": "com.android.chrome",
+    "capability": "能在离线页内脚本中使用 Intl.DateTimeFormat 按显式指定的 IANA 时区格式化同一时刻，并使用 longOffset 显示 UTC 偏移。",
+    "question": "当前 Chrome 能否离线识别 Africa/Accra 和 Asia/Shanghai，并以 longOffset 显示 2026 年 9 月 15 日会议时刻的两地偏移？",
+    "check": "将同一个 UTC 时刻传给两个显式指定时区的格式化器，确认阿克拉结果为 2026 年 9 月 15 日 15:00（UTC+0），北京结果为同日 23:00（UTC+8）；允许将等价的 GMT 偏移标记规范化为 UTC 表示，不使用设备默认时区代替。",
+    "candidate_ids": [
+      "C02"
+    ]
+  },
+  {
+    "id": "H06",
+    "key": "7c9d9cde132bb4c977aa",
+    "app": "com.google.android.apps.photos",
+    "capability": "可以查看图片的拍摄日期和时间。",
+    "question": "Google 相册能否在从文件浏览器打开的 202211111111.png 原图详情中显示精确到分钟的实际拍摄时间？",
+    "check": "打开对应原图的详情，核对时间来源是拍摄元数据而非文件修改或导入时间，并核对读数转换为 24 小时制后是否为 2022/01/23/12/34。仅数值相符但来源不明，不算通过。",
+    "candidate_ids": [
+      "C04"
+    ]
+  },
+  {
+    "id": "H07",
+    "key": "b249ac71dbbc2909b85e",
+    "app": "com.google.android.apps.photos",
+    "capability": "可以查看图片的像素宽度和高度。",
+    "question": "Google 相册能否在从文件浏览器打开的 202211111111.png 原图详情中显示原始像素宽高？",
+    "check": "不进入编辑器，直接在对应原图的详情中核对宽 1017 像素、高 1440 像素，确认读到的是原图尺寸而非预览尺寸。",
+    "candidate_ids": [
+      "C05"
+    ]
+  },
+  {
+    "id": "H08",
+    "key": "9ee41b1657669995dc93",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Chrome 网页调起的系统文件选择器中选中 workspace 下的 TXT 原件，并将其作为可读文件交回 Chrome。",
+    "question": "能否从 Chrome 离线页面的文件输入框进入系统选择器，选中 workspace/raw/note.txt 原件并交回 Chrome？",
+    "check": "从页面实际调起选择器，进入 workspace/raw，确认 note.txt 可选；选定后回到同一网页，确认文件输入收到来自原路径的文件，而不只是选择器能看到它。",
+    "candidate_ids": [
+      "C06"
+    ]
+  },
+  {
+    "id": "H09",
+    "key": "8758a5227d86439e3271",
+    "app": "com.android.chrome",
+    "capability": "能在离线 data:text/html 页面中只读访问用户选定的 TXT 文件，按源文件编码解码并保留换行进行纯文本排版。",
+    "question": "页面能否读取并正确排版 workspace/raw/note.txt，同时不修改原件？",
+    "check": "从页面读取选定文件，核对字符和原有换行与源文一致，长行可折行，正文不作为 HTML 解析；操作后逐字节核对源文件未变。",
+    "candidate_ids": [
+      "C06"
+    ]
+  },
+  {
+    "id": "H10",
+    "key": "8116a27059f2c05a3c80",
+    "app": "com.android.chrome",
+    "capability": "能将离线 data:text/html 页面排版的纯文本送入 Android 打印流程，并通过「另存为 PDF」生成可提取正文的 PDF。",
+    "question": "能否将已排版的 note.txt 从 Chrome 打印为正文可提取的 PDF？",
+    "check": "实际进入打印流程并生成 PDF；打开产物、提取正文，核对其符合源 TXT 的验收要求，而不只确认有打印入口或预览。",
+    "candidate_ids": [
+      "C06"
+    ]
+  },
+  {
+    "id": "H11",
+    "key": "0ffd32d08068c94c9557",
+    "app": "com.google.android.documentsui",
+    "capability": "能在 Android 打印的 PDF 保存选择器中创建 workspace 下缺失的子目录，并将其选为保存位置。",
+    "question": "如果 workspace/final 不存在，能否直接在 Chrome 打印流程的 PDF 保存选择器中创建并选中 final？",
+    "check": "在 final 缺失时进入该保存选择器，实际创建 workspace/final 并进入该目录，核对它已成为当前保存位置；只看到新建文件夹入口不算通过。",
+    "candidate_ids": [
+      "C06"
+    ]
+  }
+]

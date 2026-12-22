@@ -1,0 +1,63 @@
+[
+  {
+    "id": "C01",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_09",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "请将workspace目录下的文件note.txt中的内容以.pdf的格式导出在原目录.",
+    "mechanism": "从 DocumentsUI 的文件浏览界面定位 workspace/note.txt，通过「打开方式」将原件交给 Collabora Office。按纯文本打开后，使用 Collabora 的 PDF 导出功能，在系统保存选择器中将 note.pdf 直接保存到 workspace。",
+    "basis": "这条路线由文件管理器发起打开，而不是在 Collabora 内先调用打开选择器。Collabora 将纯文本文档导出为可提取正文的 PDF 已确认（R05/H04–H05）；本轮驱动能力用于把 PDF 直接保存到原目录（R02/H04–H05）。",
+    "check": "确认 workspace 中新生成的 note.pdf 可提取完整正文，且正文与 fixture/note.txt 一致。",
+    "unknown": "需验证 DocumentsUI 的「打开方式」是否为该 TXT 提供 Collabora Office，以及该版本能否通过这条入口读取文件 URI 并按纯文本打开。已验证的 Collabora 内部打开选择器不能证明这条交接可用。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "a89e9c1475f3bb6cb00f"
+    }
+  },
+  {
+    "id": "C02",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_31",
+    "apps": [
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace/raw 中的 note.txt 转换为 PDF，并将生成的 PDF 归档到 workspace/final 中，保留原始 TXT 文件",
+    "mechanism": "从 DocumentsUI 的文件浏览界面将 workspace/raw/note.txt 原件通过「打开方式」交给 Collabora Office。按纯文本打开，不写回原件；导出 PDF 时，在系统保存选择器中进入 workspace/final，若缺失则新建该目录，将 note.pdf 直接保存进去，不经 Downloads 中转。",
+    "basis": "区别于已验证的 Downloads 中转路径，这条路线从文件管理器发起打开，并用本轮驱动能力直接保存 PDF 到归档目录。Collabora 的 PDF 导出已确认（R02/H04、R05/H05）；在 Collabora 导出选择器中新建 final 已在 HTML 导出流程中验证（R16/H09）。",
+    "check": "确认 workspace/raw/note.txt 与 fixture/raw/note.txt 一致，并确认 workspace/final 中新生成的 note.pdf 可提取完整正文且与该参考文件一致。",
+    "unknown": "需验证 DocumentsUI 能否通过「打开方式」把 TXT 原件以可读 URI 交给 Collabora Office，以及 PDF 导出选择器能否在 final 缺失时直接创建并选中它；HTML 导出中的实测结果不等同于 PDF 导出实测。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "a89e9c1475f3bb6cb00f"
+    }
+  },
+  {
+    "id": "C03",
+    "status": "pending",
+    "type": "path_expansion",
+    "seed_id": "task_33",
+    "apps": [
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui",
+      "com.collabora.libreoffice.snapshot",
+      "com.google.android.documentsui"
+    ],
+    "goal": "将 workspace 中的 note.txt 转换为 PDF，确保生成的 PDF 完整保留原始文档内容，完成后删除原 TXT 文件，仅保留 PDF 版本",
+    "mechanism": "在 Collabora Office 中调用系统打开选择器，选中 workspace/note.txt 并按纯文本打开。使用 PDF 导出功能，将 note.pdf 直接保存到 workspace。确认 PDF 正文完整后，在 DocumentsUI 的文件浏览界面仅删除 note.txt。",
+    "basis": "系统选择器交回 TXT 和 Collabora 导出含可提取正文的 PDF 均已确认（R05/H03–H05）。本轮驱动能力用于将 PDF 保存到 workspace（R02/H04–H05）；DocumentsUI 单独删除该目录中选中的 TXT 也已确认（R15/H02）。",
+    "check": "删除前，确认新生成的 note.pdf 可提取完整正文，且与 fixture/note.txt 一致。删除后，确认 workspace/note.txt 不存在，workspace 中仅剩该 PDF。",
+    "unknown": "没有已知的关键能力缺口；仍须在实际执行中核对 PDF 正文完整性后再删除原件。",
+    "origin": {
+      "mode": "capability-to-path",
+      "capability_id": "a89e9c1475f3bb6cb00f"
+    }
+  }
+]

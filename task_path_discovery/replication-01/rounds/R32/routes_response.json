@@ -1,0 +1,59 @@
+{
+  "id": "gen-1797938828-OayqgUwGNohwcGMsyBzR",
+  "object": "chat.completion",
+  "created": 1797938828,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"routes\": [\n    {\n      \"seed_id\": \"task_16\",\n      \"apps\": [\"com.google.android.apps.photos\"],\n      \"mechanism\": \"直接启动 Google 相册，在「媒体库」的设备文件夹中查找 workspace。打开图片后上滑进入详情，核对文件名为 202211111111.png，读取拍摄日期和时间。将时间转换为 24 小时制，保留到分钟，仅输出 {\\\"datetime\\\":\\\"yyyy/mm/dd/hh/mm\\\"}。\",\n      \"basis\": \"R03/H01 确认 Google 相册能打开 workspace 中的 PNG；R18/H06 确认相册详情可显示拍摄日期和时间。此路线从相册内部定位原图，不依赖已验证路径中的 DocumentsUI「打开方式」。\",\n      \"check\": \"确认详情页对应 workspace/202211111111.png，读取的是拍摄时间，而非文件修改时间，也不从文件名推断。验收输出为 {\\\"datetime\\\":\\\"2022/01/23/12/34\\\"}。\",\n      \"unknown\": \"尚未验证该设备的媒体索引是否会让 Google 相册在「设备上的照片」中直接列出 workspace 及其中的指定 PNG。\"\n    }\n  ],\n  \"no_path\": []\n}",
+        "refusal": null,
+        "reasoning": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrKl6QGaV-lJf2rPKp0LQ7od7vv5nQseiHGiXX7zlS4izht1EaKuufsFQXraRbZDEc860JbW-0NlCcQ_t1cxbhqQI65TL01SnFwNsHr8xI4JUwUR9f2pY9tHsHyaFVPpvdwUIwX7NOq-V1Om9ToUjF2PAWBZfc_6DhGulpooKjEbgigx_7LHPx-97Wecig5ZdOR7CpOgK07ZJvGIHuB-84KehccVEhRHyP3PeHQ_Lcg77cqrmeKUbD_PTLxb7a71G3jk7wMNtL_L_HgH4RhM_3ReRS6poepNCISjGve81IvC8j1QiyQ6hBc2FsOQO9FFSDbNAzQKSgpG2D0xy8nTO_415CTG13KD_pWs042xZK8ji-aP2UfUaKzoWD_znP0HKu0pmFnW9tH94zdARB6D0F2Bt7AvdZjhT3dZBr8arz4zuwmTa98lNXnF0x5W13hLH0kjDLQffZc3Av9WNNCimr05K5jJOGoejcHqvfjjZt_i57ngR8RfC6u6EeqRBVhX3Dxbjemz86_6rC-tFAxb7qwCkKO0eoz_z4oWP1iulRyXaB_MLpFSJidtzDyQOILrmpyCJhcq9IjkBKxXqbn99aU8kQ93AFc1DIqyghDkvg4tGYenDCzpRpNg5i5UT8orkSrG3JVW5huwLWp7k49xVC_pL_3ifF3U0ybUVN13zr6xsnqjPfnwv7ENS-1PYr2AJBkXK6lnkU1G0nTRJcyki9cxdHgqGxo-yibiD-19Dxc-2h04O7WlfGmcRsjVy0PHaEEG9jvyLVZ-iKQhD-j7QFB4KX4fY4vEjmfmbUzStzSOhYKgVbT5EmYmidbMNiLbUn8I0PqmL5T11fLViVDK_d9Qwbdhv10cQNrT-7RVbTkFBaC36NRTtVtopGARpeuvdXblltkT-pvSZssjyo7qpinqjRQJ-E62uyqk0owo32L_fk34Q4PUQPIR56jZ7jK-rrEglBVasAeuDWKjD8pDepVbg09RQvWvUS3pg3pwLNQo-6MEDu9RfJZMex2IfbD9WKMsCgEBJGHmK_yMjWF-yZtXTLP9GEi-JWHv76NbtJz7Z-FPhTO_vnZwqaCGsLAFmeLIddGF22A3zmV6Eh805T8R0fL3h7ZNO3AHjb3L3yElFu8aF7M5ojAZNEIiT-XH2YC4I4l04tAwGph-7qmbHkHpFqQE3HRXwONcivrmH1mV_XgrO404JEOAzyO9DURTLVT_lwtNmClndxj4mjoqudx653HZpj1W21aVQ6tacpNZwar7pIPj_7qiHzQocnw1lax5ZDn_eperKDfi4BmZdPm60q2o5-l0iNkfVYIXBrv0JLh91rYPbRrmZUfrMBW5O5HuFoasCw1Zb3GUbu0eanbrWkhIUXyzgC3A-m9RPlqcmCbx__VoQNyw-uwgmtykwcqPjsUO9XcYBjmxifSAxmeSJD6uvlOTvVtt4OEOwWHZkqs9PKj5dPnMbCutjJbGLrUq2MuOq_oP7ofTEVwbF3xQHjZc5Z80n_KWKngHFX475ajoXFDeMHhuwOehW8m4D6c0IX-jlFUC30zGDcpSH80jZTXdgwA480QQQFS2dcAhpuTsIL403K9OxiJIJXglUs4kDYYfRyu_Hn8oKx5t-s704ZXZJ8UNxb43DpOJDIrYQyLM-DV8d0CbJT4H5RlIS_gtODTIjZ_2haXjFw7hpQYQJ0g_JKQr8-Dn5xzyKgI6f_Y9bXXRR7vLuIlMTf5enerdXRljUOeihh5CZ0TxYM7xoit1VoxzkHzEqO4GGnyljfE5PluxeTCTb7YX8FwG5qMI-ui5sKDR_KW2RTAlWryoyW9iHrZP0WplCnKPGyAXWLR_V4QAtd8EOcc3xkcPYwqO_Zzm6Z4z9GVuL2D4-mzMsInKIe08FcNZnCnXl3aO7VuyZRExRFSThA_uWiJMBRsVpfFpnvku6t4pC8KdGev3z0cdCJEmEupXeoJfSAx5jDVTMDiRTVdr4BfGH9a03MHO0umHaQH7vU8suKVrMOLCNrYHO7X_UoFdS0m2vHWDp6metFJzX_HmRIE0LZ-nSHNTTkIpNYS8FnzYA1TBsHadw2UbOybnnLeRz1wkRXFNF3YBQIMWeORFdsG8FcQ8xZxOnZ4CAUhI_-yiKHLRwtuNgO_B8zmz1nvWQZWhMC-N4KD_-YnxxzEQ5078VY0BF7mnk_zdrRdZvDDafKQ2lXuCSP6qinkIB3QVKhnfrow4P24PIQ-4g3x9J1IcfBS0lRTmLsthEWR3vQJamnxb-q06x9mxySbvsJrNT9kWa3AYDbzio8wtRW7SYa2KdEVCbScP2ZONpb2N8mh_X_SRK0lkieosNd0ZLC7WQm9767Iz1KiatDhkRPe98vx9Z1zhba_BTbnPdbXxthG6idRbeuQgqJQTdXu6koefckl84yNAcCVrV0ynKaGJ2-SCe8ncWiXI-SKJURnrHM9eDGVziKqjiaMEdysqBxZXpqjVMQmcj4KJYGLg2MCTvq1MrOE_VZP16CQFfXrBmJA8UQXGD6SJ5fPsfYCcQQFdWf95adi1cNn_rUgOERJrvdNxI5lOxwxpyzFTiHRCXv3nsaxUqX-gKPl0TfeDt5J2rsbl6YjV51kly0CFDIYKqUXJ0Yu-7IRENFOGfXrMk5iKeDVrPQ4US7nt4tK--tGdjl69q7Z2IluMMfgMfX5UDr7SpsmKEKz51VbY18IpkruuKDmBmOzAcPT8X_mYjlEME4xeoMc3yGZUZC9EKrb4USdiFZDG6tSBuGSpDmYm74sv2ia9rKrZtU9WYtDH0AjVbQb86TEyjXmSSNzL9eOOBBKUOxJPZlYhAkUUDVhICxJyoW2PFpOTq47akF9bfxt5ffUAKvUHjPp8-D-EOmUteMtA-UdZSKTFOE2TbOGvfK1VT3FFRSr2Zk59T6Aa-N2Pm0T2eXzJHidF0vJ123p8OWIpvbCZE5AKuEHWlFd1eliOISfV-WH-ue1yr1scy-xoUuOfJG6bfrrZ2Vb88i6h_a4wvpOP6oM52y4ezgCMc1XDS16TAe6J3d7sKwE9Bb5Q9faLB4aNPiN37burMzrsSSXeXlP5oA4XTyXpw_tx6l4Yl4qCpQcAN0cMeUrZmZlUeKKZJzdC83tyGHyAVTnI5_39dyu1YmNby96nYNXsG8uXE2xcfU81O11vKeKY2czK-c-biSwXkaNSbwbqeOcKGeimaNPx3H7WKvwfZ_-tXpL-w7tnc6S57TbJT2isOtxpdaNYc1i2zzG6diUusZ1QgG-T1hXLIRqet532G2KbSzvaIQ8SNrQeRJBuBELeyV916QLupX1lLCkqcekCc1PTPwmG1b5RJHpAS0Usn15hXXnmbAvtHmbhOFxZWbdq92c1wz2_dNKBNWzRxQ-xv1pHpwEIkcADANIH7AAN6V0qYM5a4scQPXFUFGfbYlS3V_wTciQ0ls5XwDcNc7dB_cOay8Avbpx2Z-nudCep9_0XzVx_iLmEl8sjBW1v2lh9glAov_VZEu2qpD7P04KbVAWk2KBECcLvDqzN6qhUJ5n9qcezpzdlWmtwfHONIRSd1Gxmhns_gx4-xOAp4jP_7bmEMNplzF5X-EBivV-YVjcTV73fif4QmKAMoIMXEkS3s6FW4Q7T0mUPI4CSDUdC5tj09L8CWI2riVR_Uz_PzNjzMyFW6Z5HngrC_DqaCyBjbteQ3gXZMaWN_unIqMH96SEBbusDZxU-Bdv1t0iiO11NCHUq6DOjy4om-ewP_ad5wfgBhvsrGYpa7UJvQX6pB2K3PtjAedWZyG8nb9rb32lwaAZOv_rxiGBEQoc9lFc0YNTvPMFgtKxfLqQE57A48CyccVGC5qWEGTiHoxGZMDpFyZu4ZIrigDi7Ma94S3i8ErCBgw8As3cyytdWkOCxCRsZ0TRChsjdO5mmlGBgBBl99MlWpG_PZuHBxETSSkDlqpkWfb3B_YWhO_C6lyy0B4vzZgGc9K_uHOBCBu_aWSXlhz0O4ys7H9kf8rrHluxYam2M8wgev6bLZkNltxsN1Ws9CvHdOAfkj_Rmefrf7jsmOZFYnMoROo5IxfK5IMQrX35ObHrd29kT4jIRpmmpm4khnF8TcTKMyrmZQ-KhfkbeJfMsSgFgyiEsFuFg7wU4bXz_q2I2T3ZRN61UWG8CCRC6b6Xl2Yki8mWhpVF_aCCuUJpXkzlYykRTjmy4MVyuJKlL9ysQymFA4SRlcQ_yF1uWYG0Xjvw97f2WgSq4jcZeF0E6y5-gGmgAtGILEtPqC2YSuANI-iEPQn7DsdjwuK4lDK19Csh4IKcFK-hIGY9RZA-GqO5Vhj6lbCo4UIQYPEYL3i8eEm_vBbOJ48FRJvp3v9Gj-1-2yGYgOuJKuPJYqygx5P-bGupELJIgo9uYxjoUmA19MF-I83wkcDTQ27OGA1Q8UzSAJyo38K4UuC8XruLBV-SMJWQ11I3wk6-_eSo_ln0_IRYN5XJqIhG4C1AZ4ojMxm4IifYkDg.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LjItc29sLTIwMjYxMTE3fG9wZW5haSJ9",
+            "format": "openai-responses-v1",
+            "id": "rs_0e4ba8cf6f6560e1016b2a5e8d278887d193f3a96a1d0df3de",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15652,
+    "completion_tokens": 415,
+    "total_tokens": 16067,
+    "cost": 0.0432785,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 15649,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 15649
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0432785,
+      "upstream_inference_prompt_cost": 0.0391285,
+      "upstream_inference_completions_cost": 0.00415
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 128,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

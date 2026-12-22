@@ -1,0 +1,21 @@
+[
+  {
+    "target_type": "task",
+    "target_id": "task_06",
+    "status": "no_path",
+    "reason": "已有两条单应用路径。系统文件浏览器虽能将原图交给 Google 相册或 Simple Gallery，但这两种外部打开视图进入同图壁纸预览的能力均已判定为否，因此不能据此组成新的完整路径。",
+    "blocking_requirements": [
+      "com.android.settings：待验证是否有独立的主屏幕壁纸入口，能选择 workspace 中的指定 PNG 原图并应用，而不依赖已有的图库路径。"
+    ]
+  },
+  {
+    "target_type": "task",
+    "target_id": "task_16",
+    "status": "route_proposed"
+  },
+  {
+    "target_type": "task",
+    "target_id": "task_19",
+    "status": "route_proposed"
+  }
+]

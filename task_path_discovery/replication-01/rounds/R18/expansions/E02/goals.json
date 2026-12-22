@@ -1,0 +1,31 @@
+[
+  {
+    "goal_id": "G01",
+    "seed_id": "task_09",
+    "goal": "将包含签名和手写日期的收货单扫描图导出为单页 PDF，供仅接收 PDF 的报销系统归档。将 PDF 与原图保存在同一目录。",
+    "rationale": "保留了将源文件导出为 PDF 的核心效果，但对象从纯文本换成了签字凭证。报销归档需要保留签名、手写日期和原始版面，只有可提取的文字不足以作为交付结果。",
+    "initial_state": {
+      "workspace_files": [
+        "收货单.png"
+      ],
+      "source_description": "单张扫描图，包含完整的收货单、签名和手写日期。",
+      "pdf_exists": false
+    },
+    "success_criteria": [
+      "原图所在目录新增一个可打开的单页 PDF。",
+      "PDF 完整呈现原图中的收货单，签名和手写日期清晰可辨，页面边缘未被裁掉，内容没有拉伸变形。",
+      "原始 PNG 文件保持不变。"
+    ],
+    "task_match": {
+      "goal_id": "G01",
+      "relation": "near_variant",
+      "matched_task_id": "task_20",
+      "matched_goal_id": null,
+      "reason": "两者都是将单张 PNG 转为清晰的 PDF 并保存到原目录。收货单及其签名、手写日期是源图内容；单页、完整无变形和保留原图是同一转换模板内的要求，不涉及额外的内容编辑。"
+    },
+    "route_outcome": {
+      "status": "stopped_before_path",
+      "reason": "near_variant"
+    }
+  }
+]

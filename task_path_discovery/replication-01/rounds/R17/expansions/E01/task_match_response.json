@@ -1,0 +1,50 @@
+{
+  "id": "gen-1797855571-MVv1iHyzeXUktOuWjFTs",
+  "object": "chat.completion",
+  "created": 1797855571,
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"decisions\": [\n    {\n      \"goal_id\": \"G01\",\n      \"relation\": \"new\",\n      \"matched_task_id\": null,\n      \"matched_goal_id\": null,\n      \"reason\": \"已有的纯文本转 HTML 任务只要求正确呈现原文；本目标还必须将纪要组织成可通过目录逐节跳转的离线页面。可用的节间导航是必要功能，不是文件名、保存位置或排版细节的变化。\"\n    },\n    {\n      \"goal_id\": \"G02\",\n      \"relation\": \"new\",\n      \"matched_task_id\": null,\n      \"matched_goal_id\": null,\n      \"reason\": \"本目标的核心是生成可对外分享的脱敏版本：既要替换正文中的内部号码，也要确保号码不残留在 PDF 的可提取文本、注释、附件或元数据中。这不同于已有的原文导出 PDF 任务，也不同于 G01 保留原文并添加导航的目标。\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6427,
+    "completion_tokens": 232,
+    "total_tokens": 6659,
+    "cost": 0.018386,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 6424,
+      "audio_tokens": 0,
+      "video_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 6424
+      }
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.018386,
+      "upstream_inference_prompt_cost": 0.016066,
+      "upstream_inference_completions_cost": 0.00232
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

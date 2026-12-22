@@ -1,0 +1,41 @@
+[
+  {
+    "goal_id": "G01",
+    "seed_id": null,
+    "goal": "将纯文本应急值班手册交付为可离线阅读和搜索的 HTML 网页，供值班人员在断网时查找处置说明。",
+    "rationale": "值班人员需要在没有网络和专用文档阅读器时快速查到具体说明；可搜索的离线网页不同于仅供浏览的页面截图。",
+    "initial_state": "已有一份定稿的纯文本值班手册，包含中文正文、分段说明和按行排列的联系电话，尚无网页副本。",
+    "success_criteria": "交付一个独立的 .html 文件。断网时可在浏览器中打开，标题、正文、段落和联系电话完整可读，且能通过浏览器的页内查找定位到指定的处置关键词。原始文本文件保持不变。",
+    "task_match": {
+      "goal_id": "G01",
+      "relation": "near_variant",
+      "matched_task_id": "task_21",
+      "matched_goal_id": null,
+      "reason": "核心仍是将单份纯文本导出为忠实呈现原文的 HTML。离线打开、使用浏览器自带的页内查找和保留原文件，都是同一导出任务的交付细节。"
+    },
+    "route_outcome": {
+      "status": "stopped_before_path",
+      "reason": "near_variant"
+    }
+  },
+  {
+    "goal_id": "G02",
+    "seed_id": null,
+    "goal": "为公共帮助站交付一份可发布的 HTML 常见问题页面，保留问题目录与对应答案之间的跳转。",
+    "rationale": "站点维护者需要的是可直接验收的网页内容及其导航关系；仅保留文字会让读者失去从目录直达答案或前往办理页面的能力。",
+    "initial_state": "已有一份定稿的常见问题文档，包含带跳转链接的问题目录、对应的答案标题，以及指向公开办理页面的链接。帮助站尚未收到网页版本。",
+    "success_criteria": "交付一个可在浏览器中打开的 .html 文件。问题和答案与原文一致，目录中的每个链接都跳到本页对应的答案标题，办理链接的目标地址与原文一致，且不指向导出设备上的本地文件。",
+    "task_match": {
+      "goal_id": "G02",
+      "relation": "new",
+      "matched_task_id": null,
+      "matched_goal_id": null,
+      "reason": "交付物不仅要呈现原文，还必须保留可用的导航：目录须跳到对应的答案标题，办理链接须保留原有公开地址且不得指向本地文件。即使可见文字完全一致，链接失效也不算成功，因此不是单纯的 HTML 格式导出变体。"
+    },
+    "route_outcome": {
+      "target_type": "goal",
+      "target_id": "G02",
+      "status": "route_proposed"
+    }
+  }
+]

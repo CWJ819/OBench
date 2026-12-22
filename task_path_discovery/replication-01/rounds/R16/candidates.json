@@ -31,7 +31,7 @@
   },
   {
     "id": "C02",
-    "status": "pending",
+    "status": "rejected",
     "type": "task_expansion",
     "seed_id": null,
     "apps": [
@@ -61,7 +61,7 @@
   },
   {
     "id": "C03",
-    "status": "pending",
+    "status": "rejected",
     "type": "task_expansion",
     "seed_id": "task_03",
     "apps": [
@@ -195,7 +195,7 @@
   },
   {
     "id": "C07",
-    "status": "pending",
+    "status": "rejected",
     "type": "task_expansion",
     "seed_id": null,
     "apps": [
@@ -226,7 +226,7 @@
   },
   {
     "id": "C08",
-    "status": "pending",
+    "status": "rejected",
     "type": "task_expansion",
     "seed_id": null,
     "apps": [
@@ -257,7 +257,7 @@
   },
   {
     "id": "C09",
-    "status": "pending",
+    "status": "rejected",
     "type": "task_expansion",
     "seed_id": null,
     "apps": [

@@ -4,7 +4,7 @@
 
 本模块负责为 Task & Path Discovery 系统选择每轮执行的探索机会。探索空间未知，且随任务、路径和能力知识的积累不断变化。历史高收益不代表未来仍有高收益：已有成果可能意味着局部空间逐渐耗竭，而新能力又可能打开新的探索空间。
 
-因此，不预测入口级收益，不将人工验证视为权重惩罚项，不分别选择入口和种子。直接管理每个 Seed × Operator 组合的探索权重，通过反馈消耗权重，通过新增能力恢复权重，通过随机采样选择探索方向。
+因此，不预测入口级收益，不将人工验证视为权重惩罚项，不在同一通道内分别选择入口和种子。直接管理每个 Seed × Operator 组合的探索权重，通过反馈消耗权重，通过新增能力恢复权重，通过随机采样选择探索方向。任务产出和路径产出另设两个一级预算，不能让较容易通过的路径机会占掉任务机会。
 
 人工验证是知识获取的投入。能力不足导致候选不可行，并不意味着候选本身缺乏价值；只有明确重复或人工拒绝才作为负面反馈。
 
@@ -23,7 +23,12 @@
 
 每个合法组合独立维护权重，初始值为 1，范围为 [0, 1]。新任务或正面能力满足种子条件时，创建对应的新组合；已有组合不得因重建候选池而重置权重。
 
-不引入入口级权重、入口配额、种子收益预测或额外语义相关性判断。组合数量较多的入口自然获得更多采样机会，第一版接受这一分布。
+不引入入口级权重、入口配额、种子收益预测或额外语义相关性判断。每个机会仍按自己的权重参与所在输出通道的抽样。任务通道与路径通道是唯一的两个独立抽样池：
+
+- 任务产出：`object-transfer`、`capability-transfer`、`scenario-intent`、`capability-to-task`；
+- 路径产出：`task-to-path`、`capability-to-path`。
+
+两通道各自设预算，分别按本通道剩余合法机会的权重无放回采样。任务或路径之一没有机会时只影响自己的预算，另一个通道仍正常抽样。通道内部组合数量较多的入口自然获得更多采样机会，第一版接受这一分布。
 
 ## 3. 权重调整
 
@@ -40,6 +45,8 @@
 | 整条路径实测不通过 | 扣分 0 |
 | 系统异常、未获得有效结论 | 不参与结算 |
 | 等待审核或验证 | 暂缓整次结算 |
+
+任务早筛在路径生成前判为 `duplicate` 或 `near_variant` 的目标，与“与已有任务重复”使用相同的 0.5 扣分；它不产生候选，也不占用路径生成和 plan 的预算。若同一次扩展还有其他候选并最终被采纳，仍按下面的最小扣分规则恢复为 1。
 
 多候选采用最小扣分规则：只要存在一个 Adopt，则权重恢复为 1；否则取所有有效终态候选中的最小扣分 d，更新为 `max(0, w - d)`。同一候选只计一个最终结果，不累计中间事件。没有有效终态候选（例如全部异常或空返回）时，权重不变。
 
@@ -69,15 +76,15 @@
 
 ## 4. 随机调度
 
-每轮设置探索次数预算 B，即最多选择 B 个不同组合，而不是预测模型调用量或工单量。
+每轮为任务产出设置预算 `B_task`，为路径产出设置预算 `B_path`，分别是两个通道最多选择的 B 个不同组合，而不是预测模型调用量或工单量。
 
-候选池只包含合法、权重大于 0、没有未结案 Expansion 的组合。每次按当前剩余组合的权重归一化采样：
+每个通道的候选池只包含自己输出类型下合法、权重大于 0、没有未结案 Expansion 的组合。每次按当前剩余组合的权重归一化采样：
 
 `P(o_i) = w_i / sum(w_j for j in remaining)`
 
 选中后从本轮剩余池移除，继续采样，直到达到预算或没有可选组合。允许同一入口使用多个不同种子，也允许同一种子使用多个入口。选中的组合可以并行执行，具体并发限制由执行层控制。
 
-每轮记录随机种子、候选池及权重快照、采样顺序。固定候选排序与随机种子可复现同一轮选择。
+每轮记录随机种子、两通道预算、候选池及权重快照、采样顺序和各机会所属通道。固定候选排序、预算与随机种子可复现同一轮选择。
 
 ## 5. 数据结构与流程
 
@@ -138,18 +145,22 @@ def recover(opportunities, new_positive_count):
         o.weight = min(1.0, o.weight + RECOVERY * new_positive_count)
 
 
-def sample(opportunities, budget, random_seed):
+def sample(opportunities, budgets, random_seed):
     rng = Random(random_seed)
-    pool = sorted(
-        (o for o in opportunities
-         if o.eligible and o.weight > 0 and not o.pending_expansion_id),
-        key=lambda o: (o.seed_id, o.operator),
-    )
     selected = []
-    while pool and len(selected) < budget:
-        idx = rng.choices(range(len(pool)),
-                          weights=[o.weight for o in pool], k=1)[0]
-        selected.append(pool.pop(idx))
+    for channel in ('task', 'path'):
+        pool = sorted(
+            (o for o in opportunities
+             if o.channel == channel and o.eligible and o.weight > 0
+             and not o.pending_expansion_id),
+            key=lambda o: (o.seed_id, o.operator),
+        )
+        for _ in range(budgets[channel]):
+            if not pool:
+                break
+            idx = rng.choices(range(len(pool)),
+                              weights=[o.weight for o in pool], k=1)[0]
+            selected.append(pool.pop(idx))
     return selected
 ```
 
@@ -159,7 +170,7 @@ def sample(opportunities, budget, random_seed):
 
 仅两个权重超参数：失败扣分 0.5，单条正面能力恢复量 0.05。另有每轮预算和随机种子等运行配置。
 
-验收应覆盖：新组合初始化；连续两次纯负反馈降至零；混合候选取最小扣分；采纳恢复；能力不足不扣分；待审核排除；新增能力使零权重恢复；重复能力事件不重复恢复；无放回采样；固定随机种子复现；重启后权重与未结案状态保留。
+验收应覆盖：新组合初始化；连续两次纯负反馈降至零；混合候选取最小扣分；采纳恢复；能力不足不扣分；待审核排除；新增能力使零权重恢复；重复能力事件不重复恢复；两通道分别抽样且预算互不占用；无放回采样；固定随机种子和预算复现；重启后权重与未结案状态保留。
 
 ## 8. 已知局限与暂缓事项
 

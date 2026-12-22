@@ -1,0 +1,13 @@
+[
+  {
+    "id": "H01",
+    "key": "9b47b61dce59490de332",
+    "app": "com.google.android.apps.photos",
+    "capability": "能在应用内浏览设备文件夹，直接定位并打开 workspace 中的本地 PNG 原图，无需从系统文件浏览器传入。",
+    "question": "直接启动 Google 相册后，能否在「媒体库」的「设备上的照片」中找到 workspace，并打开 202211111111.png 原图？",
+    "check": "在当前权限和媒体索引状态下，从 Google 相册内进入设备文件夹，实际打开 workspace 中的 202211111111.png，并在详情中核对文件名。仅看到设备文件夹入口、workspace 或图片缩略图不算通过；不使用 DocumentsUI 的「打开方式」。",
+    "candidate_ids": [
+      "C01"
+    ]
+  }
+]
