@@ -1,0 +1,14 @@
+{
+  "capabilities": {},
+  "leads": {},
+  "tasks": {},
+  "paths": {},
+  "decisions": {},
+  "capability_groups": {},
+  "scheduler": {
+    "opportunities": {},
+    "batches": {},
+    "seen_positive": [],
+    "recoveries": []
+  }
+}
